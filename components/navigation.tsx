@@ -27,10 +27,11 @@ import {
   UserCog,
   Cloud,
   X,
+  Download,
 } from 'lucide-react';
 import { getStoredUser, logoutUser, UserProfile } from '@/lib/api';
 import { Button } from '@/components/ui/button';
-import { PwaInstaller } from './pwa-installer';
+import { PwaInstallButton, triggerPwaInstall } from './pwa-installer';
 import { PharmaTraceLogo } from './logo';
 
 export function Navigation({
@@ -248,7 +249,7 @@ export function Navigation({
             </kbd>
           </button>
 
-          <PwaInstaller />
+          <PwaInstallButton />
 
           <div className="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#11141c] border border-white/[0.06] text-[11px] font-mono text-[#a3a9b8]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]"></span>
@@ -417,6 +418,21 @@ export function Navigation({
                         );
                       })}
                     </div>
+                  </div>
+
+                  {/* Install App Quick Action (Mobile Drawer) */}
+                  <div className="pt-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        triggerPwaInstall();
+                      }}
+                      className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#1a1e28] hover:bg-[#232836] active:scale-[0.98] border border-white/[0.08] text-[#00D6B4] hover:text-white transition-all min-h-[44px] cursor-pointer"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>Install PharmaTrace App</span>
+                    </button>
                   </div>
 
                   {/* Drawer Footer User / Session */}
