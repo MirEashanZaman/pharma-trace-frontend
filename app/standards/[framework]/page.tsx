@@ -200,7 +200,7 @@ export default function StandardDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] flex flex-col font-sans">
       <Navigation />
 
       <main className="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
@@ -213,22 +213,22 @@ export default function StandardDetailPage({
           </Link>
         </div>
 
-        <div className="card bg-[#243247] border border-[#304257] shadow-sm rounded-2xl p-6 sm:p-8 mb-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#304257] pb-6">
+        <div className="card bg-[#11141c] border border-white/[0.08] shadow-sm rounded-2xl p-6 sm:p-8 mb-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <span className="badge badge-sm bg-[#00D6B4]/15 border border-[#00D6B4]/40 text-[#00D6B4] font-bold">
                   Certified Standard
                 </span>
-                <span className="badge badge-sm bg-[#172638] border border-[#304257] text-[#94A3B8] font-mono">
+                <span className="badge badge-sm bg-[#1a1e28] border border-white/[0.08] text-[#a3a9b8] font-mono">
                   {standard.classification}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-[#F1F5F9] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-medium text-[#eef0f5] tracking-tight">
                 {standard.title}
               </h1>
-              <p className="text-xs text-[#94A3B8]">
-                Governing Authority: <strong className="text-[#F1F5F9]">{standard.authority}</strong> &bull; Jurisdiction: <strong className="text-[#F1F5F9]">{standard.jurisdiction}</strong> &bull; Effective: <strong className="text-[#F1F5F9]">{standard.effectiveDate}</strong>
+              <p className="text-xs text-[#a3a9b8]">
+                Governing Authority: <strong className="text-[#eef0f5]">{standard.authority}</strong> &bull; Jurisdiction: <strong className="text-[#eef0f5]">{standard.jurisdiction}</strong> &bull; Effective: <strong className="text-[#eef0f5]">{standard.effectiveDate}</strong>
               </p>
             </div>
             <div className="h-12 w-12 rounded-2xl bg-[#00D6B4]/15 border border-[#00D6B4]/30 flex items-center justify-center text-[#00D6B4] shrink-0">
@@ -236,12 +236,12 @@ export default function StandardDetailPage({
             </div>
           </div>
 
-          <p className="text-sm text-[#94A3B8] leading-relaxed">
+          <p className="text-sm text-[#a3a9b8] leading-relaxed">
             {standard.summary}
           </p>
 
           <div className="space-y-4">
-            <h2 className="text-base font-bold text-[#F1F5F9] flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#eef0f5] flex items-center gap-2">
               <FileText className="h-4 w-4 text-[#00D6B4]" /> Regulatory Clauses & Technical Validation
             </h2>
 
@@ -249,20 +249,20 @@ export default function StandardDetailPage({
               {standard.clauses.map((clause) => (
                 <div
                   key={clause.number}
-                  className="p-4 bg-[#172638] rounded-xl border border-[#304257] space-y-2"
+                  className="p-4 bg-[#1a1e28] rounded-xl border border-white/[0.08] space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="badge badge-xs bg-[#00D6B4] text-[#0B1220] font-mono font-black">
+                    <span className="badge badge-xs bg-[#00D6B4] text-[#0b0d14] font-mono font-medium">
                       Clause {clause.number}
                     </span>
-                    <span className="text-[11px] text-[#A3E635] font-bold flex items-center gap-1">
+                    <span className="text-[11px] text-[#4cc38a] font-bold flex items-center gap-1">
                       <CheckCircle2 className="h-3.5 w-3.5" /> Compliant Implementation
                     </span>
                   </div>
-                  <p className="text-xs text-[#F1F5F9] font-semibold">
+                  <p className="text-xs text-[#eef0f5] font-semibold">
                     {clause.requirement}
                   </p>
-                  <div className="p-2.5 bg-[#0B1220] rounded-lg border border-[#304257]/80 text-[11px] text-[#00D6B4] font-mono">
+                  <div className="p-2.5 bg-[#0b0d14] rounded-lg border border-white/[0.08]/80 text-[11px] text-[#00D6B4] font-mono">
                     Proof: {clause.pharmaTraceProof}
                   </div>
                 </div>
@@ -270,15 +270,15 @@ export default function StandardDetailPage({
             </div>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#304257]">
-            <h2 className="text-sm font-bold text-[#F1F5F9] flex items-center gap-2">
+          <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+            <h2 className="text-sm font-bold text-[#eef0f5] flex items-center gap-2">
               <Lock className="h-4 w-4 text-[#00D6B4]" /> Implemented Technical Controls
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {standard.technicalControls.map((ctrl, idx) => (
                 <div
                   key={idx}
-                  className="p-3 bg-[#172638]/60 rounded-xl border border-[#304257] text-xs text-[#94A3B8] flex items-start gap-2"
+                  className="p-3 bg-[#1a1e28]/60 rounded-xl border border-white/[0.08] text-xs text-[#a3a9b8] flex items-start gap-2"
                 >
                   <CheckCircle2 className="h-4 w-4 text-[#00D6B4] shrink-0 mt-0.5" />
                   <span>{ctrl}</span>
