@@ -70,7 +70,7 @@ export function UserOpStatusDrawer() {
     switch (status) {
       case 'CONFIRMED':
         return (
-          <span className="text-[10px] font-mono font-bold text-[#A3E635] bg-[#A3E635]/15 px-2 py-0.5 rounded flex items-center gap-1">
+          <span className="text-[10px] font-mono font-bold text-[#4cc38a] bg-[#4cc38a]/15 px-2 py-0.5 rounded flex items-center gap-1">
             <CheckCircle2 className="h-3 w-3" /> Confirmed
           </span>
         );
@@ -88,7 +88,7 @@ export function UserOpStatusDrawer() {
         );
       default:
         return (
-          <span className="text-[10px] font-mono font-bold text-[#FBBF24] bg-[#FBBF24]/15 px-2 py-0.5 rounded">
+          <span className="text-[10px] font-mono font-bold text-[#e5a93c] bg-[#e5a93c]/15 px-2 py-0.5 rounded">
             Submitted
           </span>
         );
@@ -100,7 +100,7 @@ export function UserOpStatusDrawer() {
       <div className="fixed bottom-3 right-3 z-40">
         <button
           onClick={() => handleDismiss(false)}
-          className="h-8 w-8 rounded-full bg-[#172638] border border-[#00D6B4]/40 text-[#00D6B4] shadow-2xl flex items-center justify-center hover:bg-[#243247] hover:border-[#00D6B4] transition"
+          className="h-8 w-8 rounded-full bg-[#1a1e28] border border-[#00D6B4]/40 text-[#00D6B4] shadow-2xl flex items-center justify-center hover:bg-[#11141c] hover:border-[#00D6B4] transition"
           title="Restore ERC-4337 Status Drawer"
         >
           <Fuel className="h-3.5 w-3.5" />
@@ -111,17 +111,17 @@ export function UserOpStatusDrawer() {
 
   return (
     <div className={`fixed bottom-3 right-3 z-40 transition-all duration-300 ${isOpen ? 'max-w-md w-full' : 'max-w-xs sm:max-w-sm w-auto'}`}>
-      <div className="bg-[#172638] border border-[#304257] rounded-xl shadow-2xl overflow-hidden transition-all duration-300">
+      <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden transition-all duration-300">
         <div
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2.5 px-3 bg-[#0B1220] flex items-center justify-between cursor-pointer hover:bg-[#0B1220]/80 transition select-none"
+          className="p-2.5 px-3 bg-[#0b0d14] flex items-center justify-between cursor-pointer hover:bg-[#0b0d14]/80 transition select-none"
         >
           <div className="flex items-center gap-2">
             <div className="h-6 w-6 rounded-lg bg-[#00D6B4]/15 text-[#00D6B4] flex items-center justify-center shrink-0">
               <Fuel className="h-3.5 w-3.5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-[#F1F5F9] whitespace-nowrap">ERC-4337 Account Abstraction</span>
+              <span className="text-xs font-bold text-[#eef0f5] whitespace-nowrap">ERC-4337 Account Abstraction</span>
               <span className="text-[10px] text-[#00D6B4] block font-mono whitespace-nowrap">
                 Gasless &bull; Sponsored by PharmaPaymaster
               </span>
@@ -129,11 +129,11 @@ export function UserOpStatusDrawer() {
           </div>
 
           <div className="flex items-center gap-1.5 ml-2 shrink-0">
-            <span className="text-[10px] font-mono text-[#94A3B8] whitespace-nowrap">{activeOps.length} Active</span>
+            <span className="text-[10px] font-mono text-[#a3a9b8] whitespace-nowrap">{activeOps.length} Active</span>
             {isOpen ? (
-              <ChevronDown className="h-3.5 w-3.5 text-[#94A3B8]" />
+              <ChevronDown className="h-3.5 w-3.5 text-[#a3a9b8]" />
             ) : (
-              <ChevronUp className="h-3.5 w-3.5 text-[#94A3B8]" />
+              <ChevronUp className="h-3.5 w-3.5 text-[#a3a9b8]" />
             )}
             <button
               type="button"
@@ -141,7 +141,7 @@ export function UserOpStatusDrawer() {
                 e.stopPropagation();
                 handleDismiss(true);
               }}
-              className="p-1 hover:bg-[#243247] rounded-md text-[#94A3B8] hover:text-[#F1F5F9] transition"
+              className="p-1 hover:bg-[#11141c] rounded-md text-[#a3a9b8] hover:text-[#eef0f5] transition"
               title="Minimize widget"
             >
               <X className="h-3.5 w-3.5" />
@@ -150,18 +150,18 @@ export function UserOpStatusDrawer() {
         </div>
 
         {isOpen && (
-          <div className="p-4 space-y-3 max-h-72 overflow-y-auto bg-[#172638] border-t border-[#304257]/60">
+          <div className="p-4 space-y-3 max-h-72 overflow-y-auto bg-[#1a1e28] border-t border-white/[0.08]/60">
             {activeOps.map((op, idx) => (
               <div
                 key={op.userOpHash || idx}
-                className="bg-[#243247] border border-[#304257] rounded-xl p-3 space-y-2 text-xs"
+                className="bg-[#11141c] border border-white/[0.08] rounded-xl p-3 space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#F1F5F9]">{op.action}</span>
+                  <span className="font-bold text-[#eef0f5]">{op.action}</span>
                   {getStatusBadge(op.status)}
                 </div>
 
-                <div className="text-[11px] font-mono text-[#94A3B8] space-y-1">
+                <div className="text-[11px] font-mono text-[#a3a9b8] space-y-1">
                   <div className="flex items-center justify-between">
                     <span>UserOp Hash</span>
                     <button
@@ -185,7 +185,7 @@ export function UserOpStatusDrawer() {
                   {op.blockNumber && (
                     <div className="flex items-center justify-between">
                       <span>Confirmed Block</span>
-                      <span className="text-[#F1F5F9]">#{op.blockNumber}</span>
+                      <span className="text-[#eef0f5]">#{op.blockNumber}</span>
                     </div>
                   )}
                 </div>
