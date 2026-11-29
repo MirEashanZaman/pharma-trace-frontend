@@ -468,6 +468,7 @@ export default function HomePage() {
           <div className="flex items-center gap-4">
             <Link href="/standards" className="hover:text-[#eef0f5] transition-colors">Standards</Link>
             <Link href="/catalog" className="hover:text-[#eef0f5] transition-colors">Catalog</Link>
+            <Link href="/cloud" className="hover:text-[#eef0f5] transition-colors">Cloud</Link>
             <Link href="/ledger" className="hover:text-[#eef0f5] transition-colors">Ledger</Link>
           </div>
         </div>
