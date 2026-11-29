@@ -180,11 +180,11 @@ export default function GovernancePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9]">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5]">
       <Navigation />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#00D6B4]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -197,11 +197,11 @@ export default function GovernancePage() {
                   MULTI-SIG REGULATORY TIMELOCK
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F1F5F9] flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#eef0f5] flex items-center gap-3">
                 <Vote className="h-7 w-7 text-[#00D6B4]" />
                 Multi-Sig Regulatory Governance & Timelock Portal
               </h1>
-              <p className="text-[#94A3B8] text-sm mt-1 max-w-3xl">
+              <p className="text-[#a3a9b8] text-sm mt-1 max-w-3xl">
                 OpenZeppelin TimelockController governance with multi-signature quorum for drug recalls, formula deprecation,
                 and emergency compliance halts. Requires 2/3 regulatory guardian signatures and delay verification.
               </p>
@@ -211,7 +211,7 @@ export default function GovernancePage() {
               <button
                 onClick={loadGovernanceData}
                 disabled={loading}
-                className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl flex items-center gap-1.5"
+                className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl flex items-center gap-1.5"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 <span>Refresh Proposals</span>
@@ -237,9 +237,9 @@ export default function GovernancePage() {
           </div>
         )}
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-            <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
               <Users className="h-5 w-5 text-[#00D6B4]" />
               Regulatory Guardian Node Quorum (FDA, EMA, WHO)
             </h2>
@@ -250,7 +250,7 @@ export default function GovernancePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {guardians.length === 0 ? (
-              <div className="col-span-3 text-xs text-[#94A3B8] font-mono">
+              <div className="col-span-3 text-xs text-[#a3a9b8] font-mono">
                 Connecting to EVM Guardian Registry...
               </div>
             ) : (
@@ -265,8 +265,8 @@ export default function GovernancePage() {
                     onClick={() => setSelectedGuardian(addr)}
                     className={`p-4 rounded-xl border cursor-pointer transition ${
                       isSelected
-                        ? 'bg-[#00D6B4]/10 border-[#00D6B4] text-[#F1F5F9]'
-                        : 'bg-[#0B1220] border-[#304257] text-[#94A3B8] hover:border-[#00D6B4]/50'
+                        ? 'bg-[#00D6B4]/10 border-[#00D6B4] text-[#eef0f5]'
+                        : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8] hover:border-[#00D6B4]/50'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
@@ -277,8 +277,8 @@ export default function GovernancePage() {
                         {jurisdiction}
                       </span>
                     </div>
-                    <div className="font-mono text-xs truncate text-[#F1F5F9]">{addr}</div>
-                    <div className="text-[11px] text-[#94A3B8] mt-2 flex items-center gap-1">
+                    <div className="font-mono text-xs truncate text-[#eef0f5]">{addr}</div>
+                    <div className="text-[11px] text-[#a3a9b8] mt-2 flex items-center gap-1">
                       <KeyRound className="h-3 w-3 text-[#00D6B4]" />
                       <span>{isSelected ? 'Active Guardian' : 'Click to activate for voting'}</span>
                     </div>
@@ -289,9 +289,9 @@ export default function GovernancePage() {
           </div>
         </div>
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-            <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
               <FileCheck className="h-5 w-5 text-[#00D6B4]" />
               Queue Regulatory Timelock Proposal
             </h2>
@@ -300,48 +300,48 @@ export default function GovernancePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Proposal Directive Description</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Proposal Directive Description</label>
                 <input
                   type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Enter proposal description (e.g. Emergency Recall)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Target Contract Address</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Target Contract Address</label>
                 <input
                   type="text"
                   value={targetAddress}
                   onChange={(e) => setTargetAddress(e.target.value)}
                   placeholder="Enter target contract address (0x...)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Calldata Payload (Hex)</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Calldata Payload (Hex)</label>
                 <input
                   type="text"
                   value={callDataHex}
                   onChange={(e) => setCallDataHex(e.target.value)}
                   placeholder="Enter calldata payload (0x...)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Timelock Delay (Seconds)</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Timelock Delay (Seconds)</label>
                 <input
                   type="number"
                   value={delaySeconds}
                   onChange={(e) => setDelaySeconds(e.target.value)}
                   placeholder="Enter timelock delay in seconds (e.g. 86400)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
             </div>
@@ -350,44 +350,44 @@ export default function GovernancePage() {
           <button
             onClick={handleCreateProposal}
             disabled={loading}
-            className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-bold rounded-xl h-10"
+            className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10"
           >
             Submit Proposal with Active Guardian ({typeof selectedGuardian === 'string' && selectedGuardian ? `${selectedGuardian.slice(0, 8)}...` : 'None'})
           </button>
         </div>
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#304257] pb-4">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
             <div>
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Clock className="h-5 w-5 text-[#00D6B4]" />
                 Timelock Proposal Ledger & Guardian Signatures
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#a3a9b8] mt-0.5">
                 Inspect proposals queued in timelock. Sign with guardian nodes or execute after delay expiry.
               </p>
             </div>
           </div>
 
           {proposals.length === 0 ? (
-            <div className="text-center py-12 border border-dashed border-[#304257] rounded-xl">
-              <Vote className="h-10 w-10 text-[#304257] mx-auto mb-2" />
-              <p className="text-sm font-semibold text-[#94A3B8]">No governance proposals currently queued</p>
-              <p className="text-xs text-[#94A3B8] mt-1">Submit a proposal above to initiate regulatory timelock.</p>
+            <div className="text-center py-12 border border-dashed border-white/[0.08] rounded-xl">
+              <Vote className="h-10 w-10 text-[#232734] mx-auto mb-2" />
+              <p className="text-sm font-semibold text-[#a3a9b8]">No governance proposals currently queued</p>
+              <p className="text-xs text-[#a3a9b8] mt-1">Submit a proposal above to initiate regulatory timelock.</p>
             </div>
           ) : (
             <div className="space-y-4">
               {proposals.map((prop) => (
                 <div
                   key={prop.id || prop.proposalId}
-                  className="bg-[#0B1220] border border-[#304257] rounded-xl p-5 space-y-3"
+                  className="bg-[#0b0d14] border border-white/[0.08] rounded-xl p-5 space-y-3"
                 >
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-[#304257]/60 pb-3">
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-white/[0.08]/60 pb-3">
                     <div>
                       <span className="font-mono text-xs text-[#00D6B4] font-bold">
                         {prop.id || prop.proposalId}
                       </span>
-                      <h3 className="text-sm font-bold text-[#F1F5F9] mt-0.5">{prop.description}</h3>
+                      <h3 className="text-sm font-bold text-[#eef0f5] mt-0.5">{prop.description}</h3>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -409,28 +409,28 @@ export default function GovernancePage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div>
-                      <span className="text-[#94A3B8]">Target: </span>
-                      <span className="font-mono text-[#F1F5F9]">{prop.target?.slice(0, 10)}...</span>
+                      <span className="text-[#a3a9b8]">Target: </span>
+                      <span className="font-mono text-[#eef0f5]">{prop.target?.slice(0, 10)}...</span>
                     </div>
                     <div>
-                      <span className="text-[#94A3B8]">Confirmations: </span>
+                      <span className="text-[#a3a9b8]">Confirmations: </span>
                       <span className="font-mono text-[#00D6B4] font-bold">
                         {prop.confirmations?.length || 0} / 2 Guardians
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#94A3B8]">ETA: </span>
+                      <span className="text-[#a3a9b8]">ETA: </span>
                       <span className="font-mono text-amber-300">
                         {prop.eta ? new Date(prop.eta * 1000).toLocaleString() : 'Immediate / Pending'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-2 border-t border-[#304257]/40">
+                  <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]/40">
                     <button
                       onClick={() => handleConfirmProposal(prop.id || prop.proposalId)}
                       disabled={loading || prop.status === 'EXECUTED' || prop.status === 'CANCELLED'}
-                      className="btn btn-xs bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-lg"
+                      className="btn btn-xs bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-lg"
                     >
                       <KeyRound className="h-3 w-3" />
                       <span>Confirm (Guardian Sign)</span>
@@ -439,7 +439,7 @@ export default function GovernancePage() {
                     <button
                       onClick={() => handleExecuteProposal(prop.id || prop.proposalId)}
                       disabled={loading || prop.status === 'EXECUTED' || prop.status === 'CANCELLED'}
-                      className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#F1F5F9] border-none rounded-lg"
+                      className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#eef0f5] border-none rounded-lg"
                     >
                       <Play className="h-3 w-3" />
                       <span>Execute Proposal</span>
@@ -448,7 +448,7 @@ export default function GovernancePage() {
                     <button
                       onClick={() => handleCancelProposal(prop.id || prop.proposalId)}
                       disabled={loading || prop.status === 'EXECUTED' || prop.status === 'CANCELLED'}
-                      className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#F1F5F9] border-none rounded-lg"
+                      className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#eef0f5] border-none rounded-lg"
                     >
                       <Ban className="h-3 w-3" />
                       <span>Guardian Veto</span>
