@@ -492,6 +492,9 @@ function VerifyContent() {
                   value={hashInput}
                   onChange={(e) => setHashInput(e.target.value)}
                   placeholder="Enter your medicine serial number (e.g. SN-2026-AMOX500) or scan barcode"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
                   className="w-full h-12 bg-[#1a1e28] border border-white/[0.08] rounded-xl pl-12 pr-10 text-sm text-[#eef0f5] font-mono shadow-sm placeholder:text-[#a3a9b8]/60 focus:border-[#00D6B4] focus:ring-1 focus:ring-[#00D6B4] focus:outline-none transition"
                 />
                 {hashInput && (
@@ -515,26 +518,28 @@ function VerifyContent() {
               </Button>
             </form>
 
-            <Button
-              type="button"
-              onClick={() => setShowScanner(true)}
-              variant="secondary"
-              className="h-12 px-5 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm shrink-0 border border-white/[0.08] hover:border-[#00D6B4] bg-[#11141c] hover:bg-[#1E2E44] text-[#eef0f5] transition"
-            >
-              <Camera className="h-4 w-4 text-[#00D6B4]" />
-              <span>Scan Package Barcode</span>
-            </Button>
+            <div className="grid grid-cols-2 lg:flex gap-2.5">
+              <Button
+                type="button"
+                onClick={() => setShowScanner(true)}
+                variant="secondary"
+                className="h-12 px-3 sm:px-5 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm border border-white/[0.08] hover:border-[#00D6B4] bg-[#11141c] hover:bg-[#1E2E44] text-[#eef0f5] transition min-h-[44px]"
+              >
+                <Camera className="h-4 w-4 text-[#00D6B4]" />
+                <span className="truncate">Scan Barcode</span>
+              </Button>
 
-            <Button
-              type="button"
-              onClick={() => setShowEmbedModal(true)}
-              variant="secondary"
-              className="h-12 px-4 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm shrink-0 border border-white/[0.08] hover:border-white/20 bg-[#11141c] hover:bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition"
-              title="Embed this verifier in any hospital, pharmacy, or partner web platform"
-            >
-              <Code2 className="h-4 w-4 text-[#00D6B4]" />
-              <span className="hidden sm:inline">Embed on Platform</span>
-            </Button>
+              <Button
+                type="button"
+                onClick={() => setShowEmbedModal(true)}
+                variant="secondary"
+                className="h-12 px-3 sm:px-4 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm border border-white/[0.08] hover:border-white/20 bg-[#11141c] hover:bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition min-h-[44px]"
+                title="Embed this verifier in any hospital, pharmacy, or partner web platform"
+              >
+                <Code2 className="h-4 w-4 text-[#00D6B4]" />
+                <span className="truncate">Embed Platform</span>
+              </Button>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#a3a9b8]">
