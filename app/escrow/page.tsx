@@ -259,11 +259,11 @@ export default function EscrowPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9]">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5]">
       <Navigation />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#00D6B4]/5 rounded-full blur-3xl pointer-events-none" />
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -276,11 +276,11 @@ export default function EscrowPage() {
                   CHAINLINK AUTOMATION 2.0
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F1F5F9] flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#eef0f5] flex items-center gap-3">
                 <Scale className="h-7 w-7 text-[#00D6B4]" />
                 Cold-Chain Escrow & Autonomous Settlement
               </h1>
-              <p className="text-[#94A3B8] text-sm mt-1 max-w-3xl">
+              <p className="text-[#a3a9b8] text-sm mt-1 max-w-3xl">
                 Multi-party commercial payment escrow locked against real-time IoT temperature criteria. Chainlink Automation Keepers
                 and BFT multi-sensor consensus trigger autonomous settlement or breach refunds.
               </p>
@@ -290,7 +290,7 @@ export default function EscrowPage() {
               <button
                 onClick={handleCheckAutomation}
                 disabled={loading}
-                className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl flex items-center gap-1.5"
+                className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl flex items-center gap-1.5"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 <span>Check Keeper</span>
@@ -316,14 +316,14 @@ export default function EscrowPage() {
           </div>
         )}
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#304257] pb-4">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
             <div>
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Radio className="h-5 w-5 text-[#00D6B4]" />
                 Chainlink Automation 2.0 Relayer Daemon
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#a3a9b8] mt-0.5">
                 On-chain checkUpkeep & performUpkeep simulation with automated timeout refunds and consensus settlements.
               </p>
             </div>
@@ -331,7 +331,7 @@ export default function EscrowPage() {
             <button
               onClick={handlePollAutomation}
               disabled={loading}
-              className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-bold rounded-xl px-4"
+              className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl px-4"
             >
               <Zap className="h-4 w-4" />
               <span>Poll & Execute Upkeep Now</span>
@@ -339,14 +339,14 @@ export default function EscrowPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="bg-[#0B1220] border border-[#304257] rounded-xl p-4 min-w-0">
-              <span className="text-xs text-[#94A3B8] font-medium">Keeper upkeep status</span>
+            <div className="bg-[#0b0d14] border border-white/[0.08] rounded-xl p-4 min-w-0">
+              <span className="text-xs text-[#a3a9b8] font-medium">Keeper upkeep status</span>
               <div className="mt-2 flex items-center gap-2">
                 <span
                   className={`badge badge-sm font-medium ${
                     upkeepStatus?.upkeepNeeded
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                      : 'bg-slate-700 text-[#94A3B8] border-transparent'
+                      : 'bg-slate-700 text-[#a3a9b8] border-transparent'
                   }`}
                 >
                   {upkeepStatus?.upkeepNeeded ? 'Pending execution' : 'Idle (optimal)'}
@@ -354,8 +354,8 @@ export default function EscrowPage() {
               </div>
             </div>
 
-            <div className="bg-[#0B1220] border border-[#304257] rounded-xl p-4 min-w-0">
-              <span className="text-xs text-[#94A3B8] font-medium">Upkeep perform bytes</span>
+            <div className="bg-[#0b0d14] border border-white/[0.08] rounded-xl p-4 min-w-0">
+              <span className="text-xs text-[#a3a9b8] font-medium">Upkeep perform bytes</span>
               <div className="text-xs font-mono text-[#00D6B4] mt-2 truncate">
                 {upkeepStatus?.performData && upkeepStatus.performData !== '0x'
                   ? upkeepStatus.performData
@@ -363,8 +363,8 @@ export default function EscrowPage() {
               </div>
             </div>
 
-            <div className="bg-[#0B1220] border border-[#304257] rounded-xl p-4 min-w-0">
-              <span className="text-xs text-[#94A3B8] font-medium">Last relayer execution</span>
+            <div className="bg-[#0b0d14] border border-white/[0.08] rounded-xl p-4 min-w-0">
+              <span className="text-xs text-[#a3a9b8] font-medium">Last relayer execution</span>
               <div className="text-xs font-mono text-cyan-300 mt-2 truncate">
                 {pollResult?.executedOrders?.length
                   ? `${pollResult.executedOrders.length} Order(s) Processed`
@@ -375,9 +375,9 @@ export default function EscrowPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <DollarSign className="h-5 w-5 text-[#00D6B4]" />
                 Lock Commercial Delivery Escrow
               </h2>
@@ -385,96 +385,96 @@ export default function EscrowPage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Batch / Drug Serial Number</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Batch / Drug Serial Number</label>
                 <input
                   type="text"
                   value={serialNumber}
                   onChange={(e) => setSerialNumber(e.target.value)}
                   placeholder="Enter your serial number (e.g. SN-COLD-VACCINE-01)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#94A3B8] block mb-1">Seller Address</label>
+                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Seller Address</label>
                   <input
                     type="text"
                     value={sellerAddress}
                     onChange={(e) => setSellerAddress(e.target.value)}
                     placeholder="Enter seller wallet address (0x...)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#94A3B8] block mb-1">Buyer Address</label>
+                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Buyer Address</label>
                   <input
                     type="text"
                     value={buyerAddress}
                     onChange={(e) => setBuyerAddress(e.target.value)}
                     placeholder="Enter buyer wallet address (0x...)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#94A3B8] block mb-1">Amount (ETH)</label>
+                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Amount (ETH)</label>
                   <input
                     type="number"
                     value={amountEth}
                     onChange={(e) => setAmountEth(e.target.value)}
                     placeholder="Enter escrow amount (e.g. 5.0)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#94A3B8] block mb-1">Min Temp (°C)</label>
+                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Min Temp (°C)</label>
                   <input
                     type="number"
                     value={minTemp}
                     onChange={(e) => setMinTemp(e.target.value)}
                     placeholder="Enter min temp (e.g. 2.0)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#94A3B8] block mb-1">Max Temp (°C)</label>
+                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Max Temp (°C)</label>
                   <input
                     type="number"
                     value={maxTemp}
                     onChange={(e) => setMaxTemp(e.target.value)}
                     placeholder="Enter max temp (e.g. 8.0)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Delivery Timeout Window (Seconds)</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Delivery Timeout Window (Seconds)</label>
                 <input
                   type="number"
                   value={timeoutSeconds}
                   onChange={(e) => setTimeoutSeconds(e.target.value)}
                   placeholder="Enter timeout window in seconds (e.g. 86400)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <button
                 onClick={handleCreateOrder}
                 disabled={loading}
-                className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-bold rounded-xl h-10 mt-2"
+                className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10 mt-2"
               >
                 Deposit & Lock Escrow
               </button>
             </div>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Search className="h-5 w-5 text-[#00D6B4]" />
                 Inspect & Settle Escrow Order
               </h2>
@@ -486,28 +486,28 @@ export default function EscrowPage() {
                 placeholder="Enter escrow order ID (0x...)"
                 value={searchOrderId}
                 onChange={(e) => setSearchOrderId(e.target.value)}
-                className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
               />
               <button
                 onClick={() => handleFetchOrder(searchOrderId)}
                 disabled={loading}
-                className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl px-4 shrink-0"
+                className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl px-4 shrink-0"
               >
                 Inspect
               </button>
             </div>
 
             {activeOrder ? (
-              <div className="p-4 bg-[#0B1220] rounded-xl border border-[#304257] space-y-3 min-w-0">
+              <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-3 min-w-0">
                 <div className="flex items-center justify-between gap-2 min-w-0">
-                  <span className="text-xs text-[#94A3B8] shrink-0">Order Identifier</span>
+                  <span className="text-xs text-[#a3a9b8] shrink-0">Order Identifier</span>
                   <span className="font-mono text-xs text-[#00D6B4] font-bold truncate text-right min-w-0 flex-1">
                     {activeOrder.orderId}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#94A3B8]">Status</span>
+                  <span className="text-xs text-[#a3a9b8]">Status</span>
                   <span
                     className={`badge badge-xs font-bold ${
                       activeOrder.status === 'LOCKED'
@@ -522,30 +522,30 @@ export default function EscrowPage() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-xs text-[#94A3B8]">Amount</span>
-                  <span className="font-mono text-xs text-[#F1F5F9] font-bold">
+                  <span className="text-xs text-[#a3a9b8]">Amount</span>
+                  <span className="font-mono text-xs text-[#eef0f5] font-bold">
                     {activeOrder.amountEth || activeOrder.amount} ETH
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 min-w-0">
-                  <span className="text-xs text-[#94A3B8] shrink-0">Serial</span>
-                  <span className="font-mono text-xs text-[#F1F5F9] truncate text-right min-w-0 flex-1">{activeOrder.serialNumber}</span>
+                  <span className="text-xs text-[#a3a9b8] shrink-0">Serial</span>
+                  <span className="font-mono text-xs text-[#eef0f5] truncate text-right min-w-0 flex-1">{activeOrder.serialNumber}</span>
                 </div>
 
-                <div className="pt-2 border-t border-[#304257] space-y-2">
+                <div className="pt-2 border-t border-white/[0.08] space-y-2">
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       onClick={handleManualRelease}
                       disabled={loading || activeOrder.status !== 'LOCKED'}
-                      className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#F1F5F9] border-none rounded-lg"
+                      className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#eef0f5] border-none rounded-lg"
                     >
                       Buyer Release
                     </button>
                     <button
                       onClick={handleRefund}
                       disabled={loading || activeOrder.status !== 'LOCKED'}
-                      className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#F1F5F9] border-none rounded-lg"
+                      className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#eef0f5] border-none rounded-lg"
                     >
                       Breach Refund
                     </button>
@@ -554,28 +554,28 @@ export default function EscrowPage() {
                   <button
                     onClick={() => handleConsensusRelease(false)}
                     disabled={loading || activeOrder.status !== 'LOCKED'}
-                    className="btn btn-xs w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-bold rounded-lg"
+                    className="btn btn-xs w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-lg"
                   >
                     Sensor Consensus Auto-Release
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="text-center py-8 border border-dashed border-[#304257] rounded-xl text-xs text-[#94A3B8]">
+              <div className="text-center py-8 border border-dashed border-white/[0.08] rounded-xl text-xs text-[#a3a9b8]">
                 Select or create an escrow order to evaluate real-time settlement criteria.
               </div>
             )}
           </div>
         </div>
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#304257] pb-4">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
             <div>
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Cpu className="h-5 w-5 text-[#00D6B4]" />
                 ERC-4337 Account Abstraction Gas Sponsorship Engine
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#a3a9b8] mt-0.5">
                 Zero-gas hospital and pharmacy transactions sponsored via enterprise PharmaPaymaster contract.
               </p>
             </div>
@@ -583,23 +583,23 @@ export default function EscrowPage() {
             <button
               onClick={handleTestSponsorship}
               disabled={loading}
-              className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl shrink-0"
+              className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl shrink-0"
             >
               Simulate Paymaster Sponsorship
             </button>
           </div>
 
           {aaStatus && (
-            <div className="p-4 bg-[#0B1220] rounded-xl border border-[#304257] space-y-2 text-xs font-mono min-w-0">
+            <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-2 text-xs font-mono min-w-0">
               <div className="flex items-center justify-between text-emerald-400 font-bold">
                 <span>PAYMASTER SPONSORSHIP STATUS</span>
                 <span>SPONSORED (VALID)</span>
               </div>
-              <div className="text-[#94A3B8] break-all">
+              <div className="text-[#a3a9b8] break-all">
                 PaymasterAndData: <span className="text-[#00D6B4]">{aaStatus.paymasterAndData}</span>
               </div>
-              <div className="text-[#94A3B8] break-all">
-                Sponsor Address: <span className="text-[#F1F5F9]">{aaStatus.paymasterAddress}</span>
+              <div className="text-[#a3a9b8] break-all">
+                Sponsor Address: <span className="text-[#eef0f5]">{aaStatus.paymasterAddress}</span>
               </div>
             </div>
           )}
