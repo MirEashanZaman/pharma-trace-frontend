@@ -127,7 +127,7 @@ export function PwaInstaller({ showButton = true }: { showButton?: boolean } = {
 
       {/* Floating Auto-Prompt Install Banner */}
       {showBanner && !installed && (
-        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-[#141824]/95 backdrop-blur-md border border-[#00D6B4]/40 rounded-xl p-4 shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-300">
+        <div className="fixed bottom-3 inset-x-3 sm:bottom-4 sm:left-auto sm:right-6 sm:max-w-md z-50 bg-[#141824]/95 backdrop-blur-md border border-[#00D6B4]/40 rounded-2xl p-4 shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-300 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <div className="flex items-start gap-3">
             <PharmaTraceLogo size="sm" className="shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
@@ -136,10 +136,10 @@ export function PwaInstaller({ showButton = true }: { showButton?: boolean } = {
                 <button
                   type="button"
                   onClick={handleDismissBanner}
-                  className="text-[#7a8296] hover:text-[#eef0f5] p-0.5"
+                  className="h-7 w-7 flex items-center justify-center rounded-lg text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-white/[0.08] transition"
                   aria-label="Dismiss banner"
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
               <p className="text-[11px] text-[#a3a9b8] mt-1 leading-snug">
@@ -149,7 +149,7 @@ export function PwaInstaller({ showButton = true }: { showButton?: boolean } = {
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#07080d] text-xs font-medium px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors"
+                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#07080d] text-xs font-medium px-4 py-2 rounded-xl flex items-center justify-center gap-1.5 transition-colors min-h-[42px] shrink-0"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Install App</span>
@@ -157,7 +157,7 @@ export function PwaInstaller({ showButton = true }: { showButton?: boolean } = {
                 <button
                   type="button"
                   onClick={handleDismissBanner}
-                  className="text-[11px] text-[#7a8296] hover:text-[#eef0f5] px-2 py-1 transition-colors"
+                  className="text-[11px] text-[#7a8296] hover:text-[#eef0f5] px-3 py-2 min-h-[42px] transition-colors"
                 >
                   Not Now
                 </button>
