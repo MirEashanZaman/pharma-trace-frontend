@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { getStoredUser, logoutUser, UserProfile } from '@/lib/api';
 import { Button } from '@/components/ui/button';
+import { PwaInstaller } from './pwa-installer';
 
 export function Navigation({
   walletAddress,
@@ -213,6 +214,8 @@ export function Navigation({
               Ctrl K
             </kbd>
           </button>
+
+          <PwaInstaller />
 
           <div className="hidden md:flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#11141c] border border-white/[0.06] text-[11px] font-mono text-[#a3a9b8]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]"></span>
