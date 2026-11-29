@@ -251,12 +251,12 @@ export default async function LiveLedgerPage() {
             <table className="table w-full text-left text-xs">
               <thead className="bg-[#1a1e28] text-[#a3a9b8] text-xs font-medium border-b border-white/[0.08]">
                 <tr>
-                  <th className="py-3 px-4">Serial number</th>
-                  <th className="py-3 px-4">Medicine & formulation</th>
-                  <th className="py-3 px-4">Manufacturer</th>
-                  <th className="py-3 px-4">Live IoT temp</th>
-                  <th className="py-3 px-4">Custody lifecycle</th>
-                  <th className="py-3 px-4">Audit status</th>
+                  <th scope="col" className="py-3 px-4">Serial number</th>
+                  <th scope="col" className="py-3 px-4">Medicine & formulation</th>
+                  <th scope="col" className="py-3 px-4">Manufacturer</th>
+                  <th scope="col" className="py-3 px-4">Live IoT temp</th>
+                  <th scope="col" className="py-3 px-4">Custody lifecycle</th>
+                  <th scope="col" className="py-3 px-4">Audit status</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.08]">
