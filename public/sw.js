@@ -1,8 +1,13 @@
-const CACHE_NAME = 'pharmatrace-pwa-v1';
+const CACHE_NAME = 'pharmatrace-pwa-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/verify',
+  '/cloud',
   '/manifest.webmanifest',
+  '/icon-192.png',
+  '/icon-512.png',
+  '/apple-touch-icon.png',
+  '/icon.svg',
   '/favicon.ico',
 ];
 
