@@ -19,24 +19,29 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: 'Verify',
         description: 'Verify pharmaceutical barcode authenticity on Ethereum',
         url: '/verify',
-        icons: [{ src: '/favicon.ico', sizes: '48x48' }],
+        icons: [{ src: '/icon.svg', sizes: 'any' }],
       },
       {
         name: 'Operations Console',
         short_name: 'Console',
         description: 'Multi-stakeholder pharmaceutical operations dashboard',
         url: '/dashboard',
-        icons: [{ src: '/favicon.ico', sizes: '48x48' }],
+        icons: [{ src: '/icon.svg', sizes: 'any' }],
       },
       {
         name: 'Cryptographic Ledger',
         short_name: 'Ledger',
         description: 'Inspect immutable hash-chain event audit trail',
         url: '/ledger',
-        icons: [{ src: '/favicon.ico', sizes: '48x48' }],
+        icons: [{ src: '/icon.svg', sizes: 'any' }],
       },
     ],
     icons: [
+      {
+        src: '/icon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
+      },
       {
         src: '/favicon.ico',
         sizes: '48x48 32x32 16x16',
