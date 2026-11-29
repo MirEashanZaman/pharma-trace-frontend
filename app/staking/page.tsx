@@ -210,20 +210,18 @@ export default function StakingPage() {
       <Navigation />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#00D6B4]/5 rounded-full blur-3xl pointer-events-none" />
-          
+        <div className="bg-[#11141c] border border-white/[0.08] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-sm">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <span className="badge badge-sm bg-[#00D6B4]/20 text-[#00D6B4] border border-[#00D6B4]/30 font-mono font-bold">
-                  EVM CONTRACT: PharmaStaking.sol
+                <span className="badge badge-sm bg-[#00D6B4]/15 text-[#00D6B4] border border-[#00D6B4]/30 font-mono font-medium">
+                  PharmaStaking.sol
                 </span>
-                <span className="badge badge-sm bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono font-bold">
-                  SLA BOND COLLATERAL
+                <span className="badge badge-sm bg-[#1a1e28] text-[#a3a9b8] border border-white/[0.08] font-mono font-medium">
+                  SLA bond collateral
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#eef0f5] flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#eef0f5] flex items-center gap-3">
                 <Lock className="h-7 w-7 text-[#00D6B4]" />
                 Carrier Collateral Staking & Bond Portal
               </h1>
