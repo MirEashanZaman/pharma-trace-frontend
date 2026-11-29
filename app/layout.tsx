@@ -44,13 +44,14 @@ export const metadata: Metadata = {
   authors: [{ name: "PharmaTrace Enterprise Consortium" }],
   creator: "PharmaTrace",
   publisher: "PharmaTrace Protocol",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
       { url: "/favicon.ico" },
     ],
     apple: [
-      { url: "/icon.svg" },
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   formatDetection: {
