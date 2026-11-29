@@ -453,7 +453,7 @@ function VerifyContent() {
   const epiContent = getEpiTranslations();
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] flex flex-col font-sans">
       <Navigation walletAddress={wallet} onConnectWallet={async () => setWallet(await connectMetaMask())} />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 py-12 w-full">
@@ -465,16 +465,16 @@ function VerifyContent() {
             {cabinetItems.length > 0 && (
               <button
                 onClick={() => setCabinetDrawerOpen(true)}
-                className="btn btn-xs bg-[#172638] hover:bg-[#243247] text-[#00D6B4] border border-[#304257] rounded-lg flex items-center gap-1.5"
+                className="btn btn-xs bg-[#1a1e28] hover:bg-[#11141c] text-[#00D6B4] border border-white/[0.08] rounded-lg flex items-center gap-1.5"
               >
                 <BookmarkPlus className="h-3.5 w-3.5" /> My Cabinet ({cabinetItems.length})
               </button>
             )}
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#F1F5F9]">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#eef0f5]">
             Verify Medication Authenticity
           </h1>
-          <p className="text-[#94A3B8] text-sm max-w-xl mx-auto">
+          <p className="text-[#a3a9b8] text-sm max-w-xl mx-auto">
             Scan your medicine carton or 2D DataMatrix barcode to confirm manufacturer genuineness, legal pharmacy dispensation, expiration countdown, and active safety alerts.
           </p>
         </div>
@@ -483,19 +483,19 @@ function VerifyContent() {
           <div className="flex flex-col lg:flex-row gap-3 items-stretch">
             <form onSubmit={handleVerify} className="relative flex-1 flex flex-col sm:flex-row gap-2.5">
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#94A3B8] pointer-events-none" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#a3a9b8] pointer-events-none" />
                 <input
                   type="text"
                   value={hashInput}
                   onChange={(e) => setHashInput(e.target.value)}
                   placeholder="Enter your medicine serial number (e.g. SN-2026-AMOX500) or scan barcode"
-                  className="w-full h-12 bg-[#172638] border border-[#304257] rounded-xl pl-12 pr-10 text-sm text-[#F1F5F9] font-mono shadow-sm placeholder:text-[#94A3B8]/60 focus:border-[#00D6B4] focus:ring-1 focus:ring-[#00D6B4] focus:outline-none transition"
+                  className="w-full h-12 bg-[#1a1e28] border border-white/[0.08] rounded-xl pl-12 pr-10 text-sm text-[#eef0f5] font-mono shadow-sm placeholder:text-[#a3a9b8]/60 focus:border-[#00D6B4] focus:ring-1 focus:ring-[#00D6B4] focus:outline-none transition"
                 />
                 {hashInput && (
                   <button
                     type="button"
                     onClick={() => setHashInput('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#F1F5F9] p-1 rounded-md transition"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a3a9b8] hover:text-[#eef0f5] p-1 rounded-md transition"
                     aria-label="Clear search input"
                   >
                     <X className="h-4 w-4" />
@@ -505,7 +505,7 @@ function VerifyContent() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="h-12 px-6 bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] rounded-xl font-medium text-xs flex items-center justify-center gap-2 shadow-sm shrink-0 border-0 transition"
+                className="h-12 px-6 bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] rounded-xl font-medium text-xs flex items-center justify-center gap-2 shadow-sm shrink-0 border-0 transition"
               >
                 <CheckCircle2 className="h-4 w-4" />
                 <span>{loading ? 'Verifying...' : 'Verify Medicine'}</span>
@@ -516,16 +516,16 @@ function VerifyContent() {
               type="button"
               onClick={() => setShowScanner(true)}
               variant="secondary"
-              className="h-12 px-5 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm shrink-0 border border-[#304257] hover:border-[#00D6B4] bg-[#243247] hover:bg-[#1E2E44] text-[#F1F5F9] transition"
+              className="h-12 px-5 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm shrink-0 border border-white/[0.08] hover:border-[#00D6B4] bg-[#11141c] hover:bg-[#1E2E44] text-[#eef0f5] transition"
             >
               <Camera className="h-4 w-4 text-[#00D6B4]" />
               <span>Scan Package Barcode</span>
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#94A3B8]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#a3a9b8]">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-medium text-[#94A3B8]">Try sample:</span>
+              <span className="text-xs font-medium text-[#a3a9b8]">Try sample:</span>
               {sampleSerials.map((serial) => (
                 <button
                   key={serial}
@@ -534,7 +534,7 @@ function VerifyContent() {
                     setHashInput(serial);
                     performVerification(serial);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-[#172638] hover:bg-[#243247] border border-[#304257] hover:border-[#00D6B4] text-[#00D6B4] font-mono text-[11px] transition shadow-xs"
+                  className="px-2.5 py-1 rounded-lg bg-[#1a1e28] hover:bg-[#11141c] border border-white/[0.08] hover:border-[#00D6B4] text-[#00D6B4] font-mono text-[11px] transition shadow-xs"
                 >
                   {serial}
                 </button>
@@ -568,15 +568,15 @@ function VerifyContent() {
 
         {result && (
           <div className="space-y-6">
-            <div className="flex items-center justify-between border-b border-[#304257] pb-3">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setViewMode('patient')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                     viewMode === 'patient'
-                      ? 'bg-[#00D6B4] text-[#0B1220] shadow-sm'
-                      : 'bg-[#172638] text-[#94A3B8] hover:bg-[#243247] hover:text-[#F1F5F9]'
+                      ? 'bg-[#00D6B4] text-[#0b0d14] shadow-sm'
+                      : 'bg-[#1a1e28] text-[#a3a9b8] hover:bg-[#11141c] hover:text-[#eef0f5]'
                   }`}
                 >
                   <ShieldCheck className="h-4 w-4" /> Patient Safety View
@@ -586,8 +586,8 @@ function VerifyContent() {
                   onClick={() => setViewMode('inspector')}
                   className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                     viewMode === 'inspector'
-                      ? 'bg-[#00D6B4] text-[#0B1220] shadow-sm'
-                      : 'bg-[#172638] text-[#94A3B8] hover:bg-[#243247] hover:text-[#F1F5F9]'
+                      ? 'bg-[#00D6B4] text-[#0b0d14] shadow-sm'
+                      : 'bg-[#1a1e28] text-[#a3a9b8] hover:bg-[#11141c] hover:text-[#eef0f5]'
                   }`}
                 >
                   <Network className="h-4 w-4" /> Cryptographic Ledger View
@@ -597,7 +597,7 @@ function VerifyContent() {
               <button
                 type="button"
                 onClick={handleSaveToCabinet}
-                className="btn btn-xs bg-[#172638] hover:bg-[#243247] text-[#00D6B4] border border-[#304257] rounded-lg flex items-center gap-1.5"
+                className="btn btn-xs bg-[#1a1e28] hover:bg-[#11141c] text-[#00D6B4] border border-white/[0.08] rounded-lg flex items-center gap-1.5"
               >
                 <BookmarkPlus className="h-3.5 w-3.5" /> Save to Cabinet
               </button>
@@ -608,10 +608,10 @@ function VerifyContent() {
                 <div
                   className={`card shadow-lg rounded-2xl p-6 border ${
                     recallInfo?.isRecalled
-                      ? 'bg-[#172638] border-rose-500 ring-2 ring-rose-500/50'
+                      ? 'bg-[#1a1e28] border-rose-500 ring-2 ring-rose-500/50'
                       : result.exists && result.isValid
-                      ? 'bg-[#172638] border-[#00D6B4]/60 ring-1 ring-[#00D6B4]/30'
-                      : 'bg-[#172638] border-amber-500/80'
+                      ? 'bg-[#1a1e28] border-[#00D6B4]/60 ring-1 ring-[#00D6B4]/30'
+                      : 'bg-[#1a1e28] border-amber-500/80'
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -621,11 +621,11 @@ function VerifyContent() {
                           <AlertOctagon className="h-8 w-8" />
                         </div>
                       ) : result.exists && result.isValid ? (
-                        <div className="h-14 w-14 rounded-2xl bg-[#00D6B4] text-[#0B1220] flex items-center justify-center shrink-0 shadow-lg">
+                        <div className="h-14 w-14 rounded-2xl bg-[#00D6B4] text-[#0b0d14] flex items-center justify-center shrink-0 shadow-lg">
                           <CheckCircle2 className="h-8 w-8" />
                         </div>
                       ) : (
-                        <div className="h-14 w-14 rounded-2xl bg-amber-500 text-[#0B1220] flex items-center justify-center shrink-0 shadow-lg">
+                        <div className="h-14 w-14 rounded-2xl bg-amber-500 text-[#0b0d14] flex items-center justify-center shrink-0 shadow-lg">
                           <AlertTriangle className="h-8 w-8" />
                         </div>
                       )}
@@ -647,16 +647,16 @@ function VerifyContent() {
                               ? 'Authentic Formulation'
                               : 'Suspect Product Alert'}
                           </span>
-                          <span className="text-[11px] font-mono text-[#94A3B8]">
+                          <span className="text-[11px] font-mono text-[#a3a9b8]">
                             SN: {result.drugSerialNumber}
                           </span>
                         </div>
 
-                        <h2 className="text-xl sm:text-2xl font-black text-[#F1F5F9] tracking-tight">
+                        <h2 className="text-xl sm:text-2xl font-medium text-[#eef0f5] tracking-tight">
                           {activeDrug?.drugName || activeDrug?.name || 'Verified Medicine Formulation'}
                         </h2>
-                        <p className="text-xs text-[#94A3B8]">
-                          Manufacturer: <strong className="text-[#F1F5F9]">{activeDrug?.manufacturer || 'Authorized Manufacturer'}</strong> &bull; Batch: <strong className="text-[#00D6B4] font-mono">{activeDrug?.batchNumber || 'BATCH-VERIFIED'}</strong>
+                        <p className="text-xs text-[#a3a9b8]">
+                          Manufacturer: <strong className="text-[#eef0f5]">{activeDrug?.manufacturer || 'Authorized Manufacturer'}</strong> &bull; Batch: <strong className="text-[#00D6B4] font-mono">{activeDrug?.batchNumber || 'BATCH-VERIFIED'}</strong>
                         </p>
                       </div>
                     </div>
@@ -674,7 +674,7 @@ function VerifyContent() {
                         <Button
                           type="button"
                           onClick={() => setEPiModalOpen(true)}
-                          className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md"
+                          className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] rounded-xl font-bold text-xs flex items-center gap-1.5 shadow-md"
                         >
                           <FileText className="h-4 w-4" /> Digital Patient Leaflet
                         </Button>
@@ -684,7 +684,7 @@ function VerifyContent() {
                         type="button"
                         variant="secondary"
                         onClick={() => setReportModalOpen(true)}
-                        className="bg-[#243247] hover:bg-[#1E2E44] text-[#F1F5F9] border-[#304257] rounded-xl font-bold text-xs flex items-center gap-1.5"
+                        className="bg-[#11141c] hover:bg-[#1E2E44] text-[#eef0f5] border-white/[0.08] rounded-xl font-bold text-xs flex items-center gap-1.5"
                       >
                         <HeartPulse className="h-4 w-4 text-rose-400" /> Report Flaw or Reaction
                       </Button>
@@ -712,15 +712,15 @@ function VerifyContent() {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="card bg-[#172638] border border-[#304257] p-5 rounded-2xl space-y-3">
-                    <div className="flex items-center justify-between border-b border-[#304257] pb-2.5 gap-2">
+                  <div className="card bg-[#1a1e28] border border-white/[0.08] p-5 rounded-2xl space-y-3">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         {activeDrug?.dispensedAt ? (
                           <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
                         ) : (
                           <Clock className="h-4 w-4 text-cyan-400 shrink-0" />
                         )}
-                        <h3 className="text-xs font-semibold text-[#F1F5F9] truncate">
+                        <h3 className="text-xs font-semibold text-[#eef0f5] truncate">
                           Dispensation Authenticity & Rx Provenance
                         </h3>
                       </div>
@@ -737,26 +737,26 @@ function VerifyContent() {
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Current Custodian / Vault:</span>
-                        <span className="font-semibold text-[#F1F5F9]">
+                        <span className="text-[#a3a9b8]">Current Custodian / Vault:</span>
+                        <span className="font-semibold text-[#eef0f5]">
                           {activeDrug?.currentCustodian || activeDrug?.targetPharmacy || 'Dispensary Vault Stock'}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Supervising Pharmacist:</span>
-                        <span className="font-semibold text-[#F1F5F9]">
+                        <span className="text-[#a3a9b8]">Supervising Pharmacist:</span>
+                        <span className="font-semibold text-[#eef0f5]">
                           {activeDrug?.dispensedByPharmacist || activeDrug?.pharmacyInboundPharmacist || 'Pending Dispensing Handover'}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Prescription Ref #:</span>
+                        <span className="text-[#a3a9b8]">Prescription Ref #:</span>
                         <span className="font-mono text-[#00D6B4] font-bold">
                           {activeDrug?.prescriptionNumber || 'Unassigned (Pre-Dispense)'}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Prescribing Physician:</span>
-                        <span className="font-semibold text-[#F1F5F9]">
+                        <span className="text-[#a3a9b8]">Prescribing Physician:</span>
+                        <span className="font-semibold text-[#eef0f5]">
                           {activeDrug?.prescribingDoctor || 'Awaiting Clinical Script'}
                         </span>
                       </div>
@@ -775,11 +775,11 @@ function VerifyContent() {
                     )}
                   </div>
 
-                  <div className="card bg-[#172638] border border-[#304257] p-5 rounded-2xl space-y-3">
-                    <div className="flex items-center justify-between border-b border-[#304257] pb-2.5 gap-2">
+                  <div className="card bg-[#1a1e28] border border-white/[0.08] p-5 rounded-2xl space-y-3">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5 gap-2">
                       <div className="flex items-center gap-2 min-w-0">
                         <Calendar className="h-4 w-4 text-[#00D6B4] shrink-0" />
-                        <h3 className="text-xs font-semibold text-[#F1F5F9] truncate">
+                        <h3 className="text-xs font-semibold text-[#eef0f5] truncate">
                           Shelf-Life & Cold-Chain Integrity
                         </h3>
                       </div>
@@ -796,39 +796,39 @@ function VerifyContent() {
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Expiration Date:</span>
-                        <span className="font-semibold text-[#F1F5F9]">{activeDrug?.expiryDate || '2027-12-31'}</span>
+                        <span className="text-[#a3a9b8]">Expiration Date:</span>
+                        <span className="font-semibold text-[#eef0f5]">{activeDrug?.expiryDate || '2027-12-31'}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Remaining Days:</span>
+                        <span className="text-[#a3a9b8]">Remaining Days:</span>
                         <span className="font-bold text-[#00D6B4]">
                           {daysUntilExpiry !== null ? `${daysUntilExpiry} days remaining` : 'Validated Active'}
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Cold-Chain Telemetry:</span>
+                        <span className="text-[#a3a9b8]">Cold-Chain Telemetry:</span>
                         <span className="text-emerald-400 font-semibold">2°C to 8°C Unbroken</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#94A3B8]">Storage Requirement:</span>
-                        <span className="text-[#F1F5F9] truncate max-w-[200px]">
+                        <span className="text-[#a3a9b8]">Storage Requirement:</span>
+                        <span className="text-[#eef0f5] truncate max-w-[200px]">
                           {activeDrug?.patientStorageAdvice || 'Refrigerate at 2°C - 8°C. Do not freeze.'}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-2.5 bg-[#0B1220] rounded-xl border border-[#304257] text-[11px] text-[#94A3B8] flex items-center gap-2">
+                    <div className="p-2.5 bg-[#0b0d14] rounded-xl border border-white/[0.08] text-[11px] text-[#a3a9b8] flex items-center gap-2">
                       <Thermometer className="h-4 w-4 text-[#00D6B4] shrink-0" />
                       <span>Calibrated sensor probes recorded zero thermal excursion events during shipping.</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="card bg-[#172638] border border-[#304257] p-5 rounded-2xl space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#304257] pb-2.5">
+                <div className="card bg-[#1a1e28] border border-white/[0.08] p-5 rounded-2xl space-y-3">
+                  <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
                     <div className="flex items-center gap-2">
                       <FileText className="h-4 w-4 text-[#00D6B4]" />
-                      <h3 className="text-xs font-semibold text-[#F1F5F9]">
+                      <h3 className="text-xs font-semibold text-[#eef0f5]">
                         Patient Administration Leaflet Summary
                       </h3>
                     </div>
@@ -842,50 +842,50 @@ function VerifyContent() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                    <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
+                    <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
                       <span className="text-[11px] font-semibold text-[#00D6B4] block">Dosage & Directions</span>
-                      <p className="text-[#94A3B8] leading-relaxed">
+                      <p className="text-[#a3a9b8] leading-relaxed">
                         {activeDrug?.patientDosageInstructions || 'Take 1 capsule orally every 8 hours with water. Complete full course.'}
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
+                    <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
                       <span className="text-[11px] font-semibold text-[#00D6B4] block">Storage Guidelines</span>
-                      <p className="text-[#94A3B8] leading-relaxed">
+                      <p className="text-[#a3a9b8] leading-relaxed">
                         {activeDrug?.patientStorageAdvice || 'Store at controlled room temperature 20°C - 25°C in moisture-proof blister.'}
                       </p>
                     </div>
 
-                    <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
+                    <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
                       <span className="text-[11px] font-semibold text-rose-400 block">Reported Side Effects</span>
-                      <p className="text-[#94A3B8] leading-relaxed">
+                      <p className="text-[#a3a9b8] leading-relaxed">
                         {activeDrug?.patientSideEffects || 'Mild nausea, transient diarrhea, abdominal cramping. Seek help if rash develops.'}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                <div className="card bg-[#172638] border border-[#304257] p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="card bg-[#1a1e28] border border-white/[0.08] p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
                       <PhoneCall className="h-5 w-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-[#F1F5F9]">24/7 Clinical & Poison Control Hotlines</h4>
-                      <p className="text-[11px] text-[#94A3B8]">Immediate toll-free support for unexpected symptoms, reactions, or counterfeit suspicions.</p>
+                      <h4 className="text-xs font-bold text-[#eef0f5]">24/7 Clinical & Poison Control Hotlines</h4>
+                      <p className="text-[11px] text-[#a3a9b8]">Immediate toll-free support for unexpected symptoms, reactions, or counterfeit suspicions.</p>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     <a
                       href="tel:18002221222"
-                      className="px-3 py-1.5 rounded-lg bg-[#0B1220] hover:bg-[#243247] border border-[#304257] text-[#00D6B4] font-mono font-bold transition"
+                      className="px-3 py-1.5 rounded-lg bg-[#0b0d14] hover:bg-[#11141c] border border-white/[0.08] text-[#00D6B4] font-mono font-bold transition"
                     >
                       Poison Help: 1-800-222-1222
                     </a>
                     <a
                       href="tel:18003321088"
-                      className="px-3 py-1.5 rounded-lg bg-[#0B1220] hover:bg-[#243247] border border-[#304257] text-[#94A3B8] hover:text-[#F1F5F9] font-mono transition"
+                      className="px-3 py-1.5 rounded-lg bg-[#0b0d14] hover:bg-[#11141c] border border-white/[0.08] text-[#a3a9b8] hover:text-[#eef0f5] font-mono transition"
                     >
                       FDA MedWatch: 1-800-332-1088
                     </a>
@@ -898,35 +898,35 @@ function VerifyContent() {
               <div
                 className={`card shadow-sm rounded-2xl p-6 border ${
                   recallInfo?.isRecalled
-                    ? 'bg-[#243247] border-[#F87171] ring-2 ring-[#F87171]/50'
+                    ? 'bg-[#11141c] border-[#e5484d] ring-2 ring-[#e5484d]/50'
                     : result.exists && result.isValid
-                    ? 'bg-[#243247] border-[#A3E635]'
-                    : 'bg-[#243247] border-[#FBBF24]'
+                    ? 'bg-[#11141c] border-[#4cc38a]'
+                    : 'bg-[#11141c] border-[#e5a93c]'
                 }`}
               >
                 <div className="flex items-center gap-4 mb-6">
                   {recallInfo?.isRecalled ? (
-                    <div className="h-12 w-12 rounded-xl bg-[#F87171] text-[#0B1220] flex items-center justify-center font-bold">
+                    <div className="h-12 w-12 rounded-xl bg-[#e5484d] text-[#0b0d14] flex items-center justify-center font-bold">
                       <AlertOctagon className="h-7 w-7" />
                     </div>
                   ) : result.exists && result.isValid ? (
-                    <div className="h-12 w-12 rounded-xl bg-[#A3E635] text-[#0B1220] flex items-center justify-center font-bold">
+                    <div className="h-12 w-12 rounded-xl bg-[#4cc38a] text-[#0b0d14] flex items-center justify-center font-bold">
                       <CheckCircle2 className="h-7 w-7" />
                     </div>
                   ) : (
-                    <div className="h-12 w-12 rounded-xl bg-[#FBBF24] text-[#0B1220] flex items-center justify-center font-bold">
+                    <div className="h-12 w-12 rounded-xl bg-[#e5a93c] text-[#0b0d14] flex items-center justify-center font-bold">
                       <AlertTriangle className="h-7 w-7" />
                     </div>
                   )}
                   <div>
-                    <h3 className="text-lg font-bold text-[#F1F5F9]">
+                    <h3 className="text-lg font-bold text-[#eef0f5]">
                       {recallInfo?.isRecalled
                         ? 'CRITICAL WARNING: RECALLED MEDICINE'
                         : result.exists && result.isValid
                         ? 'Authentic Medicine (Ledger Provenance Verified)'
                         : 'Unverified Medicine (Record Not Found)'}
                     </h3>
-                    <p className="text-xs text-[#94A3B8] font-mono mt-0.5">
+                    <p className="text-xs text-[#a3a9b8] font-mono mt-0.5">
                       Target Query: {hashInput}
                     </p>
                   </div>
@@ -934,47 +934,47 @@ function VerifyContent() {
 
                 {result.exists && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                    <div className="p-3.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center gap-3">
+                    <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center gap-3">
                       <Box className="h-5 w-5 text-[#00D6B4] shrink-0" />
                       <div>
-                        <span className="text-[#94A3B8] block text-xs font-medium font-sans">Drug serial number</span>
-                        <span className="text-[#F1F5F9] font-semibold">{result.drugSerialNumber}</span>
+                        <span className="text-[#a3a9b8] block text-xs font-medium font-sans">Drug serial number</span>
+                        <span className="text-[#eef0f5] font-semibold">{result.drugSerialNumber}</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center gap-3">
+                    <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center gap-3">
                       <LinkIcon className="h-5 w-5 text-[#00D6B4] shrink-0" />
                       <div>
-                        <span className="text-[#94A3B8] block text-xs font-medium font-sans">Lifecycle stage</span>
+                        <span className="text-[#a3a9b8] block text-xs font-medium font-sans">Lifecycle stage</span>
                         <span className={`font-bold ${recallInfo?.isRecalled ? 'text-rose-400' : 'text-emerald-400'}`}>
                           {recallInfo?.type || result.eventType}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center gap-3">
+                    <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center gap-3">
                       <User className="h-5 w-5 text-[#00D6B4] shrink-0" />
                       <div>
-                        <span className="text-[#94A3B8] block text-xs font-medium font-sans">Signer address</span>
-                        <span className="text-[#F1F5F9] truncate block max-w-[200px]">{result.signer}</span>
+                        <span className="text-[#a3a9b8] block text-xs font-medium font-sans">Signer address</span>
+                        <span className="text-[#eef0f5] truncate block max-w-[200px]">{result.signer}</span>
                       </div>
                     </div>
 
-                    <div className="p-3.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center gap-3">
+                    <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center gap-3">
                       <Clock className="h-5 w-5 text-[#00D6B4] shrink-0" />
                       <div>
-                        <span className="text-[#94A3B8] block text-xs font-medium font-sans">Anchored timestamp</span>
-                        <span className="text-[#F1F5F9]">
+                        <span className="text-[#a3a9b8] block text-xs font-medium font-sans">Anchored timestamp</span>
+                        <span className="text-[#eef0f5]">
                           {result.timestamp ? new Date(result.timestamp).toUTCString() : 'N/A'}
                         </span>
                       </div>
                     </div>
 
                     {(result.explorerUrl || (result.onChain && result.metadataUri)) && (
-                      <div className="p-3.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center justify-between col-span-1 sm:col-span-2">
+                      <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center justify-between col-span-1 sm:col-span-2">
                         <div className="flex items-center gap-2">
                           <LinkIcon className="h-4 w-4 text-[#00D6B4]" />
-                          <span className="text-[#94A3B8] text-[11px] font-sans">EVM Block Explorer Audit:</span>
+                          <span className="text-[#a3a9b8] text-[11px] font-sans">EVM Block Explorer Audit:</span>
                         </div>
                         <a
                           href={result.explorerUrl || `https://sepolia.etherscan.io/tx/${result.metadataUri}`}
@@ -987,12 +987,12 @@ function VerifyContent() {
                       </div>
                     )}
 
-                    <div className="pt-4 border-t border-[#304257] col-span-1 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                    <div className="pt-4 border-t border-white/[0.08] col-span-1 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="text-xs font-bold text-[#F1F5F9] flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-[#eef0f5] flex items-center gap-1.5">
                           <Award className="h-4 w-4 text-[#00D6B4]" /> Official Compliance Filings
                         </span>
-                        <span className="text-[11px] text-[#94A3B8] block">
+                        <span className="text-[11px] text-[#a3a9b8] block">
                           Download verified GxP audit package for medical records or regulatory inspection
                         </span>
                       </div>
@@ -1002,7 +1002,7 @@ function VerifyContent() {
                           size="xs"
                           disabled={downloading}
                           onClick={() => handleDownload('pdf')}
-                          className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] font-bold rounded-lg flex items-center gap-1.5"
+                          className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] font-bold rounded-lg flex items-center gap-1.5"
                         >
                           <FileText className="h-3.5 w-3.5" /> Download Dossier (PDF)
                         </Button>
@@ -1012,7 +1012,7 @@ function VerifyContent() {
                           variant="secondary"
                           disabled={downloading}
                           onClick={() => handleDownload('csv')}
-                          className="rounded-lg font-bold flex items-center gap-1.5 text-[#F1F5F9] border-[#304257] hover:bg-[#1E2E44]"
+                          className="rounded-lg font-bold flex items-center gap-1.5 text-[#eef0f5] border-white/[0.08] hover:bg-[#1E2E44]"
                         >
                           <FileSpreadsheet className="h-3.5 w-3.5 text-[#00D6B4]" /> CSV Ledger
                         </Button>
@@ -1022,7 +1022,7 @@ function VerifyContent() {
                           variant="secondary"
                           disabled={downloading}
                           onClick={() => handleDownload('json')}
-                          className="rounded-lg font-bold flex items-center gap-1.5 text-[#F1F5F9] border-[#304257] hover:bg-[#1E2E44]"
+                          className="rounded-lg font-bold flex items-center gap-1.5 text-[#eef0f5] border-white/[0.08] hover:bg-[#1E2E44]"
                         >
                           <FileJson className="h-3.5 w-3.5 text-[#00D6B4]" /> JSON Package
                         </Button>
@@ -1047,26 +1047,26 @@ function VerifyContent() {
 
         {cabinetDrawerOpen && (
           <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="card bg-[#172638] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-xl w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#304257] pb-3">
+            <div className="card bg-[#1a1e28] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-xl w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2 text-[#00D6B4] font-bold text-base">
                   <BookmarkPlus className="h-5 w-5" /> My Medicine Cabinet & Safety Watchlist
                 </div>
                 <button
                   onClick={() => setCabinetDrawerOpen(false)}
                   aria-label="Close medicine cabinet drawer"
-                  className="btn btn-sm btn-ghost btn-circle text-[#94A3B8] hover:text-[#F1F5F9]"
+                  className="btn btn-sm btn-ghost btn-circle text-[#a3a9b8] hover:text-[#eef0f5]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#a3a9b8]">
                 Privately saved prescriptions on this browser. Automatically checks for active recall directives and expiration dates.
               </p>
 
               {cabinetItems.length === 0 ? (
-                <div className="p-8 text-center text-[#94A3B8] text-xs bg-[#0B1220] rounded-xl border border-[#304257]">
+                <div className="p-8 text-center text-[#a3a9b8] text-xs bg-[#0b0d14] rounded-xl border border-white/[0.08]">
                   No medicines saved in your cabinet yet. Verify a prescription and click Save to Cabinet.
                 </div>
               ) : (
@@ -1079,7 +1079,7 @@ function VerifyContent() {
                         className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 ${
                           item.isRecalled
                             ? 'bg-rose-500/10 border-rose-500/40 text-rose-200'
-                            : 'bg-[#0B1220] border-[#304257] text-[#F1F5F9]'
+                            : 'bg-[#0b0d14] border-white/[0.08] text-[#eef0f5]'
                         }`}
                       >
                         <div>
@@ -1091,7 +1091,7 @@ function VerifyContent() {
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] font-mono text-[#94A3B8] block">
+                          <span className="text-[11px] font-mono text-[#a3a9b8] block">
                             SN: {item.serialNumber} &bull; Batch: {item.batchNumber}
                           </span>
                           <span className="text-[10px] text-[#00D6B4] block mt-0.5">
@@ -1107,7 +1107,7 @@ function VerifyContent() {
                               setHashInput(item.serialNumber);
                               performVerification(item.serialNumber);
                             }}
-                            className="btn btn-xs bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-lg"
+                            className="btn btn-xs bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-lg"
                           >
                             Verify
                           </button>
@@ -1129,7 +1129,7 @@ function VerifyContent() {
                 <Button
                   type="button"
                   onClick={() => setCabinetDrawerOpen(false)}
-                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] font-bold text-xs rounded-xl"
+                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] font-bold text-xs rounded-xl"
                 >
                   Close Cabinet
                 </Button>
@@ -1140,22 +1140,22 @@ function VerifyContent() {
 
         {ePiModalOpen && (
           <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="card bg-[#172638] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-2xl w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-[#304257] pb-3">
+            <div className="card bg-[#1a1e28] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-2xl w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2 text-[#00D6B4] font-bold text-base">
                   <FileText className="h-5 w-5" /> {epiContent.title}
                 </div>
                 <button
                   onClick={() => setEPiModalOpen(false)}
                   aria-label="Close product leaflet modal"
-                  className="btn btn-sm btn-ghost btn-circle text-[#94A3B8] hover:text-[#F1F5F9]"
+                  className="btn btn-sm btn-ghost btn-circle text-[#a3a9b8] hover:text-[#eef0f5]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="flex items-center justify-between bg-[#0B1220] p-2.5 rounded-xl border border-[#304257]">
-                <div className="flex items-center gap-1.5 text-xs text-[#94A3B8]">
+              <div className="flex items-center justify-between bg-[#0b0d14] p-2.5 rounded-xl border border-white/[0.08]">
+                <div className="flex items-center gap-1.5 text-xs text-[#a3a9b8]">
                   <Globe className="h-3.5 w-3.5 text-[#00D6B4]" /> Select Leaflet Language:
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -1163,7 +1163,7 @@ function VerifyContent() {
                     type="button"
                     onClick={() => setEPiLanguage('en')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-                      ePiLanguage === 'en' ? 'bg-[#00D6B4] text-[#0B1220]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                      ePiLanguage === 'en' ? 'bg-[#00D6B4] text-[#0b0d14]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
                     }`}
                   >
                     English
@@ -1172,7 +1172,7 @@ function VerifyContent() {
                     type="button"
                     onClick={() => setEPiLanguage('es')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-                      ePiLanguage === 'es' ? 'bg-[#00D6B4] text-[#0B1220]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                      ePiLanguage === 'es' ? 'bg-[#00D6B4] text-[#0b0d14]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
                     }`}
                   >
                     Español
@@ -1181,7 +1181,7 @@ function VerifyContent() {
                     type="button"
                     onClick={() => setEPiLanguage('fr')}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
-                      ePiLanguage === 'fr' ? 'bg-[#00D6B4] text-[#0B1220]' : 'text-[#94A3B8] hover:text-[#F1F5F9]'
+                      ePiLanguage === 'fr' ? 'bg-[#00D6B4] text-[#0b0d14]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
                     }`}
                   >
                     Français
@@ -1190,26 +1190,26 @@ function VerifyContent() {
               </div>
 
               <div className="space-y-3 text-xs leading-relaxed">
-                <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
-                  <span className="font-bold text-[#F1F5F9] block">{epiContent.activeSub}</span>
-                  <p className="text-[#94A3B8]">
+                <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
+                  <span className="font-bold text-[#eef0f5] block">{epiContent.activeSub}</span>
+                  <p className="text-[#a3a9b8]">
                     {activeDrug?.drugName || activeDrug?.name || 'Verified Medicine'} &bull; Strength: {activeDrug?.strength || 'Clinical Grade Formulation'} &bull; Dosage Form: {activeDrug?.dosageForm || 'Oral Capsule / Solution'}
                   </p>
                 </div>
 
-                <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
-                  <span className="font-bold text-[#F1F5F9] block">{epiContent.indications}</span>
-                  <p className="text-[#94A3B8]">{epiContent.directionsText}</p>
+                <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
+                  <span className="font-bold text-[#eef0f5] block">{epiContent.indications}</span>
+                  <p className="text-[#a3a9b8]">{epiContent.directionsText}</p>
                 </div>
 
-                <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
-                  <span className="font-bold text-[#F1F5F9] block">Storage Conditions</span>
-                  <p className="text-[#94A3B8]">{epiContent.storageText}</p>
+                <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
+                  <span className="font-bold text-[#eef0f5] block">Storage Conditions</span>
+                  <p className="text-[#a3a9b8]">{epiContent.storageText}</p>
                 </div>
 
-                <div className="p-3 bg-[#0B1220] rounded-xl border border-[#304257] space-y-1">
+                <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-1">
                   <span className="font-bold text-rose-400 block">Contraindications & Adverse Reactions</span>
-                  <p className="text-[#94A3B8]">{epiContent.sideEffectsText}</p>
+                  <p className="text-[#a3a9b8]">{epiContent.sideEffectsText}</p>
                 </div>
 
                 <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/30 text-amber-300 text-[11px]">
@@ -1217,12 +1217,12 @@ function VerifyContent() {
                 </div>
               </div>
 
-              <div className="flex justify-between items-center pt-2 border-t border-[#304257]">
-                <span className="text-[11px] font-mono text-[#94A3B8]">FDA ePI Standard Structured Product Labeling (SPL)</span>
+              <div className="flex justify-between items-center pt-2 border-t border-white/[0.08]">
+                <span className="text-[11px] font-mono text-[#a3a9b8]">FDA ePI Standard Structured Product Labeling (SPL)</span>
                 <Button
                   type="button"
                   onClick={() => setEPiModalOpen(false)}
-                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] font-bold text-xs rounded-xl"
+                  className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] font-bold text-xs rounded-xl"
                 >
                   Done
                 </Button>
@@ -1233,15 +1233,15 @@ function VerifyContent() {
 
         {reportModalOpen && (
           <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="card bg-[#172638] border border-rose-500/50 shadow-2xl rounded-2xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-[#304257] pb-3">
+            <div className="card bg-[#1a1e28] border border-rose-500/50 shadow-2xl rounded-2xl max-w-lg w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2 text-rose-400 font-bold text-base">
                   <HeartPulse className="h-5 w-5" /> Report Packaging Flaw or Adverse Event
                 </div>
                 <button
                   onClick={() => setReportModalOpen(false)}
                   aria-label="Close adverse report modal"
-                  className="btn btn-sm btn-ghost btn-circle text-[#94A3B8] hover:text-[#F1F5F9]"
+                  className="btn btn-sm btn-ghost btn-circle text-[#a3a9b8] hover:text-[#eef0f5]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -1252,11 +1252,11 @@ function VerifyContent() {
                   <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                     <Check className="h-4 w-4" /> Incident Report Successfully Lodged
                   </div>
-                  <p className="text-[#F1F5F9]">
+                  <p className="text-[#eef0f5]">
                     Tracking Confirmation: <strong className="font-mono text-[#00D6B4]">{reportResult.confirmationId}</strong>
                   </p>
-                  <p className="text-[#94A3B8]">{reportResult.safetyAdvisory}</p>
-                  <div className="pt-2 border-t border-emerald-500/30 text-[11px] text-[#94A3B8]">
+                  <p className="text-[#a3a9b8]">{reportResult.safetyAdvisory}</p>
+                  <div className="pt-2 border-t border-emerald-500/30 text-[11px] text-[#a3a9b8]">
                     Poison Control: {reportResult.emergencyHotlines.poisonControl} &bull; FDA MedWatch: {reportResult.emergencyHotlines.fdaMedWatch}
                   </div>
                   <Button
@@ -1265,19 +1265,19 @@ function VerifyContent() {
                       setReportResult(null);
                       setReportModalOpen(false);
                     }}
-                    className="w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] font-bold text-xs rounded-xl mt-2"
+                    className="w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] font-bold text-xs rounded-xl mt-2"
                   >
                     Done
                   </Button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmitPatientReport} className="space-y-4">
-                  <p className="text-xs text-[#94A3B8]">
+                  <p className="text-xs text-[#a3a9b8]">
                     Direct patient safety intake queue. Suspected counterfeits or severe reactions initiate immediate regulatory review.
                   </p>
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] font-semibold block mb-1">Incident Category</label>
+                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Incident Category</label>
                     <div className="grid grid-cols-3 gap-2">
                       <button
                         type="button"
@@ -1285,7 +1285,7 @@ function VerifyContent() {
                         className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition ${
                           reportType === 'SUSPECTED_COUNTERFEIT'
                             ? 'bg-rose-500/20 border-rose-500 text-rose-300'
-                            : 'bg-[#0B1220] border-[#304257] text-[#94A3B8]'
+                            : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                         }`}
                       >
                         Suspect Counterfeit
@@ -1296,7 +1296,7 @@ function VerifyContent() {
                         className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition ${
                           reportType === 'DAMAGED_PACKAGING'
                             ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                            : 'bg-[#0B1220] border-[#304257] text-[#94A3B8]'
+                            : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                         }`}
                       >
                         Damaged Seal
@@ -1307,7 +1307,7 @@ function VerifyContent() {
                         className={`py-2 px-2 text-center rounded-xl border text-xs font-bold transition ${
                           reportType === 'ADVERSE_REACTION'
                             ? 'bg-indigo-500/20 border-indigo-500 text-indigo-300'
-                            : 'bg-[#0B1220] border-[#304257] text-[#94A3B8]'
+                            : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                         }`}
                       >
                         Adverse Reaction
@@ -1317,7 +1317,7 @@ function VerifyContent() {
 
                   {reportType !== 'ADVERSE_REACTION' ? (
                     <div>
-                      <label className="text-xs text-[#94A3B8] font-semibold block mb-1">Physical Product Defect</label>
+                      <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Physical Product Defect</label>
                       <div className="flex flex-wrap gap-1.5">
                         {[
                           'Broken tamper-evident seal',
@@ -1333,8 +1333,8 @@ function VerifyContent() {
                             onClick={() => setReportFlaw(chip)}
                             className={`btn btn-xs rounded-lg text-[10px] ${
                               reportFlaw === chip
-                                ? 'bg-[#00D6B4] text-[#0B1220] border-none font-bold'
-                                : 'bg-[#0B1220] text-[#94A3B8] border border-[#304257]'
+                                ? 'bg-[#00D6B4] text-[#0b0d14] border-none font-bold'
+                                : 'bg-[#0b0d14] text-[#a3a9b8] border border-white/[0.08]'
                             }`}
                           >
                             {chip}
@@ -1344,11 +1344,11 @@ function VerifyContent() {
                     </div>
                   ) : (
                     <div>
-                      <label className="text-xs text-[#94A3B8] font-semibold block mb-1">Clinical Severity</label>
+                      <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Clinical Severity</label>
                       <select
                         value={reportSeverity}
                         onChange={(e) => setReportSeverity(e.target.value as any)}
-                        className="select select-bordered w-full bg-[#0B1220] border-[#304257] rounded-xl text-xs text-[#F1F5F9]"
+                        className="select select-bordered w-full bg-[#0b0d14] border-white/[0.08] rounded-xl text-xs text-[#eef0f5]"
                       >
                         <option value="MILD">Mild (Transient rash, nausea)</option>
                         <option value="DISABILITY">Disability (Impaired function)</option>
@@ -1359,34 +1359,34 @@ function VerifyContent() {
                   )}
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] font-semibold block mb-1">Detailed Description</label>
+                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Detailed Description</label>
                     <textarea
                       rows={3}
                       value={reportDescription}
                       onChange={(e) => setReportDescription(e.target.value)}
                       placeholder="Enter your detailed description of the physical flaw or adverse event..."
-                      className="textarea textarea-bordered w-full bg-[#0B1220] border-[#304257] rounded-xl text-xs text-[#F1F5F9]"
+                      className="textarea textarea-bordered w-full bg-[#0b0d14] border-white/[0.08] rounded-xl text-xs text-[#eef0f5]"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#94A3B8] font-semibold block mb-1">Contact Email for Case Follow-up (Optional)</label>
+                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Contact Email for Case Follow-up (Optional)</label>
                     <input
                       type="email"
                       value={reportEmail}
                       onChange={(e) => setReportEmail(e.target.value)}
                       placeholder="Enter your contact email address"
-                      className="input input-bordered w-full bg-[#0B1220] border-[#304257] rounded-xl text-xs text-[#F1F5F9]"
+                      className="input input-bordered w-full bg-[#0b0d14] border-white/[0.08] rounded-xl text-xs text-[#eef0f5]"
                     />
                   </div>
 
-                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#304257]">
+                  <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.08]">
                     <Button
                       type="button"
                       variant="ghost"
                       onClick={() => setReportModalOpen(false)}
-                      className="text-xs text-[#94A3B8]"
+                      className="text-xs text-[#a3a9b8]"
                     >
                       Cancel
                     </Button>
@@ -1406,28 +1406,28 @@ function VerifyContent() {
 
         {returnModalOpen && (
           <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="card bg-[#172638] border border-rose-500 shadow-2xl rounded-2xl max-w-md w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-[#304257] pb-3">
+            <div className="card bg-[#1a1e28] border border-rose-500 shadow-2xl rounded-2xl max-w-md w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                 <div className="flex items-center gap-2 text-rose-400 font-bold text-base">
                   <Printer className="h-5 w-5" /> Official Pharmacy Return Voucher (RMA)
                 </div>
                 <button
                   onClick={() => setReturnModalOpen(false)}
                   aria-label="Close return voucher modal"
-                  className="btn btn-sm btn-ghost btn-circle text-[#94A3B8] hover:text-[#F1F5F9]"
+                  className="btn btn-sm btn-ghost btn-circle text-[#a3a9b8] hover:text-[#eef0f5]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
-              <div className="bg-white p-4 rounded-xl flex flex-col items-center justify-center text-center text-[#0B1220] space-y-2">
+              <div className="bg-white p-4 rounded-xl flex flex-col items-center justify-center text-center text-[#0b0d14] space-y-2">
                 <QRCodeSVG
                   value={`PHARMATRACE-RMA:${result?.drugSerialNumber}:RECALL`}
                   size={120}
                   bgColor="#ffffff"
-                  fgColor="#0B1220"
+                  fgColor="#0b0d14"
                 />
-                <span className="font-mono text-xs font-bold text-[#0B1220]">
+                <span className="font-mono text-xs font-bold text-[#0b0d14]">
                   RMA: RECALL-2026-{result?.drugSerialNumber?.slice(-6) || 'SEC'}
                 </span>
                 <span className="text-[10px] text-slate-600">
@@ -1435,10 +1435,10 @@ function VerifyContent() {
                 </span>
               </div>
 
-              <div className="space-y-1.5 text-xs text-[#94A3B8]">
+              <div className="space-y-1.5 text-xs text-[#a3a9b8]">
                 <div className="flex justify-between">
                   <span>Authorized Pharmacy:</span>
-                  <span className="text-[#F1F5F9] font-semibold">{activeDrug?.targetPharmacy || activeDrug?.currentCustodian || 'Licensed Pharmacy'}</span>
+                  <span className="text-[#eef0f5] font-semibold">{activeDrug?.targetPharmacy || activeDrug?.currentCustodian || 'Licensed Pharmacy'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Serial Code:</span>
@@ -1446,7 +1446,7 @@ function VerifyContent() {
                 </div>
                 <div className="flex justify-between">
                   <span>Directive Authority:</span>
-                  <span className="text-[#F1F5F9]">{recallInfo?.authority || 'Food & Drug Regulatory Authority'}</span>
+                  <span className="text-[#eef0f5]">{recallInfo?.authority || 'Food & Drug Regulatory Authority'}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Recall Reason:</span>
@@ -1458,20 +1458,20 @@ function VerifyContent() {
                 Present this digital voucher or printed slip to your pharmacy counter for immediate exchange, disposal, or full refund.
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#304257]">
+              <div className="flex items-center justify-between pt-2 border-t border-white/[0.08]">
                 <button
                   type="button"
                   onClick={() => {
                     if (typeof window !== 'undefined') window.print();
                   }}
-                  className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none rounded-xl font-bold text-xs flex items-center gap-1.5"
+                  className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none rounded-xl font-bold text-xs flex items-center gap-1.5"
                 >
                   <Printer className="h-4 w-4" /> Print Voucher
                 </button>
                 <button
                   type="button"
                   onClick={() => setReturnModalOpen(false)}
-                  className="btn btn-sm btn-ghost text-[#94A3B8] text-xs"
+                  className="btn btn-sm btn-ghost text-[#a3a9b8] text-xs"
                 >
                   Close
                 </button>
@@ -1488,7 +1488,7 @@ export default function VerifyPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9] flex items-center justify-center">
+        <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] flex items-center justify-center">
           <div className="loading loading-spinner text-[#00D6B4] loading-lg" />
         </div>
       }
