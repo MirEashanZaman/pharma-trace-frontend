@@ -494,77 +494,143 @@ export default function CloudStoragePage() {
             </div>
           </CardHeader>
 
-          <CardContent className="p-0 overflow-x-auto">
-            <table className="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr className="border-b border-white/[0.08] text-[#a3a9b8] bg-[#0b0d14]/40 font-mono text-[11px]">
-                  <th className="py-3 px-4 font-medium">Document Name</th>
-                  <th className="py-3 px-4 font-medium">Type</th>
-                  <th className="py-3 px-4 font-medium">Associated Serial</th>
-                  <th className="py-3 px-4 font-medium">IPFS CID Hash</th>
-                  <th className="py-3 px-4 font-medium">Size</th>
-                  <th className="py-3 px-4 font-medium text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/[0.06]">
-                {filteredDossiers.map((dossier) => (
-                  <tr key={dossier.cid} className="hover:bg-[#1a1e28]/50 transition-colors">
-                    <td className="py-3 px-4 font-medium text-[#eef0f5]">
-                      <div className="flex items-center gap-2">
-                        <FileCode className="h-3.5 w-3.5 text-[#00D6B4] shrink-0" />
-                        <span className="truncate max-w-[180px]">{dossier.name}</span>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 text-[#a3a9b8]">
-                      <span className="truncate block max-w-[150px]">{dossier.type}</span>
-                    </td>
-                    <td className="py-3 px-4 font-mono text-[#a3a9b8]">
-                      {dossier.serialNumber || '—'}
-                    </td>
-                    <td className="py-3 px-4 font-mono text-[#00D6B4]">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate max-w-[140px]">{dossier.cid}</span>
-                        <button
-                          type="button"
-                          onClick={() => handleCopyCid(dossier.cid)}
-                          className="text-[#7a8296] hover:text-[#eef0f5]"
-                          title="Copy CID"
-                        >
-                          {copiedCid === dossier.cid ? (
-                            <Check className="h-3 w-3 text-[#4cc38a]" />
-                          ) : (
-                            <Copy className="h-3 w-3" />
-                          )}
-                        </button>
-                      </div>
-                    </td>
-                    <td className="py-3 px-4 font-mono text-[#a3a9b8] tabular-nums">
+          <CardContent className="p-0">
+            {/* Mobile Card List (< sm) */}
+            <div className="block sm:hidden divide-y divide-white/[0.06]">
+              {filteredDossiers.map((dossier) => (
+                <div key={dossier.cid} className="p-4 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <FileCode className="h-4 w-4 text-[#00D6B4] shrink-0" />
+                      <span className="font-medium text-xs text-[#eef0f5] truncate">{dossier.name}</span>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#a3a9b8] shrink-0 bg-[#0b0d14] px-2 py-0.5 rounded border border-white/[0.06]">
                       {(dossier.sizeBytes / 1024).toFixed(1)} KB
-                    </td>
-                    <td className="py-3 px-4 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedDossier(dossier)}
-                          className="px-2.5 py-1 rounded bg-[#1a1e28] hover:bg-white/[0.1] text-[#eef0f5] text-[11px] font-medium transition"
-                        >
-                          Inspect
-                        </button>
-                        <a
-                          href={dossier.gatewayUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="p-1 rounded text-[#7a8296] hover:text-[#00D6B4] transition"
-                          title="View on IPFS Public Gateway"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </a>
-                      </div>
-                    </td>
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2 py-0.5 rounded bg-[#1a1e28] text-[#a3a9b8] border border-white/[0.06]">
+                      {dossier.type}
+                    </span>
+                    {dossier.serialNumber && (
+                      <span className="font-mono text-[#7a8296]">
+                        SN: <span className="text-[#eef0f5]">{dossier.serialNumber}</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center justify-between p-2 rounded-lg bg-[#0b0d14] border border-white/[0.06] text-[11px] font-mono text-[#00D6B4]">
+                    <span className="truncate pr-2">{dossier.cid}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCid(dossier.cid)}
+                      className="text-[#7a8296] hover:text-[#eef0f5] p-1 shrink-0"
+                      title="Copy CID"
+                    >
+                      {copiedCid === dossier.cid ? (
+                        <Check className="h-3.5 w-3.5 text-[#4cc38a]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedDossier(dossier)}
+                      className="flex-1 py-2 rounded-lg bg-[#1a1e28] hover:bg-white/[0.1] text-[#eef0f5] text-xs font-medium transition text-center min-h-[40px] flex items-center justify-center"
+                    >
+                      Inspect JSON
+                    </button>
+                    <a
+                      href={dossier.gatewayUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="h-10 px-3 rounded-lg border border-white/[0.08] hover:border-[#00D6B4] text-[#a3a9b8] hover:text-[#00D6B4] transition flex items-center justify-center gap-1.5 text-xs shrink-0"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>Gateway</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table (>= sm) */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-white/[0.08] text-[#a3a9b8] bg-[#0b0d14]/40 font-mono text-[11px]">
+                    <th className="py-3 px-4 font-medium">Document Name</th>
+                    <th className="py-3 px-4 font-medium">Type</th>
+                    <th className="py-3 px-4 font-medium">Associated Serial</th>
+                    <th className="py-3 px-4 font-medium">IPFS CID Hash</th>
+                    <th className="py-3 px-4 font-medium">Size</th>
+                    <th className="py-3 px-4 font-medium text-right">Actions</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {filteredDossiers.map((dossier) => (
+                    <tr key={dossier.cid} className="hover:bg-[#1a1e28]/50 transition-colors">
+                      <td className="py-3 px-4 font-medium text-[#eef0f5]">
+                        <div className="flex items-center gap-2">
+                          <FileCode className="h-3.5 w-3.5 text-[#00D6B4] shrink-0" />
+                          <span className="truncate max-w-[180px]">{dossier.name}</span>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 text-[#a3a9b8]">
+                        <span className="truncate block max-w-[150px]">{dossier.type}</span>
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[#a3a9b8]">
+                        {dossier.serialNumber || '—'}
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[#00D6B4]">
+                        <div className="flex items-center gap-1.5">
+                          <span className="truncate max-w-[140px]">{dossier.cid}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleCopyCid(dossier.cid)}
+                            className="text-[#7a8296] hover:text-[#eef0f5]"
+                            title="Copy CID"
+                          >
+                            {copiedCid === dossier.cid ? (
+                              <Check className="h-3 w-3 text-[#4cc38a]" />
+                            ) : (
+                              <Copy className="h-3 w-3" />
+                            )}
+                          </button>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 font-mono text-[#a3a9b8] tabular-nums">
+                        {(dossier.sizeBytes / 1024).toFixed(1)} KB
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedDossier(dossier)}
+                            className="px-2.5 py-1 rounded bg-[#1a1e28] hover:bg-white/[0.1] text-[#eef0f5] text-[11px] font-medium transition"
+                          >
+                            Inspect
+                          </button>
+                          <a
+                            href={dossier.gatewayUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-1 rounded text-[#7a8296] hover:text-[#00D6B4] transition"
+                            title="View on IPFS Public Gateway"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </CardContent>
         </Card>
 
