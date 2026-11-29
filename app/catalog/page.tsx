@@ -208,12 +208,12 @@ export default async function CatalogPage() {
             <table className="table w-full text-left text-xs">
               <thead className="bg-[#1a1e28] text-[#a3a9b8] text-xs font-medium border-b border-white/[0.08]">
                 <tr>
-                  <th className="py-3 px-4">Serial / GS1 GTIN</th>
-                  <th className="py-3 px-4">Brand & generic name</th>
-                  <th className="py-3 px-4">Manufacturer</th>
-                  <th className="py-3 px-4">Batch #</th>
-                  <th className="py-3 px-4">Storage band</th>
-                  <th className="py-3 px-4">Action</th>
+                  <th scope="col" className="py-3 px-4">Serial / GS1 GTIN</th>
+                  <th scope="col" className="py-3 px-4">Brand & generic name</th>
+                  <th scope="col" className="py-3 px-4">Manufacturer</th>
+                  <th scope="col" className="py-3 px-4">Batch #</th>
+                  <th scope="col" className="py-3 px-4">Storage band</th>
+                  <th scope="col" className="py-3 px-4">Action</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.08]">
@@ -249,6 +249,7 @@ export default async function CatalogPage() {
                     <td className="py-3.5 px-4">
                       <Link
                         href={`/verify?serial=${encodeURIComponent(drug.serialNumber)}`}
+                        aria-label={`Verify batch ${drug.serialNumber}`}
                         className="btn btn-xs bg-[#1a1e28] hover:bg-[#1E2E44] text-[#00D6B4] border border-[#00D6B4]/30 rounded-lg font-medium"
                       >
                         Verify Hash
