@@ -188,9 +188,13 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#0b0d14] p-1 rounded-lg border border-white/[0.06] text-xs font-mono overflow-x-auto max-w-full no-scrollbar shrink-0">
+            <div role="tablist" aria-label="Blockchain audit telemetry views" className="flex items-center gap-1 bg-[#0b0d14] p-1 rounded-lg border border-white/[0.06] text-xs font-mono overflow-x-auto max-w-full no-scrollbar shrink-0">
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'events'}
+                aria-controls="panel-events"
+                id="tab-events"
                 onClick={() => setActiveTab('events')}
                 className={`px-3 py-1 rounded-md transition-colors ${
                   activeTab === 'events' ? 'bg-[#1a1e28] text-[#eef0f5]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
@@ -200,6 +204,10 @@ export default function HomePage() {
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'zk'}
+                aria-controls="panel-zk"
+                id="tab-zk"
                 onClick={() => setActiveTab('zk')}
                 className={`px-3 py-1 rounded-md transition-colors ${
                   activeTab === 'zk' ? 'bg-[#1a1e28] text-[#eef0f5]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
@@ -209,6 +217,10 @@ export default function HomePage() {
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'coldchain'}
+                aria-controls="panel-coldchain"
+                id="tab-coldchain"
                 onClick={() => setActiveTab('coldchain')}
                 className={`px-3 py-1 rounded-md transition-colors ${
                   activeTab === 'coldchain' ? 'bg-[#1a1e28] text-[#eef0f5]' : 'text-[#a3a9b8] hover:text-[#eef0f5]'
@@ -221,7 +233,7 @@ export default function HomePage() {
 
           <div className="pt-4">
             {activeTab === 'events' && (
-              <div className="space-y-2">
+              <div role="tabpanel" id="panel-events" aria-labelledby="tab-events" className="space-y-2">
                 {mockEvents.map((evt) => (
                   <div
                     key={evt.id}
@@ -240,7 +252,7 @@ export default function HomePage() {
             )}
 
             {activeTab === 'zk' && (
-              <div className="p-4 rounded-lg bg-[#0b0d14] border border-white/[0.06] text-xs font-mono space-y-2">
+              <div role="tabpanel" id="panel-zk" aria-labelledby="tab-zk" className="p-4 rounded-lg bg-[#0b0d14] border border-white/[0.06] text-xs font-mono space-y-2">
                 <div className="flex items-center justify-between text-[#a3a9b8]">
                   <span>Circuit: ZkColdChainVerifier (Groth16 BN254)</span>
                   <span className="text-[#4cc38a]">Prover online</span>
@@ -254,7 +266,7 @@ export default function HomePage() {
             )}
 
             {activeTab === 'coldchain' && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div role="tabpanel" id="panel-coldchain" aria-labelledby="tab-coldchain" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="p-3 bg-[#0b0d14] rounded-lg border border-white/[0.06]">
                   <div className="text-[11px] text-[#a3a9b8]">Fleet mean temperature</div>
                   <div className="text-lg font-medium text-[#eef0f5] font-mono mt-0.5">3.4°C</div>
@@ -288,6 +300,7 @@ export default function HomePage() {
               <span className="text-[#7a8296]">Sample serials:</span>
               <button
                 type="button"
+                aria-label="Select sample batch AZ-401"
                 onClick={() => handleQuickVerify('BATCH-2026-AZ401')}
                 className="px-2 py-0.5 rounded bg-[#1a1e28] hover:bg-[#232734] text-[#eef0f5] font-mono text-[11px] transition-colors"
               >
@@ -295,6 +308,7 @@ export default function HomePage() {
               </button>
               <button
                 type="button"
+                aria-label="Select sample batch COV-99"
                 onClick={() => handleQuickVerify('BATCH-2026-COV99')}
                 className="px-2 py-0.5 rounded bg-[#1a1e28] hover:bg-[#232734] text-[#eef0f5] font-mono text-[11px] transition-colors"
               >
@@ -306,6 +320,8 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row gap-2">
             <input
               type="text"
+              id="landing-batch-input"
+              aria-label="Enter batch serial number to verify"
               value={simulatedBatchInput}
               onChange={(e) => setSimulatedBatchInput(e.target.value)}
               placeholder="Enter batch serial number (e.g. BATCH-2026-AZ401)"
@@ -313,6 +329,7 @@ export default function HomePage() {
             />
             <button
               type="button"
+              aria-label="Verify pharmaceutical batch serial"
               onClick={() => handleQuickVerify(simulatedBatchInput || 'BATCH-2026-AZ401')}
               disabled={isVerifying}
               className="h-9 px-4 rounded-lg bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors flex items-center justify-center gap-1.5"
