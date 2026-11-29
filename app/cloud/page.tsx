@@ -334,8 +334,10 @@ export default function CloudStoragePage() {
                 <form onSubmit={handlePinNewDossier} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-[#eef0f5]">Document Name</label>
+                      <label htmlFor="cloud-doc-name" className="text-xs font-medium text-[#eef0f5]">Document Name</label>
                       <input
+                        id="cloud-doc-name"
+                        aria-label="Document Name"
                         type="text"
                         value={docName}
                         onChange={(e) => setDocName(e.target.value)}
@@ -346,8 +348,10 @@ export default function CloudStoragePage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-[#eef0f5]">Associated Serial / Batch</label>
+                      <label htmlFor="cloud-serial-number" className="text-xs font-medium text-[#eef0f5]">Associated Serial / Batch</label>
                       <input
+                        id="cloud-serial-number"
+                        aria-label="Associated Serial or Batch"
                         type="text"
                         value={serialNumber}
                         onChange={(e) => setSerialNumber(e.target.value)}
@@ -358,8 +362,10 @@ export default function CloudStoragePage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#eef0f5]">Document Category</label>
+                    <label htmlFor="cloud-doc-type" className="text-xs font-medium text-[#eef0f5]">Document Category</label>
                     <select
+                      id="cloud-doc-type"
+                      aria-label="Document Category"
                       value={docType}
                       onChange={(e) => setDocType(e.target.value)}
                       className="w-full bg-[#0b0d14] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-[#eef0f5] focus:outline-none focus:border-white/20"
@@ -373,8 +379,10 @@ export default function CloudStoragePage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#eef0f5]">JSON Certificate Payload</label>
+                    <label htmlFor="cloud-custom-json" className="text-xs font-medium text-[#eef0f5]">JSON Certificate Payload</label>
                     <textarea
+                      id="cloud-custom-json"
+                      aria-label="JSON Certificate Payload"
                       rows={4}
                       value={customJson}
                       onChange={(e) => setCustomJson(e.target.value)}
@@ -483,6 +491,8 @@ export default function CloudStoragePage() {
               {/* Filter */}
               <div className="relative w-full sm:w-64">
                 <input
+                  id="cloud-filter-query"
+                  aria-label="Filter documents by name, serial, or CID"
                   type="text"
                   value={filterQuery}
                   onChange={(e) => setFilterQuery(e.target.value)}
