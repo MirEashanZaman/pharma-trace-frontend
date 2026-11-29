@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PharmaTraceLogo } from '@/components/logo';
+import { Navigation } from '@/components/navigation';
 
 interface LiveEvent {
   id: string;
@@ -113,43 +114,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Navigation Header */}
-      <header className="bg-[#07080d]/90 backdrop-blur-md border-b border-white/[0.08] text-[#eef0f5] sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <PharmaTraceLogo size="md" />
-            <span className="font-medium text-sm tracking-tight text-[#eef0f5] group-hover:text-white transition-colors">PharmaTrace</span>
-          </Link>
-
-          <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.06] text-xs font-mono">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]"></span>
-            <span className="text-[#a3a9b8]">Cancun EVM</span>
-            <span className="text-[#7a8296]">·</span>
-            <span className="text-[#eef0f5]">Block 21,849,201</span>
-          </div>
-
-          <nav aria-label="Main Navigation" className="flex items-center gap-4 text-xs font-medium">
-            <Link
-              href="/provenance"
-              className="text-[#a3a9b8] hover:text-[#eef0f5] transition-colors"
-            >
-              Provenance DAG
-            </Link>
-            <Link
-              href="/verify"
-              className="text-[#a3a9b8] hover:text-[#eef0f5] transition-colors"
-            >
-              Public verify
-            </Link>
-            <Link
-              href="/dashboard"
-              className="h-8 px-3 rounded-lg bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors flex items-center"
-            >
-              Enterprise console
-            </Link>
-          </nav>
-        </div>
-      </header>
+      {/* Global Navigation Header with Mobile Drawer */}
+      <Navigation />
 
       {/* Hero Section */}
       <main className="flex-1 max-w-6xl mx-auto px-6 pt-16 pb-24 w-full">
@@ -167,17 +133,17 @@ export default function HomePage() {
             Event sourcing, GS1 digital twins, and zero-knowledge cold-chain verification anchored to Solidity smart contracts. Eliminates supply chain counterfeit risks with mathematical finality.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <Link
               href="/dashboard"
-              className="h-10 px-4 rounded-lg bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors inline-flex items-center gap-2"
+              className="h-11 sm:h-10 px-5 rounded-xl bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors inline-flex items-center justify-center gap-2 min-h-[44px] shadow-sm"
             >
               <span>Open enterprise console</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#0b0d14]" aria-hidden="true" />
             </Link>
             <Link
               href="/verify"
-              className="h-10 px-4 rounded-lg bg-[#11141c] hover:bg-[#1a1e28] text-[#eef0f5] border border-white/[0.08] font-medium text-xs transition-colors inline-flex items-center gap-2"
+              className="h-11 sm:h-10 px-5 rounded-xl bg-[#11141c] hover:bg-[#1a1e28] text-[#eef0f5] border border-white/[0.08] font-medium text-xs transition-colors inline-flex items-center justify-center gap-2 min-h-[44px]"
             >
               <Search className="h-3.5 w-3.5 text-[#a3a9b8]" />
               <span>Verify a batch serial</span>
@@ -186,34 +152,34 @@ export default function HomePage() {
         </div>
 
         {/* Empirical Benchmarks Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
-          <div className="p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
-            <div className="text-xs text-[#a3a9b8] font-normal mb-1">Saga throughput</div>
-            <div className="text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">2,378,398</div>
-            <div className="text-[11px] text-[#7a8296] font-mono mt-0.5">operations / sec</div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-12">
+          <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
+            <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Saga throughput</div>
+            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">2,378,398</div>
+            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">operations / sec</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
-            <div className="text-xs text-[#a3a9b8] font-normal mb-1">Groth16 ZK prover</div>
-            <div className="text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">0.367</div>
-            <div className="text-[11px] text-[#7a8296] font-mono mt-0.5">milliseconds / proof</div>
+          <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
+            <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Groth16 ZK prover</div>
+            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">0.367</div>
+            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">milliseconds / proof</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
-            <div className="text-xs text-[#a3a9b8] font-normal mb-1">Merkle attestation</div>
-            <div className="text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">44,010</div>
-            <div className="text-[11px] text-[#7a8296] font-mono mt-0.5">events / sec batching</div>
+          <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
+            <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Merkle attestation</div>
+            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">44,010</div>
+            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">events / sec batching</div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
-            <div className="text-xs text-[#a3a9b8] font-normal mb-1">Automated test suite</div>
-            <div className="text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">155 / 155</div>
-            <div className="text-[11px] text-[#7a8296] font-mono mt-0.5">94 Hardhat Cancun passing</div>
+          <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
+            <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Automated test suite</div>
+            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">155 / 155</div>
+            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">94 Hardhat Cancun passing</div>
           </div>
         </div>
 
         {/* Product Moment: Interactive Batch Verification & Live Attestations */}
-        <div className="rounded-xl border border-white/[0.08] bg-[#11141c] p-6 mb-12">
+        <div className="rounded-xl border border-white/[0.08] bg-[#11141c] p-4 sm:p-6 mb-12">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
             <div>
               <h2 className="text-base font-medium text-[#eef0f5]">Live blockchain audit telemetry</h2>
@@ -222,7 +188,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-1 bg-[#0b0d14] p-1 rounded-lg border border-white/[0.06] text-xs font-mono">
+            <div className="flex items-center gap-1 bg-[#0b0d14] p-1 rounded-lg border border-white/[0.06] text-xs font-mono overflow-x-auto max-w-full no-scrollbar shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveTab('events')}
