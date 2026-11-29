@@ -11,6 +11,7 @@ import {
   resetPassword,
 } from '@/lib/api';
 import { connectMetaMask, signAttestationMessage } from '@/lib/web3';
+import { PharmaTraceLogo } from '@/components/logo';
 import {
   ShieldCheck,
   Mail,
@@ -259,9 +260,9 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] flex flex-col justify-center items-center px-4 py-12 font-sans">
       <div className="w-full max-w-4xl space-y-8">
-        <div className="text-center space-y-2">
-          <div className="inline-flex h-12 w-12 rounded-2xl bg-[#00D6B4] items-center justify-center text-[#0b0d14] shadow-md font-bold">
-            <ShieldCheck className="h-7 w-7" />
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center justify-center">
+            <PharmaTraceLogo size="xl" />
           </div>
           <h2 className="text-3xl font-medium tracking-tight text-[#eef0f5]">
             {isForgotPassword
