@@ -174,9 +174,9 @@ export function CommandPalette() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#0B1220]/80 backdrop-blur-sm">
-      <div className="bg-[#172638] border border-[#304257] rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl">
-        <div className="p-4 border-b border-[#304257] flex items-center gap-3 bg-[#0B1220]/60">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-[#0b0d14]/80 backdrop-blur-sm">
+      <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl">
+        <div className="p-4 border-b border-white/[0.08] flex items-center gap-3 bg-[#0b0d14]/60">
           <Search className="h-5 w-5 text-[#00D6B4] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -189,13 +189,13 @@ export function CommandPalette() {
             }}
             onKeyDown={handleInputKeyDown}
             placeholder="Enter search query for commands, pages, batches, or actions..."
-            className="w-full bg-transparent text-[#F1F5F9] text-sm focus:outline-none placeholder-[#94A3B8]"
+            className="w-full bg-transparent text-[#eef0f5] text-sm focus:outline-none placeholder-[#a3a9b8]"
           />
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Close command palette"
-            className="text-[#94A3B8] hover:text-[#F1F5F9] p-1 rounded-md transition"
+            className="text-[#a3a9b8] hover:text-[#eef0f5] p-1 rounded-md transition"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -203,7 +203,7 @@ export function CommandPalette() {
 
         <div className="max-h-80 overflow-y-auto p-2 space-y-1">
           {filteredItems.length === 0 ? (
-            <div className="p-8 text-center text-xs text-[#94A3B8]">
+            <div className="p-8 text-center text-xs text-[#a3a9b8]">
               No matching commands or navigation targets found.
             </div>
           ) : (
@@ -216,20 +216,20 @@ export function CommandPalette() {
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition text-xs ${
-                    isSelected ? 'bg-[#243247] text-[#00D6B4]' : 'text-[#F1F5F9] hover:bg-[#243247]/60'
+                    isSelected ? 'bg-[#11141c] text-[#00D6B4]' : 'text-[#eef0f5] hover:bg-[#11141c]/60'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
                       className={`h-7 w-7 rounded-lg flex items-center justify-center ${
-                        isSelected ? 'bg-[#00D6B4]/20 text-[#00D6B4]' : 'bg-[#0B1220] text-[#94A3B8]'
+                        isSelected ? 'bg-[#00D6B4]/20 text-[#00D6B4]' : 'bg-[#0b0d14] text-[#a3a9b8]'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </div>
                     <div>
                       <div className="font-semibold">{item.title}</div>
-                      <div className="text-[10px] text-[#94A3B8]">{item.category}</div>
+                      <div className="text-[10px] text-[#a3a9b8]">{item.category}</div>
                     </div>
                   </div>
 
@@ -247,18 +247,18 @@ export function CommandPalette() {
           )}
         </div>
 
-        <div className="p-3 border-t border-[#304257] bg-[#0B1220]/40 flex items-center justify-between text-[11px] text-[#94A3B8] font-mono">
+        <div className="p-3 border-t border-white/[0.08] bg-[#0b0d14]/40 flex items-center justify-between text-[11px] text-[#a3a9b8] font-mono">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="bg-[#243247] px-1.5 py-0.5 rounded border border-[#304257]">Up</kbd>{' '}
-              <kbd className="bg-[#243247] px-1.5 py-0.5 rounded border border-[#304257]">Down</kbd> Navigate
+              <kbd className="bg-[#11141c] px-1.5 py-0.5 rounded border border-white/[0.08]">Up</kbd>{' '}
+              <kbd className="bg-[#11141c] px-1.5 py-0.5 rounded border border-white/[0.08]">Down</kbd> Navigate
             </span>
             <span>
-              <kbd className="bg-[#243247] px-1.5 py-0.5 rounded border border-[#304257]">Enter</kbd> Open
+              <kbd className="bg-[#11141c] px-1.5 py-0.5 rounded border border-white/[0.08]">Enter</kbd> Open
             </span>
           </div>
           <span>
-            <kbd className="bg-[#243247] px-1.5 py-0.5 rounded border border-[#304257]">Esc</kbd> Close
+            <kbd className="bg-[#11141c] px-1.5 py-0.5 rounded border border-white/[0.08]">Esc</kbd> Close
           </span>
         </div>
       </div>
