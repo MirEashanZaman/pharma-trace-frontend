@@ -1731,8 +1731,191 @@ export default function DashboardPage() {
         onConnectWallet={async () => setWallet(await connectMetaMask())}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-1 flex flex-col md:flex-row gap-8">
-        <aside className="w-full md:w-64 space-y-3 bg-[#11141c] p-4 rounded-2xl border border-white/[0.08] text-[#eef0f5] shadow-sm self-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 w-full flex-1 flex flex-col md:flex-row gap-6 md:gap-8">
+        {/* Mobile-Only Dashboard Navigation Bar (< md) */}
+        <div className="block md:hidden space-y-3 w-full">
+          {/* Mobile Stakeholder Card */}
+          <div className="p-3 bg-[#11141c] rounded-xl border border-white/[0.08] flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-xs text-[#eef0f5] truncate">
+                  {currentUser?.fullName || currentUser?.email || 'Authenticated User'}
+                </span>
+                <span className="badge badge-xs bg-[#00D6B4] text-[#0b0d14] font-medium border-none text-[9px] shrink-0">
+                  {currentRole}
+                </span>
+              </div>
+              <div className="text-[10px] text-[#a3a9b8] truncate">
+                {currentUser?.organization || 'PharmaTrace Enterprise'}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowScanner(true)}
+                className="h-8 px-2.5 bg-[#1a1e28] text-[#00D6B4] rounded-lg border border-[#00D6B4]/30 text-xs font-medium flex items-center gap-1"
+                title="Scan QR"
+              >
+                <Camera className="h-3.5 w-3.5" />
+                <span className="text-[11px]">Scan</span>
+              </button>
+              <Link
+                href="/profile"
+                className="h-8 w-8 bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] rounded-lg border border-white/[0.08] flex items-center justify-center"
+                title="Profile"
+              >
+                <UserCog className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Mobile Horizontal Tabs Pill Carousel */}
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-4 px-4">
+            <button
+              onClick={() => setActiveTab('overview')}
+              className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                activeTab === 'overview'
+                  ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                  : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+              }`}
+            >
+              <Activity className="h-3.5 w-3.5" />
+              <span>Overview</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('drugs')}
+              className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                activeTab === 'drugs'
+                  ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                  : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              <span>{currentRole === 'CUSTOMER' ? 'Medicines & QR' : 'Drug Batches'}</span>
+            </button>
+
+            {currentRole !== 'CUSTOMER' && (
+              <button
+                onClick={() => setActiveTab('events')}
+                className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                  activeTab === 'events'
+                    ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                    : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+                }`}
+              >
+                <FileCheck2 className="h-3.5 w-3.5" />
+                <span>Custody Chain</span>
+              </button>
+            )}
+
+            <button
+              onClick={() => setActiveTab('simulation')}
+              className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                activeTab === 'simulation'
+                  ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                  : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+              }`}
+            >
+              <Sliders className="h-3.5 w-3.5" />
+              <span>Cold-Chain</span>
+              {tempExcursion && <span className="h-1.5 w-1.5 rounded-full bg-[#e5484d]" />}
+            </button>
+
+            <button
+              onClick={() => setActiveTab('transit-map')}
+              className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                activeTab === 'transit-map'
+                  ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                  : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+              }`}
+            >
+              <Navigation2 className="h-3.5 w-3.5" />
+              <span>Fleet Map</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('provenance')}
+              className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                activeTab === 'provenance'
+                  ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                  : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+              }`}
+            >
+              <Network className="h-3.5 w-3.5" />
+              <span>DAG</span>
+            </button>
+
+            {(currentRole === 'ADMIN' || currentRole === 'DISTRIBUTOR') && (
+              <button
+                onClick={() => {
+                  setActiveTab('logistics');
+                  loadFleetOverview();
+                }}
+                className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                  activeTab === 'logistics'
+                    ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                    : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+                }`}
+              >
+                <Truck className="h-3.5 w-3.5" />
+                <span>Logistics</span>
+              </button>
+            )}
+
+            {(currentRole === 'ADMIN' || currentRole === 'PHARMACY') && (
+              <button
+                onClick={() => {
+                  setActiveTab('pharmacy');
+                  loadPharmacySummary();
+                }}
+                className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                  activeTab === 'pharmacy'
+                    ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                    : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+                }`}
+              >
+                <Store className="h-3.5 w-3.5" />
+                <span>Dispensary</span>
+              </button>
+            )}
+
+            {(currentRole === 'ADMIN' || currentRole === 'REGULATOR') && (
+              <button
+                onClick={() => {
+                  setActiveTab('regulator');
+                  loadAlcoaAnalysis();
+                }}
+                className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                  activeTab === 'regulator'
+                    ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                    : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+                }`}
+              >
+                <Award className="h-3.5 w-3.5" />
+                <span>Compliance</span>
+              </button>
+            )}
+
+            {currentRole === 'ADMIN' && (
+              <button
+                onClick={() => setActiveTab('users')}
+                className={`h-9 px-3.5 rounded-xl text-xs font-medium whitespace-nowrap flex items-center gap-1.5 shrink-0 transition ${
+                  activeTab === 'users'
+                    ? 'bg-[#00D6B4] text-[#0b0d14] font-bold shadow-sm'
+                    : 'bg-[#11141c] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
+                }`}
+              >
+                <Shield className="h-3.5 w-3.5" />
+                <span>Admin</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Desktop Sidebar (>= md) */}
+        <aside className="hidden md:block w-64 space-y-3 bg-[#11141c] p-4 rounded-2xl border border-white/[0.08] text-[#eef0f5] shadow-sm self-start shrink-0">
           <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] space-y-2">
             <div className="text-xs font-medium text-[#a3a9b8] flex items-center justify-between">
               <span>Active Stakeholder</span>
