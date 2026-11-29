@@ -52,8 +52,11 @@ export default function ProvenancePage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 border-b border-white/[0.08] overflow-x-auto pb-1 text-xs">
+        <div role="tablist" aria-label="Provenance verification views" className="flex items-center gap-2 border-b border-white/[0.08] overflow-x-auto pb-1 text-xs">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'dag'}
             onClick={() => setActiveTab('dag')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold transition whitespace-nowrap ${
               activeTab === 'dag'
@@ -66,6 +69,9 @@ export default function ProvenancePage() {
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'subgraph'}
             onClick={() => setActiveTab('subgraph')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold transition whitespace-nowrap ${
               activeTab === 'subgraph'
@@ -78,6 +84,9 @@ export default function ProvenancePage() {
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'telemetry'}
             onClick={() => setActiveTab('telemetry')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold transition whitespace-nowrap ${
               activeTab === 'telemetry'
@@ -90,6 +99,9 @@ export default function ProvenancePage() {
           </button>
 
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'gs1'}
             onClick={() => setActiveTab('gs1')}
             className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold transition whitespace-nowrap ${
               activeTab === 'gs1'
