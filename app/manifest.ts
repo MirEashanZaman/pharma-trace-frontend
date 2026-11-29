@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Enterprise pharmaceutical supply chain traceability, tamper-evident GS1 digital twins, and cold-chain compliance',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0B1220',
-    theme_color: '#0B1220',
+    background_color: '#0b0d14',
+    theme_color: '#0b0d14',
     icons: [
       {
         src: '/favicon.ico',
