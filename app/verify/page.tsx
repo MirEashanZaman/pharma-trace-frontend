@@ -489,6 +489,8 @@ function VerifyContent() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-[#a3a9b8] pointer-events-none" />
                 <input
                   type="text"
+                  id="verify-serial-input"
+                  aria-label="Enter your medicine serial number or scan barcode"
                   value={hashInput}
                   onChange={(e) => setHashInput(e.target.value)}
                   placeholder="Enter your medicine serial number (e.g. SN-2026-AMOX500) or scan barcode"
@@ -1441,8 +1443,10 @@ function VerifyContent() {
                     </div>
                   ) : (
                     <div>
-                      <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Clinical Severity</label>
+                      <label htmlFor="report-severity" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Clinical Severity</label>
                       <select
+                        id="report-severity"
+                        aria-label="Clinical Severity"
                         value={reportSeverity}
                         onChange={(e) => setReportSeverity(e.target.value as any)}
                         className="select select-bordered w-full bg-[#0b0d14] border-white/[0.08] rounded-xl text-xs text-[#eef0f5]"
@@ -1456,8 +1460,10 @@ function VerifyContent() {
                   )}
 
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Detailed Description</label>
+                    <label htmlFor="report-description" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Detailed Description</label>
                     <textarea
+                      id="report-description"
+                      aria-label="Detailed Description"
                       rows={3}
                       value={reportDescription}
                       onChange={(e) => setReportDescription(e.target.value)}
@@ -1468,8 +1474,10 @@ function VerifyContent() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Contact Email for Case Follow-up (Optional)</label>
+                    <label htmlFor="report-email" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Contact Email for Case Follow-up (Optional)</label>
                     <input
+                      id="report-email"
+                      aria-label="Contact Email for Case Follow-up"
                       type="email"
                       value={reportEmail}
                       onChange={(e) => setReportEmail(e.target.value)}
