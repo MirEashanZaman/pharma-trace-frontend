@@ -219,6 +219,8 @@ export default function ProfilePage() {
                 </div>
                 <div className="relative">
                   <input
+                    id="profile-email"
+                    aria-label="Registered Email Address"
                     type="email"
                     value={email}
                     disabled
@@ -233,11 +235,13 @@ export default function ProfilePage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#eef0f5] flex items-center gap-2">
+                  <label htmlFor="profile-fullname" className="text-xs font-semibold text-[#eef0f5] flex items-center gap-2">
                     <User className="h-4 w-4 text-[#00D6B4]" />
                     <span>Full Name</span>
                   </label>
                   <input
+                    id="profile-fullname"
+                    aria-label="Full Name"
                     type="text"
                     required
                     value={fullName}
@@ -248,11 +252,13 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#eef0f5] flex items-center gap-2">
+                  <label htmlFor="profile-organization" className="text-xs font-semibold text-[#eef0f5] flex items-center gap-2">
                     <Building2 className="h-4 w-4 text-[#00D6B4]" />
                     <span>Organization</span>
                   </label>
                   <input
+                    id="profile-organization"
+                    aria-label="Organization"
                     type="text"
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
@@ -274,6 +280,8 @@ export default function ProfilePage() {
                     </span>
                   </div>
                   <input
+                    id="profile-role"
+                    aria-label="Supply Chain Role"
                     type="text"
                     value={role}
                     disabled
@@ -287,7 +295,7 @@ export default function ProfilePage() {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-[#eef0f5] flex items-center gap-2">
+                    <label htmlFor="profile-wallet" className="text-xs font-bold text-[#eef0f5] flex items-center gap-2">
                       <Wallet className="h-4 w-4 text-[#00D6B4]" />
                       <span>Wallet Address</span>
                     </label>
@@ -300,6 +308,8 @@ export default function ProfilePage() {
                     </button>
                   </div>
                   <input
+                    id="profile-wallet"
+                    aria-label="Wallet Address"
                     type="text"
                     value={walletAddress}
                     onChange={(e) => setWalletAddress(e.target.value)}
@@ -322,9 +332,11 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs text-[#a3a9b8] font-semibold block">New Password</label>
+                    <label htmlFor="profile-new-password" className="text-xs text-[#a3a9b8] font-semibold block">New Password</label>
                     <div className="relative">
                       <input
+                        id="profile-new-password"
+                        aria-label="New Password"
                         type={showPassword ? 'text' : 'password'}
                         value={newPassword}
                         minLength={6}
@@ -335,6 +347,7 @@ export default function ProfilePage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a3a9b8] hover:text-[#00D6B4] p-1 rounded-md"
                         title={showPassword ? 'Hide password' : 'Show password'}
                       >
@@ -344,9 +357,11 @@ export default function ProfilePage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs text-[#a3a9b8] font-semibold block">Confirm New Password</label>
+                    <label htmlFor="profile-confirm-password" className="text-xs text-[#a3a9b8] font-semibold block">Confirm New Password</label>
                     <div className="relative">
                       <input
+                        id="profile-confirm-password"
+                        aria-label="Confirm New Password"
                         type={showConfirmPassword ? 'text' : 'password'}
                         value={confirmPassword}
                         minLength={6}
@@ -357,6 +372,7 @@ export default function ProfilePage() {
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a3a9b8] hover:text-[#00D6B4] p-1 rounded-md"
                         title={showConfirmPassword ? 'Hide password' : 'Show password'}
                       >
