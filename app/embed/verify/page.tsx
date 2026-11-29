@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ShieldCheck, AlertTriangle, CheckCircle2, Search, Thermometer, Factory, Calendar, ExternalLink, QrCode } from 'lucide-react';
+import { PharmaTraceLogo } from '@/components/logo';
 
 interface VerificationResult {
   serialNumber: string;
@@ -139,9 +140,7 @@ function EmbedVerifyContent() {
         {/* Header Widget Branding */}
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <div className="flex items-center gap-2">
-            <div className="h-6 w-6 rounded bg-[#11141c] border border-white/[0.08] flex items-center justify-center text-[#00D6B4]">
-              <ShieldCheck className="h-4 w-4" />
-            </div>
+            <PharmaTraceLogo size="xs" />
             <div>
               <span className="text-xs font-medium tracking-tight text-[#eef0f5] block leading-none">
                 PharmaTrace
