@@ -3,19 +3,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative w-full rounded-xl border p-3 text-xs [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-3 [&>svg]:top-3",
+  "relative w-full rounded-lg border p-3 text-xs [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-3 [&>svg]:top-3",
   {
     variants: {
       variant: {
-        default: "bg-[#172638] border-[#304257] text-[#F1F5F9] [&>svg]:text-[#00D6B4]",
+        default: "bg-[#11141c] border-white/[0.08] text-[#eef0f5] [&>svg]:text-[#00D6B4]",
         destructive:
-          "border-none bg-[#F87171] text-[#0B1220] font-bold [&>svg]:text-[#0B1220]",
+          "border-[#e5484d]/30 bg-[#e5484d]/10 text-[#eef0f5] font-medium [&>svg]:text-[#e5484d]",
         success:
-          "border-[#A3E635]/40 bg-[#A3E635]/20 text-[#A3E635] [&>svg]:text-[#A3E635]",
+          "border-[#4cc38a]/30 bg-[#4cc38a]/10 text-[#eef0f5] [&>svg]:text-[#4cc38a]",
         warning:
-          "border-[#FBBF24]/40 bg-[#FBBF24]/20 text-[#FBBF24] [&>svg]:text-[#FBBF24]",
+          "border-[#e5a93c]/30 bg-[#e5a93c]/10 text-[#eef0f5] [&>svg]:text-[#e5a93c]",
         teal:
-          "border-[#00D6B4]/40 bg-[#00D6B4]/15 text-[#00D6B4] [&>svg]:text-[#00D6B4]",
+          "border-[#00D6B4]/30 bg-[#00D6B4]/10 text-[#00D6B4] [&>svg]:text-[#00D6B4]",
       },
     },
     defaultVariants: {
@@ -43,7 +43,7 @@ const AlertTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <h5
     ref={ref}
-    className={cn("mb-1 font-bold leading-none tracking-tight", className)}
+    className={cn("mb-1 font-medium leading-none tracking-tight text-[#eef0f5]", className)}
     {...props}
   />
 ));
@@ -55,11 +55,10 @@ const AlertDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("text-xs [&_p]:leading-relaxed", className)}
+    className={cn("text-xs text-[#a3a9b8] [&_p]:leading-relaxed", className)}
     {...props}
   />
 ));
 AlertDescription.displayName = "AlertDescription";
 
 export { Alert, AlertTitle, AlertDescription };
-
