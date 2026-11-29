@@ -28,6 +28,7 @@ import {
 import { getStoredUser, logoutUser, UserProfile } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { PwaInstaller } from './pwa-installer';
+import { PharmaTraceLogo } from './logo';
 
 export function Navigation({
   walletAddress,
@@ -110,11 +111,9 @@ export function Navigation({
   return (
     <header className="sticky top-0 z-50 bg-[#07080d]/90 backdrop-blur-md border-b border-white/[0.08] text-[#eef0f5] w-full">
       <div className="w-full max-w-6xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="h-7 w-7 rounded-md bg-[#00D6B4] flex items-center justify-center text-[#07080d]">
-            <ShieldCheck className="h-4 w-4" />
-          </div>
-          <span className="text-sm font-medium tracking-tight text-[#eef0f5] whitespace-nowrap">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+          <PharmaTraceLogo size="md" />
+          <span className="text-sm font-medium tracking-tight text-[#eef0f5] group-hover:text-white transition-colors whitespace-nowrap">
             PharmaTrace
           </span>
         </Link>
