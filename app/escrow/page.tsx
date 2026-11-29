@@ -383,8 +383,10 @@ export default function EscrowPage() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Batch / Drug Serial Number</label>
+                <label htmlFor="escrow-serial-number" className="text-xs font-bold text-[#a3a9b8] block mb-1">Batch / Drug Serial Number</label>
                 <input
+                  id="escrow-serial-number"
+                  aria-label="Batch / Drug Serial Number"
                   type="text"
                   value={serialNumber}
                   onChange={(e) => setSerialNumber(e.target.value)}
@@ -395,8 +397,10 @@ export default function EscrowPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Seller Address</label>
+                  <label htmlFor="escrow-seller-address" className="text-xs font-bold text-[#a3a9b8] block mb-1">Seller Address</label>
                   <input
+                    id="escrow-seller-address"
+                    aria-label="Seller Address"
                     type="text"
                     value={sellerAddress}
                     onChange={(e) => setSellerAddress(e.target.value)}
@@ -405,8 +409,10 @@ export default function EscrowPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Buyer Address</label>
+                  <label htmlFor="escrow-buyer-address" className="text-xs font-bold text-[#a3a9b8] block mb-1">Buyer Address</label>
                   <input
+                    id="escrow-buyer-address"
+                    aria-label="Buyer Address"
                     type="text"
                     value={buyerAddress}
                     onChange={(e) => setBuyerAddress(e.target.value)}
@@ -418,8 +424,10 @@ export default function EscrowPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Amount (ETH)</label>
+                  <label htmlFor="escrow-amount-eth" className="text-xs font-bold text-[#a3a9b8] block mb-1">Amount (ETH)</label>
                   <input
+                    id="escrow-amount-eth"
+                    aria-label="Amount in ETH"
                     type="number"
                     value={amountEth}
                     onChange={(e) => setAmountEth(e.target.value)}
@@ -428,8 +436,10 @@ export default function EscrowPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Min Temp (°C)</label>
+                  <label htmlFor="escrow-min-temp" className="text-xs font-bold text-[#a3a9b8] block mb-1">Min Temp (°C)</label>
                   <input
+                    id="escrow-min-temp"
+                    aria-label="Minimum Temperature in Celsius"
                     type="number"
                     value={minTemp}
                     onChange={(e) => setMinTemp(e.target.value)}
@@ -438,8 +448,10 @@ export default function EscrowPage() {
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Max Temp (°C)</label>
+                  <label htmlFor="escrow-max-temp" className="text-xs font-bold text-[#a3a9b8] block mb-1">Max Temp (°C)</label>
                   <input
+                    id="escrow-max-temp"
+                    aria-label="Maximum Temperature in Celsius"
                     type="number"
                     value={maxTemp}
                     onChange={(e) => setMaxTemp(e.target.value)}
@@ -450,8 +462,10 @@ export default function EscrowPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Delivery Timeout Window (Seconds)</label>
+                <label htmlFor="escrow-timeout-seconds" className="text-xs font-bold text-[#a3a9b8] block mb-1">Delivery Timeout Window (Seconds)</label>
                 <input
+                  id="escrow-timeout-seconds"
+                  aria-label="Delivery Timeout Window in Seconds"
                   type="number"
                   value={timeoutSeconds}
                   onChange={(e) => setTimeoutSeconds(e.target.value)}
@@ -461,6 +475,8 @@ export default function EscrowPage() {
               </div>
 
               <button
+                type="button"
+                aria-label="Deposit and lock escrow"
                 onClick={handleCreateOrder}
                 disabled={loading}
                 className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10 mt-2"
@@ -480,6 +496,8 @@ export default function EscrowPage() {
 
             <div className="flex flex-col sm:flex-row gap-2">
               <input
+                id="escrow-search-order-id"
+                aria-label="Enter escrow order ID (0x...)"
                 type="text"
                 placeholder="Enter escrow order ID (0x...)"
                 value={searchOrderId}
@@ -487,6 +505,8 @@ export default function EscrowPage() {
                 className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
               />
               <button
+                type="button"
+                aria-label="Search and inspect escrow order"
                 onClick={() => handleFetchOrder(searchOrderId)}
                 disabled={loading}
                 className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl px-4 shrink-0"
