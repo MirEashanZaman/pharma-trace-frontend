@@ -70,16 +70,18 @@ The interface is built with Tailwind CSS, DaisyUI, and accessible component prim
 
 ## Design System Architecture
 
-PharmaTrace adheres strictly to the Midnight Navy / Neon Teal design system across all views:
+PharmaTrace adheres strictly to the Unslop Ink Neutral Ramp design system across all views:
 
-* **Background Base**: `#0B1220` (Midnight Navy Dark)
-* **Surface Card & Panels**: `#172638` (Deep Slate Container)
-* **Borders & Dividers**: `#304257` / `#243247` (Subtle Slate Border)
-* **Accent Brand Neon**: `#00D6B4` (Neon Teal Mint)
-* **Accent Hover**: `#00b89a` (Teal Darkened)
-* **Primary Text**: `#F1F5F9` (Slate 100)
-* **Muted Text**: `#94A3B8` (Slate 400)
-* **Danger & Alerts**: Rose 500 / Amber 400
+* **Deepest Surface**: `#07080d` (Sidebar & Dialog Backdrops)
+* **Page Background**: `#0b0d14` (Neutral Ink Base)
+* **Surface Card & Panels**: `#11141c` (Solid Ink Card Container)
+* **Raised Surface & Inputs**: `#1a1e28` (Active Elements & Elevated Inputs)
+* **Hairline Borders**: `rgba(255, 255, 255, 0.08)` / `border-white/[0.08]`
+* **Primary Text**: `#eef0f5` (High Contrast Readable Text)
+* **Secondary Text**: `#a3a9b8` (Balanced Secondary Hierarchy)
+* **Muted Text & Meta**: `#7a8296` (Quiet Technical Metadata & Captions)
+* **Single Brand Accent**: `#00D6B4` (Reserved for Key Figures & Verification Moments)
+* **Semantic States**: Positive `#4cc38a`, Destructive `#e5484d`, Warning `#e5a93c`
 
 ---
 
