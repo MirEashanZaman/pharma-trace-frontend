@@ -44,6 +44,15 @@ export const metadata: Metadata = {
   authors: [{ name: "PharmaTrace Enterprise Consortium" }],
   creator: "PharmaTrace",
   publisher: "PharmaTrace Protocol",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico" },
+    ],
+    apple: [
+      { url: "/icon.svg" },
+    ],
+  },
   formatDetection: {
     email: false,
     address: false,
