@@ -161,87 +161,87 @@ export default async function LiveLedgerPage() {
   const renderDurationMs = Date.now() - startTime;
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] flex flex-col font-sans">
       <Navigation />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-[#304257] pb-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 badge badge-sm bg-[#00D6B4]/15 border border-[#00D6B4]/40 text-[#00D6B4] font-bold">
               <Server className="h-3 w-3" /> Real-Time Live Feed
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F1F5F9]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#eef0f5]">
               Live Blockchain Custody & Cold-Chain Ledger
             </h1>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#a3a9b8]">
               Synchronized with distributed ledger nodes and cold-chain telemetry streams for immediate audit verification.
             </p>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-xl px-4 py-3 text-right">
-            <span className="text-xs font-medium text-[#00D6B4] flex items-center justify-end gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#00D6B4] animate-ping" /> Live synchronization
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl px-4 py-3 text-right">
+            <span className="text-xs font-medium text-[#4cc38a] flex items-center justify-end gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#4cc38a]" /> Live synchronization
             </span>
-            <span className="text-xs font-mono tabular-nums text-[#F1F5F9] block mt-0.5">
+            <span className="text-xs font-mono tabular-nums text-[#eef0f5] block mt-0.5">
               {renderTimestamp}
             </span>
-            <span className="text-xs text-[#94A3B8] block">
+            <span className="text-xs text-[#a3a9b8] block">
               Verification response: {renderDurationMs}ms
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="card bg-[#243247] border border-[#304257] p-5 rounded-2xl shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#94A3B8] font-medium">
+          <div className="card bg-[#11141c] border border-white/[0.08] p-5 rounded-2xl shadow-sm space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#a3a9b8] font-medium">
               <span>Security protocol</span>
               <Server className="h-4 w-4 text-[#00D6B4]" />
             </div>
-            <p className="text-xl font-mono font-bold text-[#F1F5F9]">Enterprise TLS</p>
+            <p className="text-xl font-mono font-bold text-[#eef0f5]">Enterprise TLS</p>
             <p className="text-xs text-[#00D6B4]">Zero stale data</p>
           </div>
 
-          <div className="card bg-[#243247] border border-[#304257] p-5 rounded-2xl shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#94A3B8] font-medium">
+          <div className="card bg-[#11141c] border border-white/[0.08] p-5 rounded-2xl shadow-sm space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#a3a9b8] font-medium">
               <span>Active node batches</span>
               <Database className="h-4 w-4 text-[#00D6B4]" />
             </div>
-            <p className="text-xl font-mono font-bold text-[#F1F5F9]">{batches.length} Tracked</p>
-            <p className="text-xs text-[#94A3B8]">PostgreSQL Event Store</p>
+            <p className="text-xl font-mono font-bold text-[#eef0f5]">{batches.length} Tracked</p>
+            <p className="text-xs text-[#a3a9b8]">PostgreSQL Event Store</p>
           </div>
 
-          <div className="card bg-[#243247] border border-[#304257] p-5 rounded-2xl shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#94A3B8] font-medium">
+          <div className="card bg-[#11141c] border border-white/[0.08] p-5 rounded-2xl shadow-sm space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#a3a9b8] font-medium">
               <span>EVM smart contract</span>
               <Lock className="h-4 w-4 text-emerald-400" />
             </div>
             <p className="text-xl font-mono font-bold text-emerald-400">Block Confirmed</p>
-            <p className="text-xs text-[#94A3B8]">SHA-256 Merkle Roots</p>
+            <p className="text-xs text-[#a3a9b8]">SHA-256 Merkle Roots</p>
           </div>
 
-          <div className="card bg-[#243247] border border-[#304257] p-5 rounded-2xl shadow-sm space-y-1">
-            <div className="flex items-center justify-between text-xs text-[#94A3B8] font-medium">
+          <div className="card bg-[#11141c] border border-white/[0.08] p-5 rounded-2xl shadow-sm space-y-1">
+            <div className="flex items-center justify-between text-xs text-[#a3a9b8] font-medium">
               <span>Cold-chain integrity</span>
               <Thermometer className="h-4 w-4 text-[#00D6B4]" />
             </div>
             <p className="text-xl font-mono font-bold text-[#00D6B4]">Nominal</p>
-            <p className="text-xs text-[#94A3B8]">0 unhandled excursions</p>
+            <p className="text-xs text-[#a3a9b8]">0 unhandled excursions</p>
           </div>
         </div>
 
-        <div className="card bg-[#243247] border border-[#304257] shadow-sm rounded-2xl overflow-hidden">
-          <div className="p-4 sm:p-6 border-b border-[#304257] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="card bg-[#11141c] border border-white/[0.08] shadow-sm rounded-2xl overflow-hidden">
+          <div className="p-4 sm:p-6 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-[#F1F5F9]">
+              <h2 className="text-base font-bold text-[#eef0f5]">
                 Live Pharmaceutical Provenance Ledger
               </h2>
-              <p className="text-xs text-[#94A3B8]">
+              <p className="text-xs text-[#a3a9b8]">
                 Real-time custody tracking and thermal telemetry across global logistics corridors.
               </p>
             </div>
             <Link
               href="/dashboard"
-              className="btn btn-sm bg-[#172638] hover:bg-[#1E2E44] text-[#00D6B4] border border-[#00D6B4]/30 rounded-xl font-bold text-xs"
+              className="btn btn-sm bg-[#1a1e28] hover:bg-[#1E2E44] text-[#00D6B4] border border-[#00D6B4]/30 rounded-xl font-bold text-xs"
             >
               Open Interactive Console &rarr;
             </Link>
@@ -249,7 +249,7 @@ export default async function LiveLedgerPage() {
 
           <div className="overflow-x-auto">
             <table className="table w-full text-left text-xs">
-              <thead className="bg-[#172638] text-[#94A3B8] text-xs font-medium border-b border-[#304257]">
+              <thead className="bg-[#1a1e28] text-[#a3a9b8] text-xs font-medium border-b border-white/[0.08]">
                 <tr>
                   <th className="py-3 px-4">Serial number</th>
                   <th className="py-3 px-4">Medicine & formulation</th>
@@ -259,21 +259,21 @@ export default async function LiveLedgerPage() {
                   <th className="py-3 px-4">Audit status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#304257]">
+              <tbody className="divide-y divide-white/[0.08]">
                 {batches.map((batch) => (
                   <tr key={batch.serialNumber} className="hover:bg-[#1E2E44]/50 transition">
                     <td className="py-3.5 px-4 font-mono font-bold text-[#00D6B4]">
                       {batch.serialNumber}
                     </td>
                     <td className="py-3.5 px-4">
-                      <div className="font-semibold text-[#F1F5F9]">{batch.name}</div>
-                      <div className="text-xs font-mono text-[#94A3B8]">Batch: {batch.batchNumber}</div>
+                      <div className="font-semibold text-[#eef0f5]">{batch.name}</div>
+                      <div className="text-xs font-mono text-[#a3a9b8]">Batch: {batch.batchNumber}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-[#F1F5F9]">
+                    <td className="py-3.5 px-4 text-[#eef0f5]">
                       {batch.manufacturer}
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-[#172638] border border-[#304257] text-[#00D6B4]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-[#1a1e28] border border-white/[0.08] text-[#00D6B4]">
                         <Thermometer className="h-3 w-3" />
                         {batch.temperature.toFixed(1)}°C ({batch.humidity}%)
                       </span>
@@ -308,14 +308,14 @@ export default async function LiveLedgerPage() {
           </div>
         </div>
 
-        <div className="card bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-3">
+        <div className="card bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-3">
           <div className="flex items-center gap-2 text-[#00D6B4] text-xs font-medium">
             <Radio className="h-4 w-4" /> Regulatory audit transparency
           </div>
-          <h3 className="text-base font-bold text-[#F1F5F9]">
+          <h3 className="text-base font-bold text-[#eef0f5]">
             Tamper-Evident Ledger Integrity
           </h3>
-          <p className="text-xs text-[#94A3B8] leading-relaxed">
+          <p className="text-xs text-[#a3a9b8] leading-relaxed">
             All pharmaceutical transactions, cold-chain checkpoint telemetry, and custody handoffs are cryptographically committed to immutable Merkle trees and verifiable digital twins. Health authorities, hospital pharmacies, and logistics providers obtain instant provenance verification with complete traceability across the global supply chain.
           </p>
         </div>
