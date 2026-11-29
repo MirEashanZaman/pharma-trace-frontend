@@ -80,7 +80,7 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
 
   if (!mounted) {
     return (
-      <div className="h-[480px] w-full rounded-2xl bg-[#0B1220] border border-[#304257] flex flex-col items-center justify-center text-slate-400 gap-3">
+      <div className="h-[480px] w-full rounded-2xl bg-[#0b0d14] border border-white/[0.08] flex flex-col items-center justify-center text-slate-400 gap-3">
         <div className="loading loading-spinner text-[#00D6B4] loading-lg"></div>
         <span className="text-xs font-mono text-slate-400">
           Initializing transit cartography...
@@ -92,8 +92,8 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
   const createCustomIcon = (status: RoutePoint['status']) => {
     const isLive = status === 'IN_TRANSIT';
     const isCompleted = status === 'COMPLETED';
-    const liveColor = isExcursion ? '#F87171' : '#00D6B4';
-    const bgCol = isLive ? liveColor : isCompleted ? '#3B82F6' : '#64748B';
+    const liveColor = isExcursion ? '#e5484d' : '#00D6B4';
+    const bgCol = isLive ? liveColor : isCompleted ? '#3B82F6' : '#7a8296';
 
     return L.divIcon({
       className: 'custom-leaflet-icon',
@@ -103,8 +103,8 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
           width: 22px;
           height: 22px;
           border-radius: 50%;
-          border: 3px solid #0B1220;
-          box-shadow: 0 0 ${isLive ? (isExcursion ? '18px #F87171' : '16px #00D6B4') : '6px rgba(0,0,0,0.5)'};
+          border: 3px solid #0b0d14;
+          box-shadow: 0 0 ${isLive ? (isExcursion ? '18px #e5484d' : '16px #00D6B4') : '6px rgba(0,0,0,0.5)'};
           display: flex;
           align-items: center;
           justify-content: center;
@@ -120,27 +120,24 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
   const polylineCoords = DEFAULT_ROUTE.map((pt) => [pt.lat, pt.lng] as [number, number]);
 
   return (
-    <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-[#304257] bg-[#0B1220] shadow-2xl">
-      <div className="absolute top-4 left-4 z-10 max-w-sm w-full bg-[#0B1220]/90 backdrop-blur-md p-4 rounded-xl border border-[#304257] shadow-xl text-[#F1F5F9] space-y-3 pointer-events-auto">
+    <div className="relative isolate z-0 rounded-2xl overflow-hidden border border-white/[0.08] bg-[#0b0d14] shadow-2xl">
+      <div className="absolute top-4 left-4 z-10 max-w-sm w-full bg-[#0b0d14]/90 backdrop-blur-md p-4 rounded-xl border border-white/[0.08] shadow-xl text-[#eef0f5] space-y-3 pointer-events-auto">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00D6B4] opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#00D6B4]"></span>
-            </span>
+            <span className="flex h-2 w-2 rounded-full bg-[#00D6B4]" />
             <span className="text-xs font-medium text-[#00D6B4]">
               Live fleet dispatch
             </span>
           </div>
-          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#172638] text-slate-300 border border-[#304257]">
+          <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#1a1e28] text-slate-300 border border-white/[0.08]">
             {serialNumber || 'RX-994821'}
           </span>
         </div>
 
-        <div className="bg-[#172638]/90 rounded-lg p-3 border border-[#304257] flex items-center justify-between">
+        <div className="bg-[#1a1e28]/90 rounded-lg p-3 border border-white/[0.08] flex items-center justify-between">
           <div>
             <div className="text-xs font-medium text-slate-400">Live cold-chain temp</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-[#F1F5F9] flex items-center gap-1.5">
+            <div className="text-lg font-bold font-mono tabular-nums text-[#eef0f5] flex items-center gap-1.5">
               <Thermometer className={`h-4 w-4 ${isExcursion ? 'text-rose-400' : 'text-[#00D6B4]'}`} />
               {currentTemp.toFixed(1)}°C
             </div>
@@ -159,7 +156,7 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
 
         <div className="space-y-1.5">
           <div className="text-xs font-medium text-slate-400">Current waypoint</div>
-          <div className="text-xs font-semibold text-[#F1F5F9] truncate">{activePoint.name}</div>
+          <div className="text-xs font-semibold text-[#eef0f5] truncate">{activePoint.name}</div>
           <div className="text-xs text-slate-400 flex items-center justify-between">
             <span>{activePoint.handler}</span>
             <span className="font-mono tabular-nums text-[#00D6B4]">{activePoint.temp}°C</span>
@@ -167,17 +164,17 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
         </div>
       </div>
 
-      <div className="absolute bottom-4 right-4 z-10 bg-[#0B1220]/90 backdrop-blur-md px-3 py-2 rounded-xl border border-[#304257] shadow-xl text-[11px] text-slate-300 flex items-center gap-4 pointer-events-auto">
+      <div className="absolute bottom-4 right-4 z-10 bg-[#0b0d14]/90 backdrop-blur-md px-3 py-2 rounded-xl border border-white/[0.08] shadow-xl text-[11px] text-slate-300 flex items-center gap-4 pointer-events-auto">
         <div className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-[#3B82F6]"></span>
           <span>Checkpoint Passed</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#00D6B4] animate-pulse"></span>
+          <span className="h-2 w-2 rounded-full bg-[#00D6B4]"></span>
           <span>Live Vehicle</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#64748B]"></span>
+          <span className="h-2 w-2 rounded-full bg-[#7a8296]"></span>
           <span>Destination</span>
         </div>
       </div>
@@ -214,8 +211,8 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
                   center={[point.lat, point.lng]}
                   radius={24}
                   pathOptions={{
-                    color: isExcursion ? '#F87171' : '#00D6B4',
-                    fillColor: isExcursion ? '#F87171' : '#00D6B4',
+                    color: isExcursion ? '#e5484d' : '#00D6B4',
+                    fillColor: isExcursion ? '#e5484d' : '#00D6B4',
                     fillOpacity: isExcursion ? 0.35 : 0.2,
                     weight: isExcursion ? 2 : 1,
                   }}
@@ -229,7 +226,7 @@ export default function TransitMap({ serialNumber, currentTemp = 4.2, isExcursio
                 }}
               >
                 <Popup className="uber-map-popup">
-                  <div className="p-1 space-y-1 text-[#0B1220]">
+                  <div className="p-1 space-y-1 text-[#0b0d14]">
                     <div className="font-bold text-xs">{point.name}</div>
                     <div className="text-[10px] text-slate-600 font-mono">{point.timestamp}</div>
                     <div className="text-[10px] text-slate-800 font-semibold">
