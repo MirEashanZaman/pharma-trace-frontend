@@ -605,9 +605,9 @@ export function ProvenanceDagVisualizer({
       case 'MANUFACTURER':
         return '#00D6B4';
       case 'QA_AUDIT':
-        return '#A3E635';
+        return '#4cc38a';
       case 'ESCROW':
-        return '#FBBF24';
+        return '#e5a93c';
       case 'PACKAGING':
       case 'PALLET':
         return '#38BDF8';
@@ -616,13 +616,13 @@ export function ProvenanceDagVisualizer({
       case 'ITEM':
         return '#00D6B4';
       case 'LOGISTICS':
-        return '#FBBF24';
+        return '#e5a93c';
       case 'WHOLESALER':
         return '#C084FC';
       case 'PHARMACY':
         return '#34D399';
       case 'DISPENSED':
-        return '#F87171';
+        return '#e5484d';
       default:
         return '#00D6B4';
     }
@@ -680,35 +680,35 @@ export function ProvenanceDagVisualizer({
   };
 
   return (
-    <div className="w-full flex flex-col space-y-4 font-sans text-[#F1F5F9]">
-      <div className="bg-[#243247] p-5 rounded-2xl border border-[#304257] shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+    <div className="w-full flex flex-col space-y-4 font-sans text-[#eef0f5]">
+      <div className="bg-[#11141c] p-5 rounded-2xl border border-white/[0.08] shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-xl bg-[#00D6B4]/15 border border-[#00D6B4]/30 text-[#00D6B4] flex items-center justify-center font-bold">
             <Network className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-black tracking-tight text-[#F1F5F9]">
+              <h2 className="text-lg font-medium tracking-tight text-[#eef0f5]">
                 Interactive Provenance DAG Visualizer
               </h2>
-              <span className="badge badge-sm bg-[#00D6B4] text-[#0B1220] font-bold border-none text-[10px]">
+              <span className="badge badge-sm bg-[#00D6B4] text-[#0b0d14] font-bold border-none text-[10px]">
                 EIP-712 / EPCIS 2.0
               </span>
             </div>
-            <p className="text-xs text-[#94A3B8]">
+            <p className="text-xs text-[#a3a9b8]">
               Decentralized directed acyclic graph mapping custody handovers, cryptographic anchors, and packaging trees.
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
-          <div className="join bg-[#172638] border border-[#304257] p-1 rounded-xl">
+          <div className="join bg-[#1a1e28] border border-white/[0.08] p-1 rounded-xl">
             <button
               onClick={() => setViewMode('custody')}
               className={`join-item btn btn-xs rounded-lg font-bold transition ${
                 viewMode === 'custody'
-                  ? 'bg-[#00D6B4] text-[#0B1220]'
-                  : 'bg-transparent text-[#94A3B8] hover:text-[#F1F5F9]'
+                  ? 'bg-[#00D6B4] text-[#0b0d14]'
+                  : 'bg-transparent text-[#a3a9b8] hover:text-[#eef0f5]'
               }`}
             >
               <GitBranch className="h-3.5 w-3.5 mr-1" /> Custody Handover DAG
@@ -717,8 +717,8 @@ export function ProvenanceDagVisualizer({
               onClick={() => setViewMode('packaging')}
               className={`join-item btn btn-xs rounded-lg font-bold transition ${
                 viewMode === 'packaging'
-                  ? 'bg-[#00D6B4] text-[#0B1220]'
-                  : 'bg-transparent text-[#94A3B8] hover:text-[#F1F5F9]'
+                  ? 'bg-[#00D6B4] text-[#0b0d14]'
+                  : 'bg-transparent text-[#a3a9b8] hover:text-[#eef0f5]'
               }`}
             >
               <Boxes className="h-3.5 w-3.5 mr-1" /> EPCIS Packaging Tree
@@ -728,7 +728,7 @@ export function ProvenanceDagVisualizer({
           <select
             value={selectedBatch}
             onChange={(e) => setSelectedBatch(e.target.value)}
-            className="select select-xs bg-[#172638] border-[#304257] text-[#F1F5F9] font-mono rounded-xl focus:border-[#00D6B4] focus:outline-none"
+            className="select select-xs bg-[#1a1e28] border-white/[0.08] text-[#eef0f5] font-mono rounded-xl focus:border-[#00D6B4] focus:outline-none"
           >
             <option value="SN-2026-AMOX500">SN-2026-AMOX500</option>
             <option value="SN-2026-INSULIN100">SN-2026-INSULIN100</option>
@@ -738,7 +738,7 @@ export function ProvenanceDagVisualizer({
 
           <button
             onClick={handleExportJson}
-            className="btn btn-xs bg-[#172638] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl font-bold"
+            className="btn btn-xs bg-[#1a1e28] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl font-bold"
           >
             <Download className="h-3.5 w-3.5 mr-1" /> Export Audit DAG
           </button>
@@ -747,20 +747,20 @@ export function ProvenanceDagVisualizer({
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
         <div className="lg:col-span-3 flex flex-col space-y-3 min-w-0">
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#243247] p-2.5 rounded-xl border border-[#304257] text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#11141c] p-2.5 rounded-xl border border-white/[0.08] text-xs">
             <div className="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm">
-              <Search className="h-3.5 w-3.5 text-[#94A3B8] shrink-0" />
+              <Search className="h-3.5 w-3.5 text-[#a3a9b8] shrink-0" />
               <input
                 type="text"
                 placeholder="Search node, hash, actor, or identifier..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-[#172638] border border-[#304257] text-[#F1F5F9] rounded-lg px-2.5 py-1 text-xs w-full focus:border-[#00D6B4] focus:outline-none"
+                className="bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5] rounded-lg px-2.5 py-1 text-xs w-full focus:border-[#00D6B4] focus:outline-none"
               />
             </div>
 
             <div className="flex items-center gap-1.5 overflow-x-auto max-w-full">
-              <span className="text-[11px] font-semibold text-[#94A3B8] mr-1 flex items-center gap-1 shrink-0">
+              <span className="text-[11px] font-semibold text-[#a3a9b8] mr-1 flex items-center gap-1 shrink-0">
                 <Filter className="h-3 w-3" /> Filter:
               </span>
               {['ALL', 'MANUFACTURER', 'LOGISTICS', 'PHARMACY', 'PACKAGING'].map((role) => (
@@ -769,8 +769,8 @@ export function ProvenanceDagVisualizer({
                   onClick={() => setFilterRole(role)}
                   className={`btn btn-xs rounded-lg text-[10px] font-bold shrink-0 ${
                     filterRole === role
-                      ? 'bg-[#00D6B4] text-[#0B1220]'
-                      : 'bg-[#172638] text-[#94A3B8] border border-[#304257] hover:text-[#F1F5F9]'
+                      ? 'bg-[#00D6B4] text-[#0b0d14]'
+                      : 'bg-[#1a1e28] text-[#a3a9b8] border border-white/[0.08] hover:text-[#eef0f5]'
                   }`}
                 >
                   {role}
@@ -781,26 +781,26 @@ export function ProvenanceDagVisualizer({
             <div className="flex items-center gap-1 shrink-0">
               <button
                 onClick={() => handleZoom(0.15)}
-                className="btn btn-xs btn-square bg-[#172638] border-[#304257] text-[#94A3B8] hover:text-[#00D6B4]"
+                className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Zoom In"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => handleZoom(-0.15)}
-                className="btn btn-xs btn-square bg-[#172638] border-[#304257] text-[#94A3B8] hover:text-[#00D6B4]"
+                className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Zoom Out"
               >
                 <ZoomOut className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={handleReset}
-                className="btn btn-xs btn-square bg-[#172638] border-[#304257] text-[#94A3B8] hover:text-[#00D6B4]"
+                className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Reset View"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-[#94A3B8] px-1">
+              <span className="text-[11px] font-mono text-[#a3a9b8] px-1">
                 {Math.round(zoom * 100)}%
               </span>
             </div>
@@ -808,7 +808,7 @@ export function ProvenanceDagVisualizer({
 
           <div
             ref={containerRef}
-            className="relative h-[560px] w-full rounded-2xl bg-[#0B1220] border border-[#304257] overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            className="relative h-[560px] w-full rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden cursor-grab active:cursor-grabbing select-none"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
@@ -818,7 +818,7 @@ export function ProvenanceDagVisualizer({
               className="absolute inset-0 h-full w-full"
               style={{
                 backgroundImage:
-                  'radial-gradient(circle, #304257 1px, transparent 1px)',
+                  'radial-gradient(circle, #232734 1px, transparent 1px)',
                 backgroundSize: '24px 24px',
               }}
             >
@@ -843,7 +843,7 @@ export function ProvenanceDagVisualizer({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#e5a93c" />
                 </marker>
                 <marker
                   id="arrow-muted"
@@ -854,7 +854,7 @@ export function ProvenanceDagVisualizer({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#304257" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#232734" />
                 </marker>
                 <filter id="glow-teal" x="-20%" y="-20%" width="140%" height="140%">
                   <feGaussianBlur stdDeviation="3" result="blur" />
@@ -899,7 +899,7 @@ export function ProvenanceDagVisualizer({
                         key={`path-${edge.id}`}
                         d={pathData}
                         fill="none"
-                        stroke={isHighlighted ? '#00D6B4' : '#304257'}
+                        stroke={isHighlighted ? '#00D6B4' : '#232734'}
                         strokeWidth={isHighlighted ? 3 : 1.5}
                         strokeDasharray={isHighlighted ? '6 4' : undefined}
                         markerEnd={isHighlighted ? 'url(#arrow-teal)' : 'url(#arrow-muted)'}
@@ -932,13 +932,13 @@ export function ProvenanceDagVisualizer({
                           width={260}
                           height={82}
                           rx={14}
-                          fill="#243247"
+                          fill="#11141c"
                           stroke={
                             isSelected
                               ? '#00D6B4'
                               : isHovered || isConnected
                               ? nodeColor
-                              : '#304257'
+                              : '#232734'
                           }
                           strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1.2}
                           filter={isSelected ? 'url(#glow-teal)' : undefined}
@@ -957,7 +957,7 @@ export function ProvenanceDagVisualizer({
                           cx={24}
                           cy={24}
                           r={12}
-                          fill="#172638"
+                          fill="#1a1e28"
                           stroke={nodeColor}
                           strokeWidth={1.5}
                         />
@@ -974,7 +974,7 @@ export function ProvenanceDagVisualizer({
                         <text
                           x={44}
                           y={22}
-                          fill="#F1F5F9"
+                          fill="#eef0f5"
                           fontSize="10"
                           fontWeight="700"
                           fontFamily="sans-serif"
@@ -985,7 +985,7 @@ export function ProvenanceDagVisualizer({
                         <text
                           x={44}
                           y={35}
-                          fill="#94A3B8"
+                          fill="#a3a9b8"
                           fontSize="8.5"
                           fontFamily="sans-serif"
                         >
@@ -997,7 +997,7 @@ export function ProvenanceDagVisualizer({
                           y1={47}
                           x2={246}
                           y2={47}
-                          stroke="#304257"
+                          stroke="#232734"
                           strokeWidth={0.7}
                         />
 
@@ -1007,7 +1007,7 @@ export function ProvenanceDagVisualizer({
                           width={74}
                           height={17}
                           rx={4}
-                          fill="#172638"
+                          fill="#1a1e28"
                         />
                         <text
                           x={51}
@@ -1068,15 +1068,15 @@ export function ProvenanceDagVisualizer({
                           width={badgeWidth}
                           height={20}
                           rx={6}
-                          fill="#172638"
-                          stroke={isHighlighted ? '#00D6B4' : '#304257'}
+                          fill="#1a1e28"
+                          stroke={isHighlighted ? '#00D6B4' : '#232734'}
                           strokeWidth={1}
                         />
                         <text
                           x={midX}
                           y={midY + 3.5}
                           textAnchor="middle"
-                          fill={isHighlighted ? '#00D6B4' : '#94A3B8'}
+                          fill={isHighlighted ? '#00D6B4' : '#a3a9b8'}
                           fontSize="8.5"
                           fontWeight="600"
                           fontFamily="monospace"
@@ -1090,12 +1090,12 @@ export function ProvenanceDagVisualizer({
               </g>
             </svg>
 
-            <div className="absolute bottom-3 left-3 bg-[#172638]/90 backdrop-blur border border-[#304257] px-3 py-1.5 rounded-xl text-[10px] text-[#94A3B8] flex flex-wrap items-center gap-2 sm:gap-4 max-w-[calc(100%-24px)]">
+            <div className="absolute bottom-3 left-3 bg-[#1a1e28]/90 backdrop-blur border border-white/[0.08] px-3 py-1.5 rounded-xl text-[10px] text-[#a3a9b8] flex flex-wrap items-center gap-2 sm:gap-4 max-w-[calc(100%-24px)]">
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#00D6B4]"></span> Acyclic DAG Verified
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#A3E635]"></span> 0 Cycles
+                <span className="h-2 w-2 rounded-full bg-[#4cc38a]"></span> 0 Cycles
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#38BDF8]"></span> EIP-712 Handshake Cohesive
@@ -1104,9 +1104,9 @@ export function ProvenanceDagVisualizer({
           </div>
         </div>
 
-        <div className="bg-[#243247] p-5 rounded-2xl border border-[#304257] shadow-sm flex flex-col justify-between space-y-4 min-w-0">
+        <div className="bg-[#11141c] p-5 rounded-2xl border border-white/[0.08] shadow-sm flex flex-col justify-between space-y-4 min-w-0">
           <div className="space-y-4">
-            <div className="border-b border-[#304257] pb-3">
+            <div className="border-b border-white/[0.08] pb-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-[#00D6B4]">
                   Node Cryptographic Inspector
@@ -1122,18 +1122,18 @@ export function ProvenanceDagVisualizer({
                   {selectedNode.status}
                 </span>
               </div>
-              <h3 className="text-base font-extrabold text-[#F1F5F9] mt-1">
+              <h3 className="text-base font-semibold text-[#eef0f5] mt-1">
                 {selectedNode.label}
               </h3>
-              <p className="text-xs text-[#94A3B8]">{selectedNode.sublabel}</p>
+              <p className="text-xs text-[#a3a9b8]">{selectedNode.sublabel}</p>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="text-xs font-medium text-[#94A3B8] block">
+                <label className="text-xs font-medium text-[#a3a9b8] block">
                   Stakeholder Identity
                 </label>
-                <div className="font-semibold text-[#F1F5F9] mt-0.5">
+                <div className="font-semibold text-[#eef0f5] mt-0.5">
                   {selectedNode.actor}
                 </div>
                 <div className="font-mono text-[11px] text-[#00D6B4] truncate mt-0.5">
@@ -1142,17 +1142,17 @@ export function ProvenanceDagVisualizer({
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#94A3B8] block">
+                <label className="text-xs font-medium text-[#a3a9b8] block">
                   Attestation SHA-256 Digest
                 </label>
-                <div className="p-2 bg-[#172638] rounded-lg border border-[#304257] font-mono text-[10px] text-[#94A3B8] break-all select-all">
+                <div className="p-2 bg-[#1a1e28] rounded-lg border border-white/[0.08] font-mono text-[10px] text-[#a3a9b8] break-all select-all">
                   {selectedNode.hash}
                 </div>
               </div>
 
               {selectedNode.details.merkleRoot && (
                 <div>
-                  <label className="text-xs font-medium text-[#94A3B8] block">
+                  <label className="text-xs font-medium text-[#a3a9b8] block">
                     Merkle Batch Tree Root
                   </label>
                   <div className="font-mono text-[10px] text-[#38BDF8] break-all">
@@ -1163,10 +1163,10 @@ export function ProvenanceDagVisualizer({
 
               {selectedNode.details.ipfsCid && (
                 <div>
-                  <label className="text-xs font-medium text-[#94A3B8] block">
+                  <label className="text-xs font-medium text-[#a3a9b8] block">
                     Decentralized IPFS Dossier CID
                   </label>
-                  <div className="font-mono text-[10px] text-[#A3E635] break-all">
+                  <div className="font-mono text-[10px] text-[#4cc38a] break-all">
                     ipfs://{selectedNode.details.ipfsCid}
                   </div>
                 </div>
@@ -1174,7 +1174,7 @@ export function ProvenanceDagVisualizer({
 
               {selectedNode.details.kmsKeyId && (
                 <div>
-                  <label className="text-xs font-medium text-[#94A3B8] block">
+                  <label className="text-xs font-medium text-[#a3a9b8] block">
                     Hardware HSM KMS Signer Key
                   </label>
                   <div className="font-mono text-[11px] text-[#C084FC]">
@@ -1184,23 +1184,23 @@ export function ProvenanceDagVisualizer({
               )}
 
               {selectedNode.details.temperature !== undefined && (
-                <div className="grid grid-cols-2 gap-2 p-2.5 bg-[#172638] rounded-xl border border-[#304257]">
+                <div className="grid grid-cols-2 gap-2 p-2.5 bg-[#1a1e28] rounded-xl border border-white/[0.08]">
                   <div>
-                    <span className="text-[10px] text-[#94A3B8] block">Telemetry Temp</span>
+                    <span className="text-[10px] text-[#a3a9b8] block">Telemetry Temp</span>
                     <span className="font-bold text-sm text-[#00D6B4]">
                       {selectedNode.details.temperature}°C
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#94A3B8] block">Cold-Chain GxP</span>
-                    <span className="font-bold text-xs text-[#A3E635]">Compliant (2-8°C)</span>
+                    <span className="text-[10px] text-[#a3a9b8] block">Cold-Chain GxP</span>
+                    <span className="font-bold text-xs text-[#4cc38a]">Compliant (2-8°C)</span>
                   </div>
                 </div>
               )}
 
               {selectedNode.details.sscc && (
                 <div>
-                  <label className="text-xs font-medium text-[#94A3B8] block">
+                  <label className="text-xs font-medium text-[#a3a9b8] block">
                     GS1 Serial Shipping Container Code (SSCC)
                   </label>
                   <div className="font-mono text-[11px] text-[#38BDF8]">
@@ -1210,9 +1210,9 @@ export function ProvenanceDagVisualizer({
               )}
 
               {selectedNode.details.escrowAmountEth && (
-                <div className="p-2.5 bg-[#172638] rounded-xl border border-[#304257] flex items-center justify-between">
-                  <span className="text-xs text-[#94A3B8]">DvP Escrow Value</span>
-                  <span className="font-extrabold text-sm text-[#FBBF24]">
+                <div className="p-2.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] flex items-center justify-between">
+                  <span className="text-xs text-[#a3a9b8]">DvP Escrow Value</span>
+                  <span className="font-semibold text-sm text-[#e5a93c]">
                     {selectedNode.details.escrowAmountEth} ETH
                   </span>
                 </div>
@@ -1220,10 +1220,10 @@ export function ProvenanceDagVisualizer({
 
               {selectedNode.details.contractAnchor && (
                 <div>
-                  <label className="text-xs font-medium text-[#94A3B8] block">
+                  <label className="text-xs font-medium text-[#a3a9b8] block">
                     EVM Smart Contract Anchor
                   </label>
-                  <div className="font-mono text-[10px] text-[#94A3B8] truncate">
+                  <div className="font-mono text-[10px] text-[#a3a9b8] truncate">
                     {selectedNode.details.contractAnchor}
                   </div>
                 </div>
@@ -1231,14 +1231,14 @@ export function ProvenanceDagVisualizer({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#304257] space-y-2">
-            <div className="text-[10px] text-[#94A3B8] flex items-center justify-between">
+          <div className="pt-3 border-t border-white/[0.08] space-y-2">
+            <div className="text-[10px] text-[#a3a9b8] flex items-center justify-between">
               <span>Timestamp</span>
               <span className="font-mono">{new Date(selectedNode.timestamp).toLocaleString()}</span>
             </div>
             <a
               href={`/verify?hash=${selectedNode.hash}`}
-              className="btn btn-xs w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none rounded-xl font-bold flex items-center justify-center gap-1.5"
+              className="btn btn-xs w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none rounded-xl font-bold flex items-center justify-center gap-1.5"
             >
               <ExternalLink className="h-3 w-3" /> Audit Verification View
             </a>
