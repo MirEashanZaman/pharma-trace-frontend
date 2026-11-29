@@ -133,7 +133,7 @@ const TransitMap = dynamic(() => import('@/components/transit-map'), {
   loading: () => (
     <div className="h-[480px] w-full rounded-2xl bg-[#0b0d14] border border-white/[0.08] flex flex-col items-center justify-center text-slate-400 gap-3">
       <div className="loading loading-spinner text-[#00D6B4] loading-lg"></div>
-      <span className="text-xs font-mono tracking-wider uppercase text-slate-400">Loading Live Cartography...</span>
+      <span className="text-xs font-mono text-[#a3a9b8]">Loading live cartography</span>
     </div>
   ),
 });
@@ -1715,8 +1715,8 @@ export default function DashboardPage() {
       <div className="min-h-screen bg-[#0b0d14] flex items-center justify-center font-sans">
         <div className="flex flex-col items-center gap-3">
           <div className="loading loading-spinner text-[#00D6B4] loading-lg"></div>
-          <span className="text-xs font-mono tracking-wider uppercase text-[#a3a9b8]">
-            Verifying Enterprise Session...
+          <span className="text-xs font-mono text-[#a3a9b8]">
+            Verifying enterprise session
           </span>
         </div>
       </div>
@@ -5535,7 +5535,7 @@ export default function DashboardPage() {
 
                   <div className="lg:col-span-5 space-y-4">
                     {manifestResult ? (
-                      <div className="card bg-[#1a1e28] border border-[#00D6B4]/40 rounded-2xl p-6 space-y-4 shadow-xl animate-in fade-in zoom-in-95">
+                      <div className="card bg-[#1a1e28] border border-[#00D6B4]/40 rounded-2xl p-6 space-y-4 shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-150">
                         <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                           <div className="flex items-center gap-2">
                             <CheckCircle className="h-5 w-5 text-[#00D6B4]" />
@@ -8325,7 +8325,7 @@ export default function DashboardPage() {
 
       {selectedUserForWarning && (
         <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card bg-[#1a1e28] border border-amber-500/50 shadow-2xl rounded-2xl max-w-md w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+          <div className="card bg-[#1a1e28] border border-amber-500/50 shadow-2xl rounded-2xl max-w-md w-full p-6 space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-150">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
                 <AlertTriangle className="h-5 w-5 text-amber-400" /> Issue Compliance Warning
@@ -8408,7 +8408,7 @@ export default function DashboardPage() {
 
       {showRecallModal && (
         <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card bg-[#1a1e28] border border-rose-500/50 shadow-2xl rounded-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="card bg-[#1a1e28] border border-rose-500/50 shadow-2xl rounded-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in slide-in-from-bottom-2 duration-150">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2 text-rose-400 font-bold text-base">
                 <AlertOctagon className="h-5 w-5 text-rose-400" /> Issue Emergency Recall Directive
@@ -8517,7 +8517,7 @@ export default function DashboardPage() {
 
       {showMultiQrModal && (
         <div className="fixed inset-0 z-[1000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card bg-[#1a1e28] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-2xl w-full p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+          <div className="card bg-[#1a1e28] border border-[#00D6B4]/50 shadow-2xl rounded-2xl max-w-2xl w-full p-6 space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-150 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
               <div className="flex items-center gap-2 text-[#00D6B4] font-bold text-sm">
                 <Printer className="h-5 w-5" /> Serialized Packaging Label Sheet (GS1 DataMatrix)
