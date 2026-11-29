@@ -48,6 +48,7 @@ import {
   Calendar,
   BookmarkPlus,
   Check,
+  Code2,
 } from 'lucide-react';
 import { Navigation } from '@/components/navigation';
 import { connectMetaMask } from '@/lib/web3';
@@ -73,6 +74,8 @@ function VerifyContent() {
   const [activeDrug, setActiveDrug] = useState<Drug | null>(null);
   const [wallet, setWallet] = useState<string | null>(null);
   const [showScanner, setShowScanner] = useState(false);
+  const [showEmbedModal, setShowEmbedModal] = useState(false);
+  const [copiedEmbed, setCopiedEmbed] = useState<'iframe' | 'sdk' | null>(null);
   const [viewMode, setViewMode] = useState<'patient' | 'inspector'>('patient');
 
   const [recallInfo, setRecallInfo] = useState<{
@@ -521,6 +524,17 @@ function VerifyContent() {
               <Camera className="h-4 w-4 text-[#00D6B4]" />
               <span>Scan Package Barcode</span>
             </Button>
+
+            <Button
+              type="button"
+              onClick={() => setShowEmbedModal(true)}
+              variant="secondary"
+              className="h-12 px-4 rounded-xl text-xs font-medium flex items-center justify-center gap-2 shadow-sm shrink-0 border border-white/[0.08] hover:border-white/20 bg-[#11141c] hover:bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition"
+              title="Embed this verifier in any hospital, pharmacy, or partner web platform"
+            >
+              <Code2 className="h-4 w-4 text-[#00D6B4]" />
+              <span className="hidden sm:inline">Embed on Platform</span>
+            </Button>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#a3a9b8]">
@@ -555,6 +569,84 @@ function VerifyContent() {
             onScanSuccess={handleScanSuccess}
             onClose={() => setShowScanner(false)}
           />
+        )}
+
+        {showEmbedModal && (
+          <div className="fixed inset-0 z-50 bg-[#07080d]/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
+            <div className="bg-[#11141c] border border-white/[0.08] rounded-xl p-5 max-w-lg w-full space-y-4 text-xs text-[#eef0f5]">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                <div className="flex items-center gap-2">
+                  <Code2 className="h-4 w-4 text-[#00D6B4]" />
+                  <span className="font-semibold text-sm">Cross-Site Platform Embed</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowEmbedModal(false)}
+                  className="text-[#7a8296] hover:text-[#eef0f5] p-1"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <p className="text-[#a3a9b8]">
+                Integrate real-time GS1 digital twin & cold-chain verification into third-party hospital systems, e-pharmacy checkouts, or partner web applications.
+              </p>
+
+              <div className="space-y-3 pt-1">
+                <div className="p-3 bg-[#0b0d14] rounded-lg border border-white/[0.06] space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-[#eef0f5]">Option 1: Cross-Site iFrame Embed</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const snippet = `<iframe src="https://pharma-trace-frontend.vercel.app/embed/verify${hashInput ? `?serial=${encodeURIComponent(hashInput)}` : ''}" width="100%" height="490" frameborder="0" allow="camera"></iframe>`;
+                        navigator.clipboard.writeText(snippet);
+                        setCopiedEmbed('iframe');
+                        setTimeout(() => setCopiedEmbed(null), 2000);
+                      }}
+                      className="px-2 py-0.5 rounded text-[10px] bg-[#1a1e28] text-[#00D6B4] hover:bg-white/[0.1] font-mono transition"
+                    >
+                      {copiedEmbed === 'iframe' ? 'Copied!' : 'Copy Snippet'}
+                    </button>
+                  </div>
+                  <pre className="font-mono text-[10px] text-[#a3a9b8] bg-[#07080d] p-2 rounded border border-white/[0.04] overflow-x-auto whitespace-pre-wrap">
+                    {`<iframe src="https://pharma-trace-frontend.vercel.app/embed/verify${hashInput ? `?serial=${encodeURIComponent(hashInput)}` : ''}" width="100%" height="490" frameborder="0" allow="camera"></iframe>`}
+                  </pre>
+                </div>
+
+                <div className="p-3 bg-[#0b0d14] rounded-lg border border-white/[0.06] space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-medium text-[#eef0f5]">Option 2: Standalone Web Component SDK</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const snippet = `<div data-pharmatrace-verify data-serial="${hashInput || 'SN-2026-AMOX500'}"></div>\n<script src="https://pharma-trace-frontend.vercel.app/embed.js"></script>`;
+                        navigator.clipboard.writeText(snippet);
+                        setCopiedEmbed('sdk');
+                        setTimeout(() => setCopiedEmbed(null), 2000);
+                      }}
+                      className="px-2 py-0.5 rounded text-[10px] bg-[#1a1e28] text-[#00D6B4] hover:bg-white/[0.1] font-mono transition"
+                    >
+                      {copiedEmbed === 'sdk' ? 'Copied!' : 'Copy Snippet'}
+                    </button>
+                  </div>
+                  <pre className="font-mono text-[10px] text-[#a3a9b8] bg-[#07080d] p-2 rounded border border-white/[0.04] overflow-x-auto whitespace-pre-wrap">
+                    {`<div data-pharmatrace-verify data-serial="${hashInput || 'SN-2026-AMOX500'}"></div>\n<script src="https://pharma-trace-frontend.vercel.app/embed.js"></script>`}
+                  </pre>
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowEmbedModal(false)}
+                  className="bg-[#eef0f5] text-[#07080d] px-4 py-1.5 rounded-lg font-medium hover:bg-white transition"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {cabinetFeedback && (
