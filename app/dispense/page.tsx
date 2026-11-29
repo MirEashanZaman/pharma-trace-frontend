@@ -167,10 +167,12 @@ export default function DispensePage() {
 
               <div className="space-y-4">
                 <div>
-                  <label className="text-xs font-semibold text-[#a3a9b8] block mb-1">
+                  <label htmlFor="dispense-gtin" className="text-xs font-semibold text-[#a3a9b8] block mb-1">
                     GS1 GTIN (14 Digits - AI 01)
                   </label>
                   <input
+                    id="dispense-gtin"
+                    aria-label="GS1 GTIN (14 Digits - AI 01)"
                     type="text"
                     value={inputGtin}
                     onChange={(e) => setInputGtin(e.target.value)}
@@ -180,10 +182,12 @@ export default function DispensePage() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#a3a9b8] block mb-1">
+                  <label htmlFor="dispense-serial" className="text-xs font-semibold text-[#a3a9b8] block mb-1">
                     Serial Number (AI 21)
                   </label>
                   <input
+                    id="dispense-serial"
+                    aria-label="Serial Number (AI 21)"
                     type="text"
                     value={inputSerial}
                     onChange={(e) => setInputSerial(e.target.value)}
@@ -193,10 +197,12 @@ export default function DispensePage() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-[#a3a9b8] block mb-1">
+                  <label htmlFor="dispense-wallet" className="text-xs font-semibold text-[#a3a9b8] block mb-1">
                     Dispenser Authorized Wallet (GLN Registered)
                   </label>
                   <input
+                    id="dispense-wallet"
+                    aria-label="Dispenser Authorized Wallet (GLN Registered)"
                     type="text"
                     value={dispenserAddress}
                     onChange={(e) => setDispenserAddress(e.target.value)}
@@ -206,6 +212,8 @@ export default function DispensePage() {
                 </div>
 
                 <button
+                  type="button"
+                  aria-label="Query digital twin and verify before dispensing"
                   onClick={handleResolve}
                   disabled={loading}
                   className="w-full btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none rounded-xl font-bold flex items-center justify-center gap-2 mt-2"
