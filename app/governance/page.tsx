@@ -298,8 +298,10 @@ export default function GovernancePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Proposal Directive Description</label>
+                <label htmlFor="gov-proposal-desc" className="text-xs font-bold text-[#a3a9b8] block mb-1">Proposal Directive Description</label>
                 <input
+                  id="gov-proposal-desc"
+                  aria-label="Proposal Directive Description"
                   type="text"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
@@ -309,8 +311,10 @@ export default function GovernancePage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Target Contract Address</label>
+                <label htmlFor="gov-target-address" className="text-xs font-bold text-[#a3a9b8] block mb-1">Target Contract Address</label>
                 <input
+                  id="gov-target-address"
+                  aria-label="Target Contract Address"
                   type="text"
                   value={targetAddress}
                   onChange={(e) => setTargetAddress(e.target.value)}
@@ -322,8 +326,10 @@ export default function GovernancePage() {
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Calldata Payload (Hex)</label>
+                <label htmlFor="gov-calldata-hex" className="text-xs font-bold text-[#a3a9b8] block mb-1">Calldata Payload (Hex)</label>
                 <input
+                  id="gov-calldata-hex"
+                  aria-label="Calldata Payload in Hex"
                   type="text"
                   value={callDataHex}
                   onChange={(e) => setCallDataHex(e.target.value)}
@@ -333,8 +339,10 @@ export default function GovernancePage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Timelock Delay (Seconds)</label>
+                <label htmlFor="gov-delay-seconds" className="text-xs font-bold text-[#a3a9b8] block mb-1">Timelock Delay (Seconds)</label>
                 <input
+                  id="gov-delay-seconds"
+                  aria-label="Timelock Delay in Seconds"
                   type="number"
                   value={delaySeconds}
                   onChange={(e) => setDelaySeconds(e.target.value)}
@@ -346,6 +354,8 @@ export default function GovernancePage() {
           </div>
 
           <button
+            type="button"
+            aria-label="Submit governance proposal with active guardian"
             onClick={handleCreateProposal}
             disabled={loading}
             className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10"
