@@ -24,6 +24,7 @@ import {
   ChevronDown,
   UserCog,
   Cloud,
+  X,
 } from 'lucide-react';
 import { getStoredUser, logoutUser, UserProfile } from '@/lib/api';
 import { Button } from '@/components/ui/button';
@@ -75,6 +76,17 @@ export function Navigation({
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileMenuOpen]);
 
   const handleLogout = () => {
     logoutUser();
@@ -206,7 +218,7 @@ export function Navigation({
             type="button"
             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }))}
             aria-label="Open Command Palette"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs bg-[#11141c] border border-white/[0.08] text-[#a3a9b8] hover:text-[#eef0f5] hover:border-white/20 transition-colors shrink-0"
+            className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 min-h-[38px] rounded-lg text-xs bg-[#11141c] border border-white/[0.08] text-[#a3a9b8] hover:text-[#eef0f5] hover:border-white/20 transition-colors shrink-0"
             title="Open Command Palette (Ctrl+K)"
           >
             <Search className="h-3.5 w-3.5 text-[#7a8296]" aria-hidden="true" />
@@ -271,13 +283,13 @@ export function Navigation({
             </Link>
           )}
 
-          <div ref={mobileMenuRef} className="relative lg:hidden">
+          <div ref={mobileMenuRef} className="lg:hidden">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
-              className="p-1.5 rounded-lg border border-white/[0.08] text-[#a3a9b8] hover:text-[#eef0f5] bg-[#11141c] hover:bg-[#1a1e28] transition-colors"
+              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-white/[0.08] text-[#a3a9b8] hover:text-[#eef0f5] bg-[#11141c] hover:bg-[#1a1e28] transition-colors"
               title="Toggle Menu"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
@@ -285,58 +297,148 @@ export function Navigation({
 
             <AnimatePresence>
               {isMobileMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.12 }}
-                  className="absolute right-0 top-full mt-1.5 z-[100] p-1.5 shadow-xl bg-[#11141c] border border-white/[0.08] rounded-lg w-52 text-xs space-y-0.5"
-                >
-                  {user && (
-                    <Link
-                      href="/profile"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-2 rounded-md py-1.5 px-2.5 text-[#eef0f5] font-medium hover:bg-[#1a1e28]"
-                    >
-                      <UserCog className="h-4 w-4 text-[#a3a9b8]" />
-                      <span>Profile Editor</span>
-                    </Link>
-                  )}
+                <>
+                  {/* Backdrop */}
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="fixed inset-0 z-[100] bg-[#07080d]/80 backdrop-blur-md"
+                  />
 
-                  {allNavLinks.map((item) => {
-                    const Icon = item.icon;
-                    const active = isActive(item.href);
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={`flex items-center gap-2 rounded-md py-1.5 px-2.5 transition-colors ${
-                          active ? 'bg-[#1a1e28] text-[#eef0f5] font-medium' : 'text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#1a1e28]/60'
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5 text-[#7a8296]" />
-                        <span>{item.label}</span>
-                      </Link>
-                    );
-                  })}
-
-                  {user && (
-                    <div className="border-t border-white/[0.08] pt-1 mt-1">
+                  {/* Slide-over Drawer */}
+                  <motion.div
+                    initial={{ x: '100%' }}
+                    animate={{ x: 0 }}
+                    exit={{ x: '100%' }}
+                    transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+                    className="fixed inset-y-0 right-0 z-[101] w-full max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl p-5"
+                  >
+                    {/* Drawer Header */}
+                    <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                      <div className="flex items-center gap-2.5">
+                        <PharmaTraceLogo size="sm" />
+                        <span className="font-medium text-sm text-[#eef0f5]">PharmaTrace</span>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => {
-                          setIsMobileMenuOpen(false);
-                          handleLogout();
-                        }}
-                        className="w-full flex items-center gap-2 rounded-md py-1.5 px-2.5 text-rose-400 hover:bg-rose-500/10 font-medium"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="h-9 w-9 flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition-colors"
+                        aria-label="Close navigation menu"
                       >
-                        <LogOut className="h-3.5 w-3.5" />
-                        <span>Sign out</span>
+                        <X className="h-4 w-4" />
                       </button>
                     </div>
-                  )}
-                </motion.div>
+
+                    {/* Navigation Items (Scrollable) */}
+                    <div className="flex-1 overflow-y-auto py-4 space-y-5 pr-1">
+                      {/* Primary Navigation */}
+                      <div className="space-y-1.5">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a8296] px-2 block mb-1">
+                          Core Operations
+                        </span>
+                        {primaryNavLinks.map((item) => {
+                          const Icon = item.icon;
+                          const active = isActive(item.href);
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors min-h-[44px] ${
+                                active
+                                  ? 'bg-[#1a1e28] text-[#00D6B4] border border-[#00D6B4]/30'
+                                  : 'text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#1a1e28]/60'
+                              }`}
+                            >
+                              <div className={`h-7 w-7 rounded-lg flex items-center justify-center shrink-0 ${active ? 'bg-[#00D6B4]/20 text-[#00D6B4]' : 'bg-[#0b0d14] text-[#7a8296]'}`}>
+                                <Icon className="h-4 w-4" />
+                              </div>
+                              <span className="text-sm font-medium">{item.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+
+                      {/* Enterprise Modules */}
+                      <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a8296] px-2 block mb-1">
+                          Enterprise Modules
+                        </span>
+                        {moduleNavLinks.map((item) => {
+                          const Icon = item.icon;
+                          const active = isActive(item.href);
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className={`flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors min-h-[42px] ${
+                                active
+                                  ? 'bg-[#1a1e28] text-[#00D6B4] border border-[#00D6B4]/30'
+                                  : 'text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-[#1a1e28]/60'
+                              }`}
+                            >
+                              <div className={`h-6 w-6 rounded-md flex items-center justify-center shrink-0 ${active ? 'bg-[#00D6B4]/20 text-[#00D6B4]' : 'bg-[#0b0d14] text-[#7a8296]'}`}>
+                                <Icon className="h-3.5 w-3.5" />
+                              </div>
+                              <span>{item.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Drawer Footer User / Session */}
+                    <div className="pt-4 border-t border-white/[0.08] space-y-3">
+                      {user ? (
+                        <div className="space-y-2">
+                          <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.06] flex items-center justify-between">
+                            <div className="min-w-0 pr-2">
+                              <span className="text-xs font-medium text-[#eef0f5] block truncate">
+                                {user.fullName || user.email}
+                              </span>
+                              <span className="text-[10px] text-[#7a8296] font-mono block">
+                                {user.role}
+                              </span>
+                            </div>
+                            <Link
+                              href="/profile"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className="p-1.5 rounded-lg bg-[#1a1e28] hover:bg-white/[0.1] text-[#a3a9b8] hover:text-[#eef0f5] transition"
+                              title="Edit Profile"
+                            >
+                              <UserCog className="h-4 w-4" />
+                            </Link>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsMobileMenuOpen(false);
+                              handleLogout();
+                            }}
+                            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-medium transition min-h-[44px]"
+                          >
+                            <LogOut className="h-3.5 w-3.5" />
+                            <span>Sign out</span>
+                          </button>
+                        </div>
+                      ) : (
+                        <Link
+                          href="/login"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="w-full h-11 bg-[#00D6B4] hover:bg-[#00b89a] text-[#07080d] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition"
+                        >
+                          <LogIn className="h-4 w-4" />
+                          <span>Enterprise Sign In</span>
+                        </Link>
+                      )}
+                    </div>
+                  </motion.div>
+                </>
               )}
             </AnimatePresence>
           </div>
