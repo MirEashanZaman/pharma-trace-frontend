@@ -53,11 +53,14 @@ lerna-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# IDEs
+# IDEs & Editors
 .idea
 .vscode
 *.sublime-workspace
 *.sw?
+.claude/
+.cursor/
+.windsurf/
 
 # temp & runtime
 pids
@@ -74,3 +77,13 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 test-results/
 playwright-report/
 blob-report/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+env/
+ENV/
