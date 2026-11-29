@@ -23,6 +23,7 @@ import {
   Menu,
   ChevronDown,
   UserCog,
+  Cloud,
 } from 'lucide-react';
 import { getStoredUser, logoutUser, UserProfile } from '@/lib/api';
 import { Button } from '@/components/ui/button';
@@ -89,6 +90,7 @@ export function Navigation({
 
   const moduleNavLinks = [
     { href: '/catalog', label: 'Catalog', icon: RefreshCw },
+    { href: '/cloud', label: 'Cloud Storage', icon: Cloud },
     { href: '/dispense', label: 'Dispense', icon: Flame },
     { href: '/escrow', label: 'Escrow', icon: Scale },
     { href: '/staking', label: 'Staking', icon: Lock },
