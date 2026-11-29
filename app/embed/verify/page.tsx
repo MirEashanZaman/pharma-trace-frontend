@@ -165,6 +165,8 @@ function EmbedVerifyContent() {
           className="relative"
         >
           <input
+            id="embed-verify-input"
+            aria-label="Scan or enter medicine serial number"
             type="text"
             value={serialInput}
             onChange={(e) => setSerialInput(e.target.value)}
@@ -174,6 +176,7 @@ function EmbedVerifyContent() {
           <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[#7a8296]" />
           <button
             type="submit"
+            aria-label="Verify pharmaceutical serial number"
             disabled={loading || !serialInput.trim()}
             className="absolute right-1.5 top-1.5 bg-[#eef0f5] text-[#07080d] px-2.5 py-1 rounded text-[11px] font-medium hover:bg-white disabled:opacity-40 transition-colors"
           >
