@@ -206,11 +206,11 @@ export default function StakingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1220] text-[#F1F5F9]">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5]">
       <Navigation />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#00D6B4]/5 rounded-full blur-3xl pointer-events-none" />
           
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -223,11 +223,11 @@ export default function StakingPage() {
                   SLA BOND COLLATERAL
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F1F5F9] flex items-center gap-3">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#eef0f5] flex items-center gap-3">
                 <Lock className="h-7 w-7 text-[#00D6B4]" />
                 Carrier Collateral Staking & Bond Portal
               </h1>
-              <p className="text-[#94A3B8] text-sm mt-1 max-w-3xl">
+              <p className="text-[#a3a9b8] text-sm mt-1 max-w-3xl">
                 Cryptographic security deposits for cold-chain carriers. Automatic bond slashing triggers on consensus-verified
                 temperature breaches, indemnifying manufacturers directly on-chain.
               </p>
@@ -237,7 +237,7 @@ export default function StakingPage() {
               <button
                 onClick={() => loadAccountAndBonds()}
                 disabled={loading}
-                className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl flex items-center gap-1.5"
+                className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl flex items-center gap-1.5"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
                 <span>Refresh Ledger</span>
@@ -264,32 +264,32 @@ export default function StakingPage() {
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="bg-[#172638] border border-[#304257] rounded-xl p-5 min-w-0">
-            <span className="text-xs text-[#94A3B8] font-medium">Total staked collateral</span>
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl p-5 min-w-0">
+            <span className="text-xs text-[#a3a9b8] font-medium">Total staked collateral</span>
             <div className="text-2xl font-bold text-[#00D6B4] mt-1 font-mono tabular-nums truncate">
               {accountData?.totalStaked != null ? `${Number(accountData.totalStaked).toLocaleString()} USDC` : '0 USDC'}
             </div>
-            <span className="text-xs text-[#94A3B8] mt-1 block">ERC-20 Staked Balance</span>
+            <span className="text-xs text-[#a3a9b8] mt-1 block">ERC-20 Staked Balance</span>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-xl p-5 min-w-0">
-            <span className="text-xs text-[#94A3B8] font-medium">Active locked bonds</span>
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl p-5 min-w-0">
+            <span className="text-xs text-[#a3a9b8] font-medium">Active locked bonds</span>
             <div className="text-2xl font-bold text-amber-400 mt-1 font-mono tabular-nums truncate">
               {accountData?.lockedInBonds != null ? `${Number(accountData.lockedInBonds).toLocaleString()} USDC` : '0 USDC'}
             </div>
-            <span className="text-xs text-[#94A3B8] mt-1 block">Committed to Transit SLAs</span>
+            <span className="text-xs text-[#a3a9b8] mt-1 block">Committed to Transit SLAs</span>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-xl p-5 min-w-0">
-            <span className="text-xs text-[#94A3B8] font-medium">Available capacity</span>
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl p-5 min-w-0">
+            <span className="text-xs text-[#a3a9b8] font-medium">Available capacity</span>
             <div className="text-2xl font-bold text-emerald-400 mt-1 font-mono tabular-nums truncate">
               {accountData ? `${(Number(accountData.totalStaked) - Number(accountData.lockedInBonds)).toLocaleString()} USDC` : '0 USDC'}
             </div>
-            <span className="text-xs text-[#94A3B8] mt-1 block">Free for New Shipments</span>
+            <span className="text-xs text-[#a3a9b8] mt-1 block">Free for New Shipments</span>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-xl p-5 min-w-0">
-            <span className="text-xs text-[#94A3B8] font-medium">Accreditation status</span>
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl p-5 min-w-0">
+            <span className="text-xs text-[#a3a9b8] font-medium">Accreditation status</span>
             <div className="mt-2 flex items-center gap-2">
               <span
                 className={`badge badge-sm font-medium ${
@@ -301,16 +301,16 @@ export default function StakingPage() {
                 {accountData?.isAccredited ? 'Accredited Carrier' : 'Unaccredited'}
               </span>
             </div>
-            <span className="text-xs text-[#94A3B8] mt-1 block font-mono tabular-nums truncate">
+            <span className="text-xs text-[#a3a9b8] mt-1 block font-mono tabular-nums truncate">
               Slashed: {accountData?.totalSlashed || 0} USDC
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Coins className="h-5 w-5 text-[#00D6B4]" />
                 Carrier Collateral Liquidity Management
               </h2>
@@ -318,26 +318,26 @@ export default function StakingPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-[#94A3B8] block mb-1">Carrier Wallet Address</label>
+                <label className="text-xs font-semibold text-[#a3a9b8] block mb-1">Carrier Wallet Address</label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     value={carrierAddress}
                     onChange={(e) => setCarrierAddress(e.target.value)}
                     placeholder="Enter carrier wallet address (0x...)"
-                    className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
                     onClick={() => loadAccountAndBonds(carrierAddress)}
                     disabled={loading}
-                    className="btn btn-sm bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl px-4 shrink-0 font-medium"
+                    className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl px-4 shrink-0 font-medium"
                   >
                     Query
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 bg-[#0B1220] rounded-xl border border-[#304257] space-y-3">
+              <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-3">
                 <span className="text-xs font-medium text-[#00D6B4] block">
                   Deposit collateral stake
                 </span>
@@ -347,19 +347,19 @@ export default function StakingPage() {
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(e.target.value)}
                     placeholder="Enter stake amount (e.g. 10000)"
-                    className="input input-sm w-full bg-[#172638] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#1a1e28] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
                     onClick={handleDeposit}
                     disabled={loading}
-                    className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-medium rounded-xl px-5 shrink-0"
+                    className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-medium rounded-xl px-5 shrink-0"
                   >
                     Stake
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 bg-[#0B1220] rounded-xl border border-[#304257] space-y-3">
+              <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-3">
                 <span className="text-xs font-medium text-amber-400 block">
                   Withdraw unlocked collateral
                 </span>
@@ -369,12 +369,12 @@ export default function StakingPage() {
                     value={unstakeAmount}
                     onChange={(e) => setUnstakeAmount(e.target.value)}
                     placeholder="Enter unstake amount (e.g. 2000)"
-                    className="input input-sm w-full bg-[#172638] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                    className="input input-sm w-full bg-[#1a1e28] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
                     onClick={handleUnstake}
                     disabled={loading}
-                    className="btn btn-sm bg-amber-500 hover:bg-amber-600 text-[#0B1220] border-none font-bold rounded-xl px-5 shrink-0"
+                    className="btn btn-sm bg-amber-500 hover:bg-amber-600 text-[#0b0d14] border-none font-bold rounded-xl px-5 shrink-0"
                   >
                     Unstake
                   </button>
@@ -383,9 +383,9 @@ export default function StakingPage() {
             </div>
           </div>
 
-          <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+          <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[#00D6B4]" />
                 Lock Shipment Cold-Chain Bond
               </h2>
@@ -393,42 +393,42 @@ export default function StakingPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Shipment Identifier</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Shipment Identifier</label>
                 <input
                   type="text"
                   value={shipmentId}
                   onChange={(e) => setShipmentId(e.target.value)}
                   placeholder="Enter shipment ID (e.g. SHIP-COLD-2026-08)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Bond Requirement (USDC)</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Bond Requirement (USDC)</label>
                 <input
                   type="number"
                   value={bondAmount}
                   onChange={(e) => setBondAmount(e.target.value)}
                   placeholder="Enter bond amount (e.g. 3000)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#94A3B8] block mb-1">Manufacturer (Indemnity Beneficiary)</label>
+                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer (Indemnity Beneficiary)</label>
                 <input
                   type="text"
                   value={manufacturerAddress}
                   onChange={(e) => setManufacturerAddress(e.target.value)}
                   placeholder="Enter manufacturer address (0x...)"
-                  className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                  className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                 />
               </div>
 
               <button
                 onClick={handleLockBond}
                 disabled={loading}
-                className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0B1220] border-none font-bold rounded-xl h-10 mt-2"
+                className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10 mt-2"
               >
                 Lock Shipment Bond & Authorize Transit
               </button>
@@ -436,30 +436,30 @@ export default function StakingPage() {
           </div>
         </div>
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-[#304257] pb-4">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
             <div>
-              <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
                 <Activity className="h-5 w-5 text-[#00D6B4]" />
                 Active Carrier Shipment Bonds
               </h2>
-              <p className="text-xs text-[#94A3B8] mt-0.5">
+              <p className="text-xs text-[#a3a9b8] mt-0.5">
                 Inspect live SLA bonds, evaluate checkpoint multi-sensor telemetry consensus, and settle or slash.
               </p>
             </div>
           </div>
 
           {bondsList.length === 0 ? (
-            <div className="text-center py-12 border border-dashed border-[#304257] rounded-xl">
-              <Lock className="h-10 w-10 text-[#304257] mx-auto mb-2" />
-              <p className="text-sm font-semibold text-[#94A3B8]">No active shipment bonds for this carrier</p>
-              <p className="text-xs text-[#94A3B8] mt-1">Lock a new shipment bond above to initiate carrier SLA escrow.</p>
+            <div className="text-center py-12 border border-dashed border-white/[0.08] rounded-xl">
+              <Lock className="h-10 w-10 text-[#232734] mx-auto mb-2" />
+              <p className="text-sm font-semibold text-[#a3a9b8]">No active shipment bonds for this carrier</p>
+              <p className="text-xs text-[#a3a9b8] mt-1">Lock a new shipment bond above to initiate carrier SLA escrow.</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="table table-sm w-full text-xs">
                 <thead>
-                  <tr className="border-b border-[#304257] text-[#94A3B8] whitespace-nowrap">
+                  <tr className="border-b border-white/[0.08] text-[#a3a9b8] whitespace-nowrap">
                     <th>Shipment ID</th>
                     <th>Bond Amount</th>
                     <th>Status</th>
@@ -470,7 +470,7 @@ export default function StakingPage() {
                 </thead>
                 <tbody>
                   {bondsList.map((bond) => (
-                    <tr key={bond.shipmentId} className="border-b border-[#304257]/50 hover:bg-[#243247]/40 whitespace-nowrap">
+                    <tr key={bond.shipmentId} className="border-b border-white/[0.08]/50 hover:bg-[#11141c]/40 whitespace-nowrap">
                       <td className="font-mono font-bold text-[#00D6B4]">{bond.shipmentId}</td>
                       <td className="font-mono">{bond.bondAmount} USDC</td>
                       <td>
@@ -486,23 +486,23 @@ export default function StakingPage() {
                           {bond.status}
                         </span>
                       </td>
-                      <td className="font-mono text-[#94A3B8]">
+                      <td className="font-mono text-[#a3a9b8]">
                         {bond.manufacturerAddress.slice(0, 8)}...{bond.manufacturerAddress.slice(-6)}
                       </td>
-                      <td className="text-[#94A3B8]">{new Date(bond.createdAt).toLocaleDateString()}</td>
+                      <td className="text-[#a3a9b8]">{new Date(bond.createdAt).toLocaleDateString()}</td>
                       <td>
                         <div className="flex gap-2">
                           <button
                             onClick={() => handleEvaluateBond(bond.shipmentId, false)}
                             disabled={loading || bond.status !== 'ACTIVE'}
-                            className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#F1F5F9] border-none rounded-lg"
+                            className="btn btn-xs bg-emerald-600 hover:bg-emerald-700 text-[#eef0f5] border-none rounded-lg"
                           >
                             Release (Consensus OK)
                           </button>
                           <button
                             onClick={() => handleEvaluateBond(bond.shipmentId, true)}
                             disabled={loading || bond.status !== 'ACTIVE'}
-                            className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#F1F5F9] border-none rounded-lg"
+                            className="btn btn-xs bg-rose-600 hover:bg-rose-700 text-[#eef0f5] border-none rounded-lg"
                           >
                             Slash (Fault Breach)
                           </button>
@@ -516,9 +516,9 @@ export default function StakingPage() {
           )}
         </div>
 
-        <div className="bg-[#172638] border border-[#304257] rounded-2xl p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#304257] pb-4">
-            <h2 className="text-lg font-bold text-[#F1F5F9] flex items-center gap-2">
+        <div className="bg-[#1a1e28] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <h2 className="text-lg font-bold text-[#eef0f5] flex items-center gap-2">
               <Building className="h-5 w-5 text-[#00D6B4]" />
               Manufacturer Indemnity Settlement Vault
             </h2>
@@ -526,19 +526,19 @@ export default function StakingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
             <div className="md:col-span-2">
-              <label className="text-xs font-bold text-[#94A3B8] block mb-1">Manufacturer Address</label>
+              <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer Address</label>
               <input
                 type="text"
                 value={manufacturerAddress}
                 onChange={(e) => setManufacturerAddress(e.target.value)}
                 placeholder="Enter manufacturer address (0x...)"
-                className="input input-sm w-full bg-[#0B1220] border-[#304257] text-[#F1F5F9] font-mono text-xs rounded-xl"
+                className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
               />
             </div>
             <div>
               <button
                 onClick={handleCheckIndemnity}
-                className="btn btn-sm w-full bg-[#243247] hover:bg-[#304257] text-[#00D6B4] border border-[#304257] rounded-xl"
+                className="btn btn-sm w-full bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl"
               >
                 Query Indemnity Payouts
               </button>
@@ -546,9 +546,9 @@ export default function StakingPage() {
           </div>
 
           {manufacturerIndemnity != null && (
-            <div className="p-4 bg-[#0B1220] rounded-xl border border-[#304257] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-              <span className="text-xs text-[#94A3B8]">Total Indemnity Compensated to Manufacturer:</span>
-              <span className="text-lg font-black text-[#00D6B4] font-mono">
+            <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+              <span className="text-xs text-[#a3a9b8]">Total Indemnity Compensated to Manufacturer:</span>
+              <span className="text-lg font-medium text-[#00D6B4] font-mono">
                 {manufacturerIndemnity.toLocaleString()} USDC
               </span>
             </div>
