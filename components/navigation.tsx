@@ -91,6 +91,12 @@ export function Navigation({
     };
   }, []);
 
+  // Close mobile menu and modules dropdown whenever the route changes
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setIsModulesOpen(false);
+  }, [pathname]);
+
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -136,8 +142,8 @@ export function Navigation({
 
   return (
     <header className="sticky top-0 z-50 bg-[#07080d]/90 backdrop-blur-md border-b border-white/[0.08] text-[#eef0f5] w-full">
-      <div className="w-full max-w-6xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
+        <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
           <PharmaTraceLogo size="md" />
           <span className="text-sm font-medium tracking-tight text-[#eef0f5] group-hover:text-white transition-colors whitespace-nowrap">
             PharmaTrace
@@ -257,7 +263,7 @@ export function Navigation({
           )}
 
           {user ? (
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="hidden md:flex items-center gap-1.5 shrink-0">
               <Link
                 href="/profile"
                 className="flex items-center gap-2 bg-[#11141c] hover:bg-[#1a1e28] px-2.5 py-1 rounded-lg border border-white/[0.08] transition-colors shrink-0"
@@ -290,20 +296,20 @@ export function Navigation({
           ) : (
             <Link
               href="/login"
-              className="h-8 px-3 rounded-lg bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors flex items-center gap-1.5 shrink-0"
+              className="hidden md:flex h-8 px-3 rounded-lg bg-white text-[#0b0d14] font-medium text-xs hover:bg-[#eef0f5] transition-colors items-center gap-1.5 shrink-0"
             >
               <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sign in</span>
             </Link>
           )}
 
-          <div ref={mobileMenuRef} className="lg:hidden">
+          <div ref={mobileMenuRef} className="lg:hidden shrink-0">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border border-white/[0.1] text-[#a3a9b8] hover:text-[#eef0f5] bg-[#11141c] hover:bg-[#1a1e28] transition-colors"
+              className="min-h-[42px] min-w-[42px] p-2 flex items-center justify-center rounded-xl border border-white/[0.12] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 bg-[#11141c] hover:bg-[#1a1e28] transition-all touch-manipulation cursor-pointer shrink-0"
               title="Toggle Menu"
             >
               <MoreVertical className="h-5 w-5" aria-hidden="true" />
@@ -313,31 +319,33 @@ export function Navigation({
       </div>
 
       {/* Render Mobile Menu in Portal to break out of header stacking/blur context */}
-      {mounted &&
+      {mounted && typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
             {isMobileMenuOpen && (
-              <div className="fixed inset-0 z-[9999] lg:hidden">
+              <div key="mobile-nav-portal-root" className="fixed inset-0 z-[9999] lg:hidden">
                 {/* Backdrop */}
                 <motion.div
+                  key="mobile-nav-backdrop"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="fixed inset-0 bg-[#07080d]/80 backdrop-blur-md"
+                  className="fixed inset-0 bg-[#07080d]/80 backdrop-blur-md touch-none"
                 />
 
                 {/* Slide-over Drawer */}
                 <motion.div
+                  key="mobile-nav-drawer"
                   initial={{ x: '100%' }}
                   animate={{ x: 0 }}
                   exit={{ x: '100%' }}
-                  transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-                  className="fixed inset-y-0 right-0 z-[10000] w-full max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl p-5 h-full h-[100dvh]"
+                  transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+                  className="fixed inset-y-0 right-0 z-[10000] w-[85vw] max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl p-5 h-full h-[100dvh] max-h-[100dvh]"
                 >
                   {/* Drawer Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
+                  <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] shrink-0">
                     <div className="flex items-center gap-2.5">
                       <PharmaTraceLogo size="sm" />
                       <span className="font-medium text-sm text-[#eef0f5]">PharmaTrace</span>
@@ -345,15 +353,15 @@ export function Navigation({
                     <button
                       type="button"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="h-9 w-9 flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition-colors"
+                      className="h-10 w-10 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 transition-all touch-manipulation cursor-pointer"
                       aria-label="Close navigation menu"
                     >
-                      <X className="h-4 w-4" />
+                      <X className="h-5 w-5" />
                     </button>
                   </div>
 
                   {/* Navigation Items (Scrollable) */}
-                  <div className="flex-1 overflow-y-auto py-4 space-y-5 pr-1">
+                  <div className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-5 pr-1">
                     {/* Primary Navigation */}
                     <div className="space-y-1.5">
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a8296] px-2 block mb-1">
@@ -412,7 +420,7 @@ export function Navigation({
                   </div>
 
                   {/* Drawer Footer User / Session */}
-                  <div className="pt-4 border-t border-white/[0.08] space-y-3">
+                  <div className="pt-4 border-t border-white/[0.08] space-y-3 shrink-0 mt-auto">
                     {user ? (
                       <div className="space-y-2">
                         <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.06] flex items-center justify-between">
