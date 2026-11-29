@@ -364,8 +364,8 @@ export function Navigation({
                   <div className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-5 pr-1">
                     {/* Primary Navigation */}
                     <div className="space-y-1.5">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a8296] px-2 block mb-1">
-                        Core Operations
+                      <span className="text-[11px] font-mono text-[#7a8296] px-2 block mb-1">
+                        Core operations
                       </span>
                       {primaryNavLinks.map((item) => {
                         const Icon = item.icon;
@@ -392,8 +392,8 @@ export function Navigation({
 
                     {/* Enterprise Modules */}
                     <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
-                      <span className="text-[10px] font-mono uppercase tracking-wider text-[#7a8296] px-2 block mb-1">
-                        Enterprise Modules
+                      <span className="text-[11px] font-mono text-[#7a8296] px-2 block mb-1">
+                        Enterprise modules
                       </span>
                       {moduleNavLinks.map((item) => {
                         const Icon = item.icon;
