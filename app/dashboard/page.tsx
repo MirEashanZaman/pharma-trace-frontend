@@ -2388,6 +2388,7 @@ export default function DashboardPage() {
                       </div>
                       <input
                         type="range"
+                        aria-label="Simulated Temperature (-10°C to +30°C)"
                         min="-10"
                         max="30"
                         step="0.5"
@@ -2408,6 +2409,7 @@ export default function DashboardPage() {
                       </div>
                       <input
                         type="range"
+                        aria-label="Simulated Relative Humidity (10% to 100%)"
                         min="10"
                         max="100"
                         step="1"
@@ -5989,15 +5991,30 @@ export default function DashboardPage() {
                         </span>
                         <div className="space-y-1.5 text-xs text-[#eef0f5]">
                           <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" defaultChecked className="checkbox checkbox-xs checkbox-primary" />
+                            <input
+                              type="checkbox"
+                              defaultChecked
+                              aria-label="Transaction Information: NDC, lot number, and e-BoL Manifest match bill of lading"
+                              className="checkbox checkbox-xs checkbox-primary"
+                            />
                             <span>Transaction Information (TI): NDC, lot number, and e-BoL Manifest MAN-2026-8841 match bill of lading</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" defaultChecked className="checkbox checkbox-xs checkbox-primary" />
+                            <input
+                              type="checkbox"
+                              defaultChecked
+                              aria-label="Transaction History: Continuous unbroken cryptographic trail from manufacturer"
+                              className="checkbox checkbox-xs checkbox-primary"
+                            />
                             <span>Transaction History (TH): Continuous unbroken cryptographic trail from manufacturer</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" defaultChecked className="checkbox checkbox-xs checkbox-primary" />
+                            <input
+                              type="checkbox"
+                              defaultChecked
+                              aria-label="Transaction Statement: Licensed entity legal compliance certification verified"
+                              className="checkbox checkbox-xs checkbox-primary"
+                            />
                             <span>Transaction Statement (TS): Licensed entity legal compliance certification verified</span>
                           </label>
                         </div>
