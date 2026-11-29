@@ -66,6 +66,21 @@ The interface is built with Tailwind CSS, DaisyUI, and accessible component prim
 ### 10. Regulatory Compliance Matrix (`/standards`)
 * Static Site Generated (SSG) regulatory matrix mapping system controls against FDA 21 CFR Part 11, EU GMP Annex 11, WHO TRS 961, and US DSCSA Title II.
 
+### 11. Master Drug Catalog (`/catalog`)
+* Search, filter, and inspect registered active pharmaceutical ingredients, dosage forms, temperature parameters, and GS1 GTINs.
+
+### 12. Decentralized Storage & Documentation (`/cloud`)
+* Tamper-proof IPFS and Filecoin CID packaging for electronic Product Information (ePI) and Certificate of Analysis (CoA) records.
+
+### 13. Progressive Web App (PWA) & Offline Verification
+* Installable native app experience on desktop (Chrome, Edge, Brave) and mobile (iOS Safari, Android). Features Service Worker caching (`/sw.js`), full offline digital twin verification, hardware camera barcode scanning, portaled non-intrusive prompt banner, and native drawer install action.
+
+### 14. Keyboard Command Palette (`Ctrl+K`)
+* Universal command palette for rapid navigation, searching active modules, triggering actions, and inspecting system shortcuts.
+
+### 15. Account Abstraction UserOp Drawer
+* Live drawer monitoring ERC-4337 UserOperations, paymaster sponsorship states, and bundler transaction receipts.
+
 ---
 
 ## Design System Architecture
@@ -125,7 +140,7 @@ Access the application in your browser at `http://localhost:3001`.
 ### Production Build Verification
 
 ```bash
-# Compile and verify all static and dynamic routes
+# Compile and verify all 27 static and dynamic routes
 npm run build
 
 # Start production server
