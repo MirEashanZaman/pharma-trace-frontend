@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '',
     '/catalog',
+    '/cloud',
     '/dashboard',
     '/dispense',
     '/escrow',
