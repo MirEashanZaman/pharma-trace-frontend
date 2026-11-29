@@ -227,9 +227,9 @@ export default function CloudStoragePage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#4cc38a]"></span>
-                <span className="text-xs font-mono text-[#a3a9b8] uppercase tracking-wider">
-                  Multi-Cloud Decentralized Infrastructure
+                <span className="h-1.5 w-1.5 rounded-full bg-[#4cc38a]"></span>
+                <span className="text-xs font-mono text-[#a3a9b8]">
+                  Multi-cloud decentralized infrastructure
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#eef0f5]">
