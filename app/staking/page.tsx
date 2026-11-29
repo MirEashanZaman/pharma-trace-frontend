@@ -316,9 +316,11 @@ export default function StakingPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-semibold text-[#a3a9b8] block mb-1">Carrier Wallet Address</label>
+                <label htmlFor="staking-carrier-address" className="text-xs font-semibold text-[#a3a9b8] block mb-1">Carrier Wallet Address</label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
+                    id="staking-carrier-address"
+                    aria-label="Carrier Wallet Address"
                     type="text"
                     value={carrierAddress}
                     onChange={(e) => setCarrierAddress(e.target.value)}
@@ -326,6 +328,8 @@ export default function StakingPage() {
                     className="input input-sm w-full bg-[#0b0d14] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
+                    type="button"
+                    aria-label="Query carrier staking account and bonds"
                     onClick={() => loadAccountAndBonds(carrierAddress)}
                     disabled={loading}
                     className="btn btn-sm bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl px-4 shrink-0 font-medium"
@@ -336,11 +340,13 @@ export default function StakingPage() {
               </div>
 
               <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-3">
-                <span className="text-xs font-medium text-[#00D6B4] block">
+                <label htmlFor="staking-deposit-amount" className="text-xs font-medium text-[#00D6B4] block">
                   Deposit collateral stake
-                </span>
+                </label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
+                    id="staking-deposit-amount"
+                    aria-label="Deposit collateral stake amount"
                     type="number"
                     value={depositAmount}
                     onChange={(e) => setDepositAmount(e.target.value)}
@@ -348,6 +354,8 @@ export default function StakingPage() {
                     className="input input-sm w-full bg-[#1a1e28] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
+                    type="button"
+                    aria-label="Deposit collateral stake"
                     onClick={handleDeposit}
                     disabled={loading}
                     className="btn btn-sm bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-medium rounded-xl px-5 shrink-0"
@@ -358,11 +366,13 @@ export default function StakingPage() {
               </div>
 
               <div className="p-4 bg-[#0b0d14] rounded-xl border border-white/[0.08] space-y-3">
-                <span className="text-xs font-medium text-amber-400 block">
+                <label htmlFor="staking-unstake-amount" className="text-xs font-medium text-amber-400 block">
                   Withdraw unlocked collateral
-                </span>
+                </label>
                 <div className="flex flex-col sm:flex-row gap-2">
                   <input
+                    id="staking-unstake-amount"
+                    aria-label="Withdraw unlocked collateral amount"
                     type="number"
                     value={unstakeAmount}
                     onChange={(e) => setUnstakeAmount(e.target.value)}
@@ -370,6 +380,8 @@ export default function StakingPage() {
                     className="input input-sm w-full bg-[#1a1e28] border-white/[0.08] text-[#eef0f5] font-mono text-xs rounded-xl"
                   />
                   <button
+                    type="button"
+                    aria-label="Withdraw unlocked collateral"
                     onClick={handleUnstake}
                     disabled={loading}
                     className="btn btn-sm bg-amber-500 hover:bg-amber-600 text-[#0b0d14] border-none font-bold rounded-xl px-5 shrink-0"
@@ -391,8 +403,10 @@ export default function StakingPage() {
 
             <div className="space-y-4">
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Shipment Identifier</label>
+                <label htmlFor="staking-shipment-id" className="text-xs font-bold text-[#a3a9b8] block mb-1">Shipment Identifier</label>
                 <input
+                  id="staking-shipment-id"
+                  aria-label="Shipment Identifier"
                   type="text"
                   value={shipmentId}
                   onChange={(e) => setShipmentId(e.target.value)}
@@ -402,8 +416,10 @@ export default function StakingPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Bond Requirement (USDC)</label>
+                <label htmlFor="staking-bond-amount" className="text-xs font-bold text-[#a3a9b8] block mb-1">Bond Requirement (USDC)</label>
                 <input
+                  id="staking-bond-amount"
+                  aria-label="Bond Requirement in USDC"
                   type="number"
                   value={bondAmount}
                   onChange={(e) => setBondAmount(e.target.value)}
@@ -413,8 +429,10 @@ export default function StakingPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer (Indemnity Beneficiary)</label>
+                <label htmlFor="staking-mfg-address" className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer (Indemnity Beneficiary)</label>
                 <input
+                  id="staking-mfg-address"
+                  aria-label="Manufacturer Indemnity Beneficiary"
                   type="text"
                   value={manufacturerAddress}
                   onChange={(e) => setManufacturerAddress(e.target.value)}
@@ -424,6 +442,8 @@ export default function StakingPage() {
               </div>
 
               <button
+                type="button"
+                aria-label="Lock collateral bond for shipment"
                 onClick={handleLockBond}
                 disabled={loading}
                 className="btn btn-sm w-full bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none font-bold rounded-xl h-10 mt-2"
@@ -524,8 +544,10 @@ export default function StakingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
             <div className="md:col-span-2">
-              <label className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer Address</label>
+              <label htmlFor="staking-check-mfg-address" className="text-xs font-bold text-[#a3a9b8] block mb-1">Manufacturer Address</label>
               <input
+                id="staking-check-mfg-address"
+                aria-label="Manufacturer Address for Indemnity Payouts"
                 type="text"
                 value={manufacturerAddress}
                 onChange={(e) => setManufacturerAddress(e.target.value)}
@@ -535,6 +557,8 @@ export default function StakingPage() {
             </div>
             <div>
               <button
+                type="button"
+                aria-label="Query indemnity payouts for manufacturer"
                 onClick={handleCheckIndemnity}
                 className="btn btn-sm w-full bg-[#11141c] hover:bg-[#1a1e28] text-[#00D6B4] border border-white/[0.08] rounded-xl"
               >
