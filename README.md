@@ -10,6 +10,9 @@ PharmaTrace Frontend is a responsive Next.js 14 (App Router) web application des
 
 The interface is built with Tailwind CSS, DaisyUI, and accessible component primitives following the Midnight Navy / Neon Teal design system (`#0B1220`, `#00D6B4`, `#243247`, `#172638`).
 
+**Live Deployed Portal:** [https://pharmatrace-system.vercel.app](https://pharmatrace-system.vercel.app)  
+**Public Drug Verification:** [https://pharmatrace-system.vercel.app/verify](https://pharmatrace-system.vercel.app/verify)
+
 ---
 
 ## Enterprise Portals and Features
