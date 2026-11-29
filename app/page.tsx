@@ -18,6 +18,7 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PharmaTraceLogo } from '@/components/logo';
 
 interface LiveEvent {
   id: string;
@@ -115,11 +116,9 @@ export default function HomePage() {
       {/* Navigation Header */}
       <header className="bg-[#07080d]/90 backdrop-blur-md border-b border-white/[0.08] text-[#eef0f5] sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="h-7 w-7 rounded-md bg-[#00D6B4] flex items-center justify-center text-[#07080d]">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <span className="font-medium text-sm tracking-tight text-[#eef0f5]">PharmaTrace</span>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <PharmaTraceLogo size="md" />
+            <span className="font-medium text-sm tracking-tight text-[#eef0f5] group-hover:text-white transition-colors">PharmaTrace</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.06] text-xs font-mono">
@@ -460,7 +459,7 @@ export default function HomePage() {
       <footer role="contentinfo" className="border-t border-white/[0.08] bg-[#07080d] py-6 text-xs text-[#7a8296]">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[#a3a9b8]">
-            <ShieldCheck className="h-4 w-4 text-[#00D6B4]" aria-hidden="true" />
+            <PharmaTraceLogo size="xs" />
             <span className="text-[#eef0f5] font-medium">PharmaTrace</span>
             <span className="text-[#7a8296]">·</span>
             <span>FDA 21 CFR Part 11 and EU GMP Annex 11 verified</span>
