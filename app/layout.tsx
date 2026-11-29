@@ -17,7 +17,7 @@ const geistMono = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B1220",
+  themeColor: "#0b0d14",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -83,7 +83,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0B1220] text-[#F1F5F9] min-h-screen overflow-x-hidden`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b0d14] text-[#eef0f5] min-h-screen overflow-x-hidden`}
       >
         <ClientProviders>
           {children}
