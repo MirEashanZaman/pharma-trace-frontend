@@ -396,9 +396,11 @@ export default function LoginPage() {
               {forgotStep === 1 ? (
                 <form onSubmit={handleSendOtp} className="space-y-4">
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Registered Email Address</label>
+                    <label htmlFor="forgot-email" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Registered Email Address</label>
                     <div className="relative">
                       <input
+                        id="forgot-email"
+                        aria-label="Registered Email Address"
                         type="email"
                         required
                         value={forgotEmail}
@@ -422,8 +424,10 @@ export default function LoginPage() {
               ) : (
                 <form onSubmit={handleResetPassword} className="space-y-4">
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">6-Digit Verification Code</label>
+                    <label htmlFor="forgot-otp" className="text-xs text-[#a3a9b8] font-semibold block mb-1">6-Digit Verification Code</label>
                     <input
+                      id="forgot-otp"
+                      aria-label="6-Digit Verification Code"
                       type="text"
                       required
                       maxLength={6}
@@ -435,9 +439,11 @@ export default function LoginPage() {
                   </div>
 
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">New Password</label>
+                    <label htmlFor="forgot-new-password" className="text-xs text-[#a3a9b8] font-semibold block mb-1">New Password</label>
                     <div className="relative">
                       <input
+                        id="forgot-new-password"
+                        aria-label="New Password"
                         type={showResetPassword ? 'text' : 'password'}
                         required
                         minLength={6}
@@ -450,6 +456,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setShowResetPassword(!showResetPassword)}
+                        aria-label={showResetPassword ? 'Hide password' : 'Show password'}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a3a9b8] hover:text-[#00D6B4] p-1 rounded-md"
                         title={showResetPassword ? 'Hide password' : 'Show password'}
                       >
@@ -497,9 +504,11 @@ export default function LoginPage() {
               <form onSubmit={handleEmailAuth} className="space-y-4">
                 {isRegister && (
                   <div>
-                    <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Full Name</label>
+                    <label htmlFor="register-fullname" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Full Name</label>
                     <div className="relative">
                       <input
+                        id="register-fullname"
+                        aria-label="Full Name"
                         type="text"
                         required
                         value={fullName}
@@ -513,9 +522,11 @@ export default function LoginPage() {
                 )}
 
                 <div>
-                  <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Email Address</label>
+                  <label htmlFor="auth-email" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Email Address</label>
                   <div className="relative">
                     <input
+                      id="auth-email"
+                      aria-label="Email Address"
                       type="email"
                       required
                       value={email}
@@ -529,7 +540,7 @@ export default function LoginPage() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="text-xs text-[#a3a9b8] font-semibold block">Password</label>
+                    <label htmlFor="auth-password" className="text-xs text-[#a3a9b8] font-semibold block">Password</label>
                     {!isRegister && (
                       <button
                         type="button"
@@ -547,6 +558,8 @@ export default function LoginPage() {
                   </div>
                   <div className="relative">
                     <input
+                      id="auth-password"
+                      aria-label="Password"
                       type={showPassword ? 'text' : 'password'}
                       required
                       value={password}
@@ -558,6 +571,7 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-[#a3a9b8] hover:text-[#00D6B4] p-1 rounded-md"
                       title={showPassword ? 'Hide password' : 'Show password'}
                     >
@@ -570,8 +584,10 @@ export default function LoginPage() {
                   <>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Supply Chain Role</label>
+                        <label htmlFor="auth-role" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Supply Chain Role</label>
                         <select
+                          id="auth-role"
+                          aria-label="Supply Chain Role"
                           value={role}
                           onChange={(e) => setRole(e.target.value)}
                           className="select select-bordered w-full bg-[#1a1e28] border-white/[0.08] rounded-xl text-xs text-[#eef0f5]"
@@ -584,8 +600,10 @@ export default function LoginPage() {
                         </select>
                       </div>
                       <div>
-                        <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Organization</label>
+                        <label htmlFor="auth-organization" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Organization</label>
                         <input
+                          id="auth-organization"
+                          aria-label="Organization"
                           type="text"
                           value={organization}
                           onChange={(e) => setOrganization(e.target.value)}
@@ -596,9 +614,11 @@ export default function LoginPage() {
                     </div>
 
                     <div>
-                      <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Enterprise Invitation Token (Optional)</label>
+                      <label htmlFor="auth-invitation-token" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Enterprise Invitation Token (Optional)</label>
                       <div className="relative">
                         <input
+                          id="auth-invitation-token"
+                          aria-label="Enterprise Invitation Token (Optional)"
                           type="text"
                           value={invitationToken}
                           onChange={(e) => setInvitationToken(e.target.value)}
