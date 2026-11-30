@@ -91,10 +91,12 @@ export function ESignatureModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close electronic signature modal"
             className="text-[#a3a9b8] hover:text-[#eef0f5] p-1.5 rounded-lg hover:bg-[#11141c] transition"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
@@ -113,10 +115,12 @@ export function ESignatureModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#a3a9b8] text-xs">
+            <label htmlFor="esign-signer-name" className="font-semibold text-[#a3a9b8] text-xs">
               Full Legal Signer Name
             </label>
             <input
+              id="esign-signer-name"
+              aria-label="Full Legal Signer Name"
               type="text"
               value={signerName}
               onChange={(e) => setSignerName(e.target.value)}
@@ -126,10 +130,12 @@ export function ESignatureModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#a3a9b8] text-xs">
+            <label htmlFor="esign-signer-role" className="font-semibold text-[#a3a9b8] text-xs">
               GxP Delegated Authority / Role
             </label>
             <input
+              id="esign-signer-role"
+              aria-label="GxP Delegated Authority or Role"
               type="text"
               value={signerRole}
               onChange={(e) => setSignerRole(e.target.value)}
@@ -139,10 +145,12 @@ export function ESignatureModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#a3a9b8] text-xs">
+            <label htmlFor="esign-reason" className="font-semibold text-[#a3a9b8] text-xs">
               Standardized Regulatory Reason
             </label>
             <select
+              id="esign-reason"
+              aria-label="Standardized Regulatory Reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               className="w-full bg-[#11141c] border border-white/[0.08] rounded-xl px-3.5 py-2 text-[#eef0f5] focus:outline-none focus:border-[#00D6B4] transition"
@@ -163,12 +171,14 @@ export function ESignatureModal({
           </div>
 
           <div className="space-y-1.5">
-            <label className="font-semibold text-[#a3a9b8] text-xs flex items-center justify-between">
+            <label htmlFor="esign-passcode" className="font-semibold text-[#a3a9b8] text-xs flex items-center justify-between">
               <span>Cryptographic Signature PIN / Key</span>
               <span className="text-[#00D6B4] font-normal lowercase">EIP-712 backed</span>
             </label>
             <div className="relative">
               <input
+                id="esign-passcode"
+                aria-label="Cryptographic Signature PIN or Key"
                 type="password"
                 value={passcode}
                 onChange={(e) => setPasscode(e.target.value)}
@@ -176,7 +186,7 @@ export function ESignatureModal({
                 className="w-full bg-[#11141c] border border-white/[0.08] rounded-xl px-3.5 py-2 text-[#eef0f5] focus:outline-none focus:border-[#00D6B4] transition pl-9"
                 required
               />
-              <Key className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[#a3a9b8]" />
+              <Key className="absolute left-3 top-2.5 h-3.5 w-3.5 text-[#a3a9b8]" aria-hidden="true" />
             </div>
           </div>
 
