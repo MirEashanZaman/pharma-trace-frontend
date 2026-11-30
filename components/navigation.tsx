@@ -309,7 +309,7 @@ export function Navigation({
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileMenuOpen}
-              className="min-h-[42px] min-w-[42px] p-2 flex items-center justify-center rounded-xl border border-white/[0.12] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 bg-[#11141c] hover:bg-[#1a1e28] transition-all touch-manipulation cursor-pointer shrink-0"
+              className="min-h-[42px] min-w-[42px] p-2 flex items-center justify-center rounded-xl border border-white/[0.12] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 bg-[#11141c] hover:bg-[#1a1e28] transition-colors duration-150 touch-manipulation cursor-pointer shrink-0"
               title="Toggle Menu"
             >
               <MoreVertical className="h-5 w-5" aria-hidden="true" />
@@ -358,7 +358,7 @@ export function Navigation({
                     <button
                       type="button"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="h-9 w-9 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 transition-all touch-manipulation cursor-pointer border border-white/[0.06]"
+                      className="h-9 w-9 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 transition-colors duration-150 touch-manipulation cursor-pointer border border-white/[0.06]"
                       aria-label="Close navigation menu"
                     >
                       <X className="h-4 w-4" />
@@ -427,7 +427,7 @@ export function Navigation({
                           setIsMobileMenuOpen(false);
                           triggerPwaInstall();
                         }}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#1a1e28] hover:bg-[#232836] active:scale-[0.98] border border-white/[0.08] text-[#00D6B4] hover:text-white transition-all min-h-[44px] cursor-pointer"
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#1a1e28] hover:bg-[#232836] active:scale-[0.98] border border-white/[0.08] text-[#00D6B4] hover:text-white transition-colors duration-150 min-h-[44px] cursor-pointer"
                       >
                         <Download className="h-4 w-4" />
                         <span>Install PharmaTrace App</span>
@@ -476,7 +476,7 @@ export function Navigation({
                       <Link
                         href="/login"
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="w-full h-11 bg-[#00D6B4] hover:bg-[#00c2a2] active:scale-[0.98] text-[#07080d] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-[#00D6B4]/20"
+                        className="w-full h-11 bg-[#00D6B4] hover:bg-[#00c2a2] active:scale-[0.98] text-[#07080d] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition-colors duration-150"
                       >
                         <LogIn className="h-4 w-4" />
                         <span>Enterprise Sign In</span>
