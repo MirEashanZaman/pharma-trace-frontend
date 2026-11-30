@@ -285,7 +285,7 @@ export function PwaPromptBanner() {
                 <div className="space-y-0.5">
                   <span className="font-medium text-[#eef0f5] block text-xs">iOS Safari (iPhone & iPad)</span>
                   <span className="text-[#a3a9b8] text-[11px] leading-snug block">
-                    Tap the <strong className="text-[#eef0f5]">Share</strong> icon at the bottom, then select <strong className="text-[#eef0f5]">"Add to Home Screen"</strong>.
+                    Tap the <strong className="text-[#eef0f5]">Share</strong> icon at the bottom, then select <strong className="text-[#eef0f5]">&quot;Add to Home Screen&quot;</strong>.
                   </span>
                 </div>
               </div>
@@ -295,7 +295,7 @@ export function PwaPromptBanner() {
                 <div className="space-y-0.5">
                   <span className="font-medium text-[#eef0f5] block text-xs">Android (Chrome & Samsung)</span>
                   <span className="text-[#a3a9b8] text-[11px] leading-snug block">
-                    Tap the three-dot menu <strong className="text-[#eef0f5]">⋮</strong> and choose <strong className="text-[#eef0f5]">"Install app"</strong> or "Add to Home screen".
+                    Tap the three-dot menu <strong className="text-[#eef0f5]">⋮</strong> and choose <strong className="text-[#eef0f5]">&quot;Install app&quot;</strong> or &quot;Add to Home screen&quot;.
                   </span>
                 </div>
               </div>
