@@ -19,9 +19,6 @@ export function triggerPwaInstall() {
   }
 }
 
-/**
- * Compact Install trigger button for navigation bars and menus.
- */
 export function PwaInstallButton({ className }: { className?: string } = {}) {
   const [isStandalone, setIsStandalone] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
@@ -65,11 +62,6 @@ export function PwaInstallButton({ className }: { className?: string } = {}) {
   );
 }
 
-/**
- * Global PWA Prompt Banner and Instructions Modal.
- * Portals directly into document.body to prevent containing-block clipping from
- * backdrop-filter, headers, transforms, or overflow traps.
- */
 export function PwaPromptBanner() {
   const [mounted, setMounted] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -117,7 +109,6 @@ export function PwaPromptBanner() {
       return;
     }
 
-    // Register Service Worker
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
         navigator.serviceWorker
@@ -137,7 +128,6 @@ export function PwaPromptBanner() {
       }
     }
 
-    // Listen for native install prompt
     const handleBeforeInstall = (e: Event) => {
       e.preventDefault();
       const promptEvent = e as BeforeInstallPromptEvent;
@@ -166,7 +156,6 @@ export function PwaPromptBanner() {
     window.addEventListener('appinstalled', handleAppInstalled);
     window.addEventListener(PWA_INSTALL_EVENT, handleTriggerInstallEvent);
 
-    // Auto-prompt timer if not dismissed
     const timer = setTimeout(() => {
       const dismissed = sessionStorage.getItem('pt_pwa_dismissed');
       if (!dismissed && !isStandaloneMode) {
@@ -188,7 +177,6 @@ export function PwaPromptBanner() {
 
   return createPortal(
     <>
-      {/* Floating Auto-Prompt Install Banner */}
       {showBanner && !installed && !isStandalone && (
         <aside
           role="region"
@@ -247,7 +235,6 @@ export function PwaPromptBanner() {
         </aside>
       )}
 
-      {/* Manual Install Instructions Modal if browser does not support one-click prompt (e.g. iOS Safari) */}
       {showModal && (
         <div
           role="dialog"
@@ -329,9 +316,6 @@ export function PwaPromptBanner() {
   );
 }
 
-/**
- * Backward compatibility wrapper.
- */
 export function PwaInstaller({ showButton = true }: { showButton?: boolean } = {}) {
   return (
     <>
