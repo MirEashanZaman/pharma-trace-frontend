@@ -1732,6 +1732,7 @@ export default function DashboardPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 w-full flex-1 flex flex-col md:flex-row gap-6 md:gap-8">
+        <h1 className="sr-only">PharmaTrace Enterprise Operations Dashboard</h1>
         <div className="block md:hidden space-y-3 w-full">
           <div className="p-3 bg-[#11141c] rounded-xl border border-white/[0.08] flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -2655,8 +2656,10 @@ export default function DashboardPage() {
                     <form onSubmit={handleCreateDrug} className="space-y-4 pt-2">
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Drug Serial Number</label>
+                          <label htmlFor="mfg-serial-number" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Drug Serial Number</label>
                           <input
+                            id="mfg-serial-number"
+                            aria-label="Drug Serial Number"
                             type="text"
                             placeholder="Enter your serial number (e.g. SN-2026-AMOX500)"
                             value={newSerial}
@@ -2666,8 +2669,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Formulation Name</label>
+                          <label htmlFor="mfg-formulation-name" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Formulation Name</label>
                           <input
+                            id="mfg-formulation-name"
+                            aria-label="Formulation Name"
                             type="text"
                             placeholder="Enter your formulation name (e.g. Amoxicillin 500mg)"
                             value={newName}
@@ -2677,8 +2682,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Batch / Lot Identifier</label>
+                          <label htmlFor="mfg-batch-number" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Batch / Lot Identifier</label>
                           <input
+                            id="mfg-batch-number"
+                            aria-label="Batch or Lot Identifier"
                             type="text"
                             placeholder="Enter your batch identifier (e.g. BATCH-2026-A1)"
                             value={newBatch}
@@ -2705,8 +2712,10 @@ export default function DashboardPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Strength / Potency</label>
+                          <label htmlFor="mfg-strength" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Strength / Potency</label>
                           <input
+                            id="mfg-strength"
+                            aria-label="Strength and Potency"
                             type="text"
                             placeholder="Enter your potency (e.g. 500 mg)"
                             value={newStrength}
@@ -2715,8 +2724,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">API Supplier (Upstream)</label>
+                          <label htmlFor="mfg-api-supplier" className="text-xs text-[#a3a9b8] font-semibold block mb-1">API Supplier (Upstream)</label>
                           <input
+                            id="mfg-api-supplier"
+                            aria-label="Active Pharmaceutical Ingredient Supplier"
                             type="text"
                             placeholder="Enter your API supplier name"
                             value={newApiSupplier}
@@ -2725,8 +2736,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Raw Material Lot #</label>
+                          <label htmlFor="mfg-raw-lot" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Raw Material Lot #</label>
                           <input
+                            id="mfg-raw-lot"
+                            aria-label="Raw Material Lot Number"
                             type="text"
                             placeholder="Enter your raw material lot number"
                             value={newRawLot}
@@ -2759,8 +2772,10 @@ export default function DashboardPage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Formulation Name</label>
+                          <label htmlFor="bulk-formulation-name" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Formulation Name</label>
                           <input
+                            id="bulk-formulation-name"
+                            aria-label="Bulk Formulation Name"
                             type="text"
                             placeholder="Enter your formulation name (e.g. Recombinant Insulin)"
                             value={bulkName}
@@ -2770,8 +2785,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Batch / Master Lot Number</label>
+                          <label htmlFor="bulk-batch-number" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Batch / Master Lot Number</label>
                           <input
+                            id="bulk-batch-number"
+                            aria-label="Master Lot Number"
                             type="text"
                             placeholder="Enter your batch number (e.g. BATCH-2026-INS9)"
                             value={bulkBatch}
@@ -2799,7 +2816,7 @@ export default function DashboardPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Dosage Form</label>
-                          <input
+                          <input id="bulk-dosage" aria-label="Dosage Form"
                             type="text"
                             value={bulkDosage}
                             onChange={(e) => setBulkDosage(e.target.value)}
@@ -2808,7 +2825,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Strength</label>
-                          <input
+                          <input id="bulk-strength" aria-label="Dosage Strength"
                             type="text"
                             value={bulkStrength}
                             onChange={(e) => setBulkStrength(e.target.value)}
@@ -2817,7 +2834,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Active Ingredient (API) Supplier</label>
-                          <input
+                          <input id="bulk-api-supplier" aria-label="Active Ingredient Supplier"
                             type="text"
                             value={bulkApiSupplier}
                             onChange={(e) => setBulkApiSupplier(e.target.value)}
@@ -2826,7 +2843,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Raw Material Lot #</label>
-                          <input
+                          <input id="bulk-raw-lot" aria-label="Raw Material Lot Number"
                             type="text"
                             value={bulkRawLot}
                             onChange={(e) => setBulkRawLot(e.target.value)}
@@ -2892,7 +2909,7 @@ export default function DashboardPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Active Ingredient (API) Purity %</label>
-                          <input
+                          <input id="qc-purity" aria-label="Active Ingredient Purity Percentage"
                             type="number"
                             step="0.01"
                             value={qcPurity}
@@ -2903,7 +2920,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Dissolution pH Level</label>
-                          <input
+                          <input id="qc-ph" aria-label="Dissolution pH Level"
                             type="number"
                             step="0.01"
                             value={qcPh}
@@ -2913,8 +2930,10 @@ export default function DashboardPage() {
                           />
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Sterility & Endotoxin Assay Limit</label>
+                          <label htmlFor="qc-endotoxin" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Sterility & Endotoxin Assay Limit</label>
                           <input
+                            id="qc-endotoxin"
+                            aria-label="Sterility and Endotoxin Assay Limit"
                             type="text"
                             value={qcEndotoxin}
                             onChange={(e) => setQcEndotoxin(e.target.value)}
@@ -2968,8 +2987,10 @@ export default function DashboardPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Authorized Logistics Fleet Carrier</label>
+                          <label htmlFor="dispatch-carrier" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Authorized Logistics Fleet Carrier</label>
                           <input
+                            id="dispatch-carrier"
+                            aria-label="Authorized Logistics Fleet Carrier"
                             type="text"
                             value={dispatchCarrier}
                             onChange={(e) => setDispatchCarrier(e.target.value)}
@@ -2981,8 +3002,10 @@ export default function DashboardPage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Packaging Security Seal #</label>
+                          <label htmlFor="dispatch-seal" className="text-xs text-[#a3a9b8] font-semibold block mb-1">Packaging Security Seal #</label>
                           <input
+                            id="dispatch-seal"
+                            aria-label="Packaging Security Seal Number"
                             type="text"
                             value={dispatchSeal}
                             onChange={(e) => setDispatchSeal(e.target.value)}
@@ -2992,7 +3015,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Reefer Unit Identifier</label>
-                          <input
+                          <input id="dispatch-reefer" aria-label="Reefer Unit Identifier"
                             type="text"
                             value={dispatchReefer}
                             onChange={(e) => setDispatchReefer(e.target.value)}
@@ -3001,7 +3024,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Dock Pre-Cool Temp (°C)</label>
-                          <input
+                          <input id="dispatch-temp" aria-label="Dock Pre-Cool Temperature in Celsius"
                             type="number"
                             step="0.1"
                             value={dispatchTemp}
@@ -3035,7 +3058,7 @@ export default function DashboardPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Target Batch Number</label>
-                          <input
+                          <input id="quarantine-batch" aria-label="Target Batch Number for Quarantine"
                             type="text"
                             placeholder="Enter your target batch number (e.g. BATCH-2026-A1)"
                             value={mfgQuarantineBatch}
@@ -3046,7 +3069,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Quality Deviation Reason</label>
-                          <input
+                          <input id="quarantine-reason" aria-label="Quality Deviation Quarantine Reason"
                             type="text"
                             value={mfgQuarantineReason}
                             onChange={(e) => setMfgQuarantineReason(e.target.value)}
@@ -3322,7 +3345,7 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Temperature (°C)</label>
-                      <input
+                      <input id="custody-temperature" aria-label="Custody Temperature in Celsius"
                         type="text"
                         value={temperature}
                         onChange={(e) => setTemperature(e.target.value)}
@@ -3344,7 +3367,7 @@ export default function DashboardPage() {
                           <label className="text-[11px] text-[#a3a9b8] font-semibold block mb-1">
                             Doctor Prescription Signature (Hex)
                           </label>
-                          <input
+                          <input id="custody-doctor-sig" aria-label="Doctor Electronic Signature"
                             type="text"
                             value={doctorSig}
                             onChange={(e) => setDoctorSig(e.target.value)}
@@ -3357,7 +3380,7 @@ export default function DashboardPage() {
                           <label className="text-[11px] text-[#a3a9b8] font-semibold block mb-1">
                             Pharmacist Approval Signature (Hex)
                           </label>
-                          <input
+                          <input id="custody-pharmacist-sig" aria-label="Pharmacist Electronic Signature"
                             type="text"
                             value={pharmacistSig}
                             onChange={(e) => setPharmacistSig(e.target.value)}
@@ -3543,10 +3566,10 @@ export default function DashboardPage() {
                               <span className="font-mono font-medium text-sm text-[#eef0f5]">{simTemp.toFixed(1)}°C</span>
                             </div>
                           </div>
-                          <input
-                            type="range"
-                            min="-10"
-                            max="30"
+                          <input id="sim-temp-range" aria-label="Simulated Temperature Range (-10°C to +30°C)"
+                      type="range"
+                      min="-10"
+                      max="30"
                             step="0.2"
                             value={simTemp}
                             onChange={(e) => setSimTemp(parseFloat(e.target.value))}
@@ -3571,10 +3594,10 @@ export default function DashboardPage() {
                               <span className="font-mono font-medium text-sm text-[#eef0f5]">{simHumidity}% RH</span>
                             </div>
                           </div>
-                          <input
-                            type="range"
-                            min="10"
-                            max="100"
+                          <input id="sim-humidity-range" aria-label="Simulated Relative Humidity Range (10% to 100%)"
+                      type="range"
+                      min="10"
+                      max="100"
                             step="1"
                             value={simHumidity}
                             onChange={(e) => setSimHumidity(parseInt(e.target.value, 10))}
@@ -3592,7 +3615,7 @@ export default function DashboardPage() {
                             <label className="text-[11px] font-bold uppercase text-[#a3a9b8] block mb-1">
                               Simulated Waypoint Location
                             </label>
-                            <input
+                            <input id="simulation-location" aria-label="Simulation Waypoint Location"
                               type="text"
                               value={simLocation}
                               onChange={(e) => setSimLocation(e.target.value)}
@@ -4177,7 +4200,7 @@ export default function DashboardPage() {
 
               <div className="card bg-[#11141c] border border-white/[0.08] shadow-sm rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
                 <div className="relative w-full sm:w-72">
-                  <input
+                  <input id="admin-user-search" aria-label="Search users by name, email, role, or wallet address"
                     type="text"
                     value={userSearchTerm}
                     onChange={(e) => setUserSearchTerm(e.target.value)}
@@ -4499,7 +4522,7 @@ export default function DashboardPage() {
                 <form onSubmit={handleCreateInvitation} className="space-y-3 pt-2">
                   <div>
                     <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Organization Name</label>
-                    <input
+                    <input id="admin-org-name" aria-label="New Organization Name"
                       type="text"
                       required
                       value={newOrgName}
@@ -4526,7 +4549,7 @@ export default function DashboardPage() {
 
                   <div>
                     <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Recipient Email (Optional)</label>
-                    <input
+                    <input id="admin-recipient-email" aria-label="Recipient Email Address for Enterprise Token"
                       type="email"
                       value={newRecipientEmail}
                       onChange={(e) => setNewRecipientEmail(e.target.value)}
@@ -4889,7 +4912,7 @@ export default function DashboardPage() {
                           Physical Tamper-Evident Seal Verification
                         </label>
                         <div className="flex items-center gap-3 p-3 bg-[#0b0d14] border border-white/[0.08] rounded-xl">
-                          <input
+                          <input id="inbound-seal-verified" aria-label="Confirm Inbound Security Seal Intact"
                             type="checkbox"
                             checked={inboundSealVerified}
                             onChange={(e) => setInboundSealVerified(e.target.checked)}
@@ -4912,7 +4935,7 @@ export default function DashboardPage() {
                             {inboundTemp}°C ({Number(inboundTemp) < 2 || Number(inboundTemp) > 8 ? 'EXCURSION' : 'COMPLIANT'})
                           </span>
                         </div>
-                        <input
+                        <input id="inbound-temp" aria-label="Inbound Dock Intake Temperature in Celsius"
                           type="number"
                           step="0.1"
                           value={inboundTemp}
@@ -5344,7 +5367,7 @@ export default function DashboardPage() {
 
                       <div>
                         <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Transit Route Corridor</label>
-                        <input
+                        <input id="consign-destination" aria-label="Transit Route Corridor and Destination"
                           type="text"
                           value={assignDestination}
                           onChange={(e) => setAssignDestination(e.target.value)}
@@ -5391,7 +5414,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Destination Pharmacy / Hospital
                           </label>
-                          <input
+                          <input id="manifest-pharmacy-name" aria-label="Receiving Pharmacy Name"
                             type="text"
                             value={manifestPharmacyName}
                             onChange={(e) => setManifestPharmacyName(e.target.value)}
@@ -5404,7 +5427,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Delivery Facility Address
                           </label>
-                          <input
+                          <input id="manifest-pharmacy-address" aria-label="Physical Destination Address"
                             type="text"
                             value={manifestPharmacyAddress}
                             onChange={(e) => setManifestPharmacyAddress(e.target.value)}
@@ -5430,7 +5453,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Courier / Driver Name</label>
-                          <input
+                          <input id="manifest-driver-name" aria-label="Courier Driver Name"
                             type="text"
                             value={manifestDriverName}
                             onChange={(e) => setManifestDriverName(e.target.value)}
@@ -5440,7 +5463,7 @@ export default function DashboardPage() {
                         </div>
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Departure Security Seal #</label>
-                          <input
+                          <input id="manifest-departure-seal" aria-label="Departure Security Seal Number"
                             type="text"
                             value={manifestDepartureSeal}
                             onChange={(e) => setManifestDepartureSeal(e.target.value)}
@@ -5488,7 +5511,7 @@ export default function DashboardPage() {
                                 }`}
                               >
                                 <div className="flex items-center gap-2">
-                                  <input
+                                  <input id="manifest-check-serial" aria-label="Select Serial for Bill of Lading"
                                     type="checkbox"
                                     checked={isChecked}
                                     onChange={(e) => {
@@ -5652,7 +5675,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Receiving Pharmacist Full Name
                           </label>
-                          <input
+                          <input id="pod-pharmacist-name" aria-label="Receiving Pharmacist Name"
                             type="text"
                             value={podPharmacistName}
                             onChange={(e) => setPodPharmacistName(e.target.value)}
@@ -5666,7 +5689,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Pharmacist State License #
                           </label>
-                          <input
+                          <input id="pod-pharmacist-license" aria-label="Receiving Pharmacist State License Number"
                             type="text"
                             value={podPharmacistLicense}
                             onChange={(e) => setPodPharmacistLicense(e.target.value)}
@@ -5688,7 +5711,7 @@ export default function DashboardPage() {
                             {podTemp}°C ({Number(podTemp) < 2 || Number(podTemp) > 8 ? 'DEVIATION' : 'ACCEPTABLE'})
                           </span>
                         </div>
-                        <input
+                        <input id="pod-temp" aria-label="Proof of Delivery Dock Temperature in Celsius"
                           type="number"
                           step="0.1"
                           value={podTemp}
@@ -6027,7 +6050,7 @@ export default function DashboardPage() {
                             {rxInboundTemp}°C ({Number(rxInboundTemp) < 2 || Number(rxInboundTemp) > 8 ? 'EXCURSION' : 'COMPLIANT'})
                           </span>
                         </div>
-                        <input
+                        <input id="rx-inbound-temp" aria-label="Pharmacy Inbound Temperature in Celsius"
                           type="number"
                           step="0.1"
                           value={rxInboundTemp}
@@ -6074,7 +6097,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Receiving Pharmacist Name
                           </label>
-                          <input
+                          <input id="rx-inbound-pharmacist" aria-label="Receiving Pharmacist Name"
                             type="text"
                             value={rxInboundPharmacist}
                             onChange={(e) => setRxInboundPharmacist(e.target.value)}
@@ -6086,7 +6109,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Pharmacist State License #
                           </label>
-                          <input
+                          <input id="rx-inbound-license" aria-label="Receiving Pharmacist State License Number"
                             type="text"
                             value={rxInboundLicense}
                             onChange={(e) => setRxInboundLicense(e.target.value)}
@@ -6579,7 +6602,7 @@ export default function DashboardPage() {
                               <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                                 Prescription Number (Rx ID)
                               </label>
-                              <input
+                              <input id="rx-script-number" aria-label="Prescription Identifier Number"
                                 type="text"
                                 value={rxPrescriptionNumber}
                                 onChange={(e) => setRxPrescriptionNumber(e.target.value)}
@@ -6593,7 +6616,7 @@ export default function DashboardPage() {
                               <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                                 Prescribing Physician (MD)
                               </label>
-                              <input
+                              <input id="rx-doctor-name" aria-label="Prescribing Physician Name and DEA Number"
                                 type="text"
                                 value={rxDoctorName}
                                 onChange={(e) => setRxDoctorName(e.target.value)}
@@ -6608,7 +6631,7 @@ export default function DashboardPage() {
                             <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                               Patient Identifier / Anonymized Token Hash
                             </label>
-                            <input
+                            <input id="rx-patient-token" aria-label="Anonymized Patient Verification Token"
                               type="text"
                               value={rxPatientToken}
                               onChange={(e) => setRxPatientToken(e.target.value)}
@@ -6803,7 +6826,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Destruction / Return Certificate #
                           </label>
-                          <input
+                          <input id="rx-destruction-cert" aria-label="DEA Form 41 Destruction Certificate Number"
                             type="text"
                             value={rxDestructionCert}
                             onChange={(e) => setRxDestructionCert(e.target.value)}
@@ -6817,7 +6840,7 @@ export default function DashboardPage() {
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">
                             Witness Pharmacist Name
                           </label>
-                          <input
+                          <input id="rx-destruction-witness" aria-label="Authorized Disposal Witness Name"
                             type="text"
                             value={rxDestructionWitness}
                             onChange={(e) => setRxDestructionWitness(e.target.value)}
@@ -7185,7 +7208,7 @@ export default function DashboardPage() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Audited Facility Name / Site</label>
-                          <input
+                          <input id="insp-facility" aria-label="Audited Facility Name or GxP Site"
                             type="text"
                             value={inspFacility}
                             onChange={(e) => setInspFacility(e.target.value)}
@@ -7214,7 +7237,7 @@ export default function DashboardPage() {
 
                       <div>
                         <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Statutory Citation / Regulation</label>
-                        <input
+                        <input id="insp-citation" aria-label="Statutory Citation or Regulation Number"
                           type="text"
                           value={inspCitation}
                           onChange={(e) => setInspCitation(e.target.value)}
@@ -7286,7 +7309,7 @@ export default function DashboardPage() {
 
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Observation Reference #</label>
-                          <input
+                          <input id="insp-observation-ref" aria-label="Observation Reference Number"
                             type="text"
                             value={inspObservationRef}
                             onChange={(e) => setInspObservationRef(e.target.value)}
@@ -7298,7 +7321,7 @@ export default function DashboardPage() {
 
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Lead Inspector Badge ID</label>
-                          <input
+                          <input id="insp-badge" aria-label="Lead Inspector Regulatory Badge ID"
                             type="text"
                             value={inspInspectorBadge}
                             onChange={(e) => setInspInspectorBadge(e.target.value)}
@@ -7562,7 +7585,7 @@ export default function DashboardPage() {
                                   : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                               }`}
                             >
-                              <input
+                              <input id="recall-class-1" aria-label="Class I Severe Health Hazard Recall"
                                 type="radio"
                                 name="recallClass"
                                 checked={fedRecallClass === 'CLASS_I'}
@@ -7583,7 +7606,7 @@ export default function DashboardPage() {
                                   : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                               }`}
                             >
-                              <input
+                              <input id="recall-class-2" aria-label="Class II Reversible Health Risk Recall"
                                 type="radio"
                                 name="recallClass"
                                 checked={fedRecallClass === 'CLASS_II'}
@@ -7604,7 +7627,7 @@ export default function DashboardPage() {
                                   : 'bg-[#0b0d14] border-white/[0.08] text-[#a3a9b8]'
                               }`}
                             >
-                              <input
+                              <input id="recall-class-3" aria-label="Class III Unlikely Adverse Reaction Recall"
                                 type="radio"
                                 name="recallClass"
                                 checked={fedRecallClass === 'CLASS_III'}
@@ -7623,7 +7646,7 @@ export default function DashboardPage() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Official Directive Reference #</label>
-                          <input
+                          <input id="fed-recall-ref" aria-label="Official Directive Reference Number"
                             type="text"
                             value={fedRecallDirectiveRef}
                             onChange={(e) => setFedRecallDirectiveRef(e.target.value)}
@@ -7635,7 +7658,7 @@ export default function DashboardPage() {
 
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Enforcing Regulatory Authority</label>
-                          <input
+                          <input id="fed-recall-authority" aria-label="Enforcing Regulatory Authority"
                             type="text"
                             value={fedRecallAuthority}
                             onChange={(e) => setFedRecallAuthority(e.target.value)}
@@ -7793,7 +7816,7 @@ export default function DashboardPage() {
 
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Clinician / Reporter Role</label>
-                          <input
+                          <input id="ade-reporter-role" aria-label="Clinician or Reporter Regulatory Role"
                             type="text"
                             value={adeReporterRole}
                             onChange={(e) => setAdeReporterRole(e.target.value)}
@@ -8170,7 +8193,7 @@ export default function DashboardPage() {
 
                         <div>
                           <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Official Case Docket #</label>
-                          <input
+                          <input id="inv-docket" aria-label="Official Case Docket Number"
                             type="text"
                             value={invDocket}
                             onChange={(e) => setInvDocket(e.target.value)}
@@ -8317,6 +8340,7 @@ export default function DashboardPage() {
                                     <Link
                                       href={`/verify/${d.serialNumber}`}
                                       target="_blank"
+                                      rel="noopener noreferrer"
                                       className="btn btn-xs bg-[#0b0d14] hover:bg-[#11141c] text-[#00D6B4] border border-white/[0.08] rounded-lg"
                                     >
                                       Verify
@@ -8496,7 +8520,7 @@ export default function DashboardPage() {
 
               <div>
                 <label className="text-xs text-[#a3a9b8] font-semibold block mb-1">Official Directive Reference #</label>
-                <input
+                <input id="admin-recall-directive" aria-label="Official Recall Directive Reference"
                   type="text"
                   value={recallDirective}
                   onChange={(e) => setRecallDirective(e.target.value)}
