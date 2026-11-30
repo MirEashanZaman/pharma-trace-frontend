@@ -202,7 +202,7 @@ export function PwaPromptBanner() {
                 <button
                   type="button"
                   onClick={handleDismissBanner}
-                  className="h-7 w-7 min-h-[28px] min-w-[28px] flex items-center justify-center rounded-lg text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-white/[0.08] active:scale-95 transition-all shrink-0 cursor-pointer"
+                  className="h-7 w-7 min-h-[28px] min-w-[28px] flex items-center justify-center rounded-lg text-[#a3a9b8] hover:text-[#eef0f5] hover:bg-white/[0.08] active:scale-95 transition-colors duration-150 shrink-0 cursor-pointer"
                   aria-label="Dismiss install banner"
                 >
                   <X className="h-4 w-4" />
@@ -217,7 +217,7 @@ export function PwaPromptBanner() {
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#00D6B4] hover:bg-[#00c2a2] active:scale-[0.98] text-[#07080d] transition-all min-h-[40px] shadow-lg shadow-[#00D6B4]/20 cursor-pointer"
+                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-[#00D6B4] hover:bg-[#00c2a2] active:scale-[0.98] text-[#07080d] transition-colors duration-150 min-h-[40px] cursor-pointer"
                 >
                   <Download className="h-4 w-4 stroke-[2.5]" />
                   <span>Install App</span>
@@ -225,7 +225,7 @@ export function PwaPromptBanner() {
                 <button
                   type="button"
                   onClick={handleDismissBanner}
-                  className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-medium text-[#7a8296] hover:text-[#eef0f5] hover:bg-white/[0.06] active:scale-[0.98] transition-all min-h-[40px] cursor-pointer"
+                  className="inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-xs font-medium text-[#7a8296] hover:text-[#eef0f5] hover:bg-white/[0.06] active:scale-[0.98] transition-colors duration-150 min-h-[40px] cursor-pointer"
                 >
                   Not Now
                 </button>
@@ -304,7 +304,7 @@ export function PwaPromptBanner() {
             <button
               type="button"
               onClick={() => setShowModal(false)}
-              className="w-full bg-[#00D6B4] hover:bg-[#00c2a2] text-[#07080d] py-2.5 rounded-xl font-semibold text-xs transition-colors min-h-[42px] cursor-pointer shadow-lg shadow-[#00D6B4]/15"
+              className="w-full bg-[#00D6B4] hover:bg-[#00c2a2] text-[#07080d] py-2.5 rounded-xl font-semibold text-xs transition-colors duration-150 min-h-[42px] cursor-pointer"
             >
               Got it
             </button>
