@@ -1,22 +1,17 @@
-# dependencies
 /node_modules
 /.pnp
 .pnp.js
 .yarn/install-state.gz
 
-# testing
 /coverage
 /.nyc_output
 
-# next.js
 /.next/
 /out/
 
-# production
 /build
 /dist
 
-# OS
 .DS_Store
 Thumbs.db
 ehthumbs.db
@@ -28,7 +23,6 @@ Desktop.ini
 *.p12
 *.keystore
 
-# debug & logs
 logs
 *.log
 npm-debug.log*
@@ -37,7 +31,6 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# local env files
 .env
 .env.local
 .env.development
@@ -46,14 +39,11 @@ lerna-debug.log*
 .env*.local
 !.env.example
 
-# vercel
 .vercel
 
-# typescript
 *.tsbuildinfo
 next-env.d.ts
 
-# IDEs & Editors
 .idea
 .vscode
 *.sublime-workspace
@@ -62,7 +52,6 @@ next-env.d.ts
 .cursor/
 .windsurf/
 
-# temp & runtime
 pids
 *.pid
 *.seed
@@ -78,7 +67,6 @@ test-results/
 playwright-report/
 blob-report/
 
-# Python cache & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
