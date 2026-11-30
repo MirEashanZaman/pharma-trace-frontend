@@ -208,18 +208,20 @@ export function SubgraphExplorer({ initialSerialNumber = 'SN-2026-AMOX-001' }: S
             </div>
 
             <div className="md:col-span-2 space-y-2">
-              <label className="text-xs font-medium text-[#a3a9b8]">
+              <label htmlFor="subgraph-target-id" className="text-xs font-medium text-[#a3a9b8]">
                 Query Parameter Target (Serial / ID / Hash)
               </label>
               <div className="relative">
                 <input
+                  id="subgraph-target-id"
+                  aria-label="Query parameter target serial number, ID, or transaction hash"
                   type="text"
                   value={targetId}
                   onChange={(e) => setTargetId(e.target.value)}
                   placeholder="Enter serial number or hash (e.g. SN-2026-AMOX-001 or 0x...)"
                   className="w-full bg-[#11141c] border border-white/[0.08] rounded-xl px-4 py-2 text-xs sm:text-sm text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-[#00D6B4] transition font-mono pr-10"
                 />
-                <Search className="absolute right-3 top-2.5 h-4 w-4 text-[#a3a9b8]" />
+                <Search className="absolute right-3 top-2.5 h-4 w-4 text-[#a3a9b8]" aria-hidden="true" />
               </div>
             </div>
 
@@ -349,19 +351,23 @@ export function SubgraphExplorer({ initialSerialNumber = 'SN-2026-AMOX-001' }: S
                 </h3>
                 <div className="flex items-center gap-1">
                   <button
+                    type="button"
                     onClick={handleCopyJson}
                     className="p-1.5 rounded-lg bg-[#11141c] hover:bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition text-xs flex items-center gap-1"
                     title="Copy JSON"
+                    aria-label="Copy GraphQL JSON response"
                   >
-                    <Copy className="h-3.5 w-3.5" />
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="text-[10px]">{copied ? 'Copied' : 'JSON'}</span>
                   </button>
                   <button
+                    type="button"
                     onClick={handleDownloadCsv}
                     className="p-1.5 rounded-lg bg-[#11141c] hover:bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] transition text-xs flex items-center gap-1"
                     title="Export CSV"
+                    aria-label="Export GraphQL response as CSV"
                   >
-                    <Download className="h-3.5 w-3.5" />
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="text-[10px]">CSV</span>
                   </button>
                 </div>
