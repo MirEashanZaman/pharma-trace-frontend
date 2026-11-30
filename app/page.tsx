@@ -173,8 +173,8 @@ export default function HomePage() {
 
           <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
             <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Automated test suite</div>
-            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">155 / 155</div>
-            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">94 Hardhat Cancun passing</div>
+            <div className="text-xl sm:text-2xl font-medium text-[#eef0f5] font-mono tracking-tight">158 / 158</div>
+            <div className="text-[10px] sm:text-[11px] text-[#7a8296] font-mono mt-0.5">95 Hardhat passing</div>
           </div>
         </div>
 
