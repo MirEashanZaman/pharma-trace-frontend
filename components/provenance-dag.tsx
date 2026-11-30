@@ -29,6 +29,9 @@ import {
   Filter,
   Activity,
   Share2,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
 } from 'lucide-react';
 
 export interface DagNode {
@@ -518,6 +521,8 @@ export function ProvenanceDagVisualizer({
   const [pan, setPan] = useState({ x: 30, y: 35 });
   const [isPanning, setIsPanning] = useState(false);
   const dragStart = useRef({ x: 0, y: 0 });
+  const touchStartRef = useRef<{ x: number; y: number; dist?: number }>({ x: 0, y: 0 });
+  const isTouchPanningRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const activeNodes = useMemo(() => {
@@ -533,10 +538,19 @@ export function ProvenanceDagVisualizer({
   }, [activeNodes, selectedNodeId]);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      setZoom(0.55);
+      setPan({ x: 15, y: 30 });
+    }
+  }, []);
+
+  useEffect(() => {
     if (viewMode === 'custody') {
       setSelectedNodeId('node-mfg');
+      setPan({ x: 25, y: 30 });
     } else {
       setSelectedNodeId('pack-pallet-901');
+      setPan({ x: 25, y: 30 });
     }
   }, [viewMode]);
 
@@ -571,10 +585,10 @@ export function ProvenanceDagVisualizer({
   }, [activeNodes, searchQuery, filterRole]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).tagName === 'svg' || (e.target as HTMLElement).id === 'dag-bg') {
-      setIsPanning(true);
-      dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
-    }
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-dag-node="true"]')) return;
+    setIsPanning(true);
+    dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
   };
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -590,13 +604,74 @@ export function ProvenanceDagVisualizer({
     setIsPanning(false);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('[data-dag-node="true"]')) return;
+    if (e.touches.length === 1) {
+      isTouchPanningRef.current = true;
+      const touch = e.touches[0];
+      touchStartRef.current = {
+        x: touch.clientX - pan.x,
+        y: touch.clientY - pan.y,
+      };
+    } else if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      touchStartRef.current = {
+        x: (e.touches[0].clientX + e.touches[1].clientX) / 2 - pan.x,
+        y: (e.touches[0].clientY + e.touches[1].clientY) / 2 - pan.y,
+        dist,
+      };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (e.touches.length === 1 && isTouchPanningRef.current) {
+      const touch = e.touches[0];
+      setPan({
+        x: touch.clientX - touchStartRef.current.x,
+        y: touch.clientY - touchStartRef.current.y,
+      });
+    } else if (e.touches.length === 2 && touchStartRef.current.dist) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const newDist = Math.hypot(dx, dy);
+      const ratio = newDist / touchStartRef.current.dist;
+      setZoom((prev) => Math.min(Math.max(prev * (1 + (ratio - 1) * 0.5), 0.35), 2.2));
+      touchStartRef.current.dist = newDist;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    isTouchPanningRef.current = false;
+    touchStartRef.current.dist = undefined;
+  };
+
+  const panBy = (dx: number, dy: number) => {
+    setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+  };
+
+  const focusNode = (node: DagNode) => {
+    setSelectedNodeId(node.id);
+    if (containerRef.current) {
+      const rect = containerRef.current.getBoundingClientRect();
+      const cardWidth = 260;
+      const cardHeight = 82;
+      const targetX = rect.width / 2 - (node.x + cardWidth / 2) * zoom;
+      const targetY = rect.height / 2 - (node.y + cardHeight / 2) * zoom;
+      setPan({ x: Math.round(targetX), y: Math.round(targetY) });
+    }
+  };
+
   const handleZoom = (delta: number) => {
-    setZoom((prev) => Math.min(Math.max(prev + delta, 0.4), 2.2));
+    setZoom((prev) => Math.min(Math.max(prev + delta, 0.35), 2.2));
   };
 
   const handleReset = () => {
-    setZoom(0.72);
-    setPan({ x: 30, y: 35 });
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    setZoom(isMobile ? 0.55 : 0.72);
+    setPan({ x: 25, y: 30 });
     setSelectedNodeId(viewMode === 'custody' ? 'node-mfg' : 'pack-pallet-901');
   };
 
@@ -815,13 +890,97 @@ export function ProvenanceDagVisualizer({
             </div>
           </div>
 
+          <div className="bg-[#11141c] p-2 rounded-xl border border-white/[0.08] flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span className="text-[10px] uppercase font-mono tracking-wider text-[#a3a9b8] shrink-0 px-2 flex items-center gap-1 font-semibold">
+              <Compass className="h-3 w-3 text-[#00D6B4]" /> Stages:
+            </span>
+            {activeNodes.map((n) => {
+              const isSelected = n.id === selectedNodeId;
+              const color = getNodeColor(n.type);
+              return (
+                <button
+                  key={n.id}
+                  type="button"
+                  onClick={() => focusNode(n)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 transition-colors duration-150 border flex items-center gap-1.5 ${
+                    isSelected
+                      ? 'bg-[#00D6B4] text-[#07080d] border-[#00D6B4]'
+                      : 'bg-[#1a1e28] text-[#eef0f5] border-white/[0.06] hover:border-white/20'
+                  }`}
+                  title={`Focus on ${n.label}`}
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{ backgroundColor: isSelected ? '#07080d' : color }}
+                  />
+                  <span>{n.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           <div
             ref={containerRef}
-            className="relative h-[560px] w-full rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden cursor-grab active:cursor-grabbing select-none"
+            className="relative h-[440px] sm:h-[520px] md:h-[560px] w-full rounded-2xl bg-[#0b0d14] border border-white/[0.08] overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
           >
+            <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5 z-10 pointer-events-auto">
+              <div className="bg-[#11141c]/90 backdrop-blur-md border border-white/[0.08] p-1.5 rounded-xl flex items-center gap-1 shadow-md">
+                <button
+                  type="button"
+                  onClick={() => panBy(160, 0)}
+                  className="p-1.5 rounded-lg bg-[#1a1e28] text-[#eef0f5] hover:text-[#00D6B4] hover:bg-white/[0.06] transition-colors"
+                  title="Pan Left (View earlier nodes)"
+                  aria-label="Pan Left"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => panBy(-160, 0)}
+                  className="p-1.5 rounded-lg bg-[#1a1e28] text-[#eef0f5] hover:text-[#00D6B4] hover:bg-white/[0.06] transition-colors"
+                  title="Pan Right (View next nodes)"
+                  aria-label="Pan Right"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+                <div className="h-4 w-px bg-white/[0.08] mx-0.5" />
+                <button
+                  type="button"
+                  onClick={() => handleZoom(0.15)}
+                  className="p-1.5 rounded-lg bg-[#1a1e28] text-[#eef0f5] hover:text-[#00D6B4] hover:bg-white/[0.06] transition-colors"
+                  title="Zoom In"
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleZoom(-0.15)}
+                  className="p-1.5 rounded-lg bg-[#1a1e28] text-[#eef0f5] hover:text-[#00D6B4] hover:bg-white/[0.06] transition-colors"
+                  title="Zoom Out"
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="p-1.5 rounded-lg bg-[#1a1e28] text-[#eef0f5] hover:text-[#00D6B4] hover:bg-white/[0.06] transition-colors"
+                  title="Reset Position & Zoom"
+                  aria-label="Reset position and zoom"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
             <svg
               id="dag-bg"
               className="absolute inset-0 h-full w-full"
@@ -930,8 +1089,9 @@ export function ProvenanceDagVisualizer({
                     return (
                       <g
                         key={node.id}
+                        data-dag-node="true"
                         transform={`translate(${node.x}, ${node.y})`}
-                        onClick={() => setSelectedNodeId(node.id)}
+                        onClick={() => focusNode(node)}
                         onMouseEnter={() => setHoveredNodeId(node.id)}
                         onMouseLeave={() => setHoveredNodeId(null)}
                         className="cursor-pointer transition-transform duration-150"
@@ -1106,8 +1266,8 @@ export function ProvenanceDagVisualizer({
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#4cc38a]"></span> 0 Cycles
               </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#38BDF8]"></span> EIP-712 Handshake Cohesive
+              <span className="flex items-center gap-1.5 text-[#00D6B4] font-medium">
+                Swipe or tap stages to pan
               </span>
             </div>
           </div>
