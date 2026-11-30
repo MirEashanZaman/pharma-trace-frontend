@@ -171,9 +171,9 @@ export default function ProfilePage() {
                 <UserCog className="h-5 w-5" />
               </div>
               <div>
-                <CardTitle className="text-xl font-medium text-[#eef0f5]">
+                <h1 className="text-xl font-medium text-[#eef0f5]">
                   Edit Profile & Credentials
-                </CardTitle>
+                </h1>
                 <CardDescription className="text-xs text-[#a3a9b8] mt-0.5">
                   Update account details, role assignment, wallet address, and credentials. Email address is permanent and unique.
                 </CardDescription>
