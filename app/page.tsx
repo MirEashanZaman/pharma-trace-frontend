@@ -114,10 +114,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Global Navigation Header with Mobile Drawer */}
       <Navigation />
 
-      {/* Hero Section */}
       <main className="flex-1 max-w-6xl mx-auto px-6 pt-16 pb-24 w-full">
         <div className="max-w-2xl text-left mb-12">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#a3a9b8] mb-4">
@@ -151,7 +149,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Empirical Benchmarks Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-12">
           <div className="p-3.5 sm:p-4 rounded-xl bg-[#11141c] border border-white/[0.08]">
             <div className="text-[11px] sm:text-xs text-[#a3a9b8] font-normal mb-1">Saga throughput</div>
@@ -178,7 +175,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Product Moment: Interactive Batch Verification & Live Attestations */}
         <div className="rounded-xl border border-white/[0.08] bg-[#11141c] p-4 sm:p-6 mb-12">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-white/[0.08]">
             <div>
@@ -287,7 +283,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Interactive Verification Tool */}
         <div className="rounded-xl border border-white/[0.08] bg-[#11141c] p-6 mb-12 text-left">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
@@ -371,7 +366,6 @@ export default function HomePage() {
           </AnimatePresence>
         </div>
 
-        {/* Functional Architecture Grid */}
         <div className="space-y-4 text-left">
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
             <h2 className="text-base font-medium text-[#eef0f5]">Architecture modules</h2>
@@ -438,7 +432,6 @@ export default function HomePage() {
         </div>
       </main>
 
-      {/* Quiet Footer */}
       <footer role="contentinfo" className="border-t border-white/[0.08] bg-[#07080d] py-6 text-xs text-[#7a8296]">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[#a3a9b8]">
