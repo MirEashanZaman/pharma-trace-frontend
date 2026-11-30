@@ -2346,7 +2346,7 @@ export default function DashboardPage() {
                         setSimLocation(preset.location);
                         handleTransmitSimulation(preset.temp, preset.humidity, preset.location);
                       }}
-                      className="p-3 bg-[#1a1e28] hover:bg-[#1E2E44] border border-white/[0.08] hover:border-[#00D6B4]/50 rounded-xl text-left transition-all group"
+                      className="p-3 bg-[#1a1e28] hover:bg-[#1E2E44] border border-white/[0.08] hover:border-[#00D6B4]/50 rounded-xl text-left transition-colors group"
                     >
                       <div className="flex items-center justify-between mb-1.5">
                         <span className="text-xs font-bold text-[#eef0f5] group-hover:text-[#00D6B4] transition-colors">
@@ -2739,7 +2739,7 @@ export default function DashboardPage() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5"
+                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5"
                       >
                         <PlusCircle className="h-4 w-4" />
                         {loading ? 'Registering...' : 'Register Batch (Place in LAB_QUARANTINE)'}
@@ -2838,7 +2838,7 @@ export default function DashboardPage() {
                       <button
                         type="submit"
                         disabled={loading}
-                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5"
+                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5"
                       >
                         <Package className="h-4 w-4" />
                         {loading ? 'Minting Serialization Line...' : `Mint ${bulkQuantity} Serialized Units & Generate Label Sheet`}
@@ -2927,7 +2927,7 @@ export default function DashboardPage() {
                       <button
                         type="submit"
                         disabled={qcLoading || !selectedDrugForQc}
-                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5"
+                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5"
                       >
                         <FlaskConical className="h-4 w-4" />
                         {qcLoading ? 'Anchoring CoA Hash...' : 'Sign Certificate of Analysis (CoA) & Release Batch'}
@@ -3014,7 +3014,7 @@ export default function DashboardPage() {
                       <button
                         type="submit"
                         disabled={dispatchLoading || !selectedDrugForDispatch}
-                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5"
+                        className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5"
                       >
                         <Truck className="h-4 w-4" />
                         {dispatchLoading ? 'Verifying Dispatch...' : 'Sign Dispatch Manifest & Transfer Custody to Carrier'}
@@ -3059,7 +3059,7 @@ export default function DashboardPage() {
                       <button
                         type="submit"
                         disabled={mfgQuarantineLoading}
-                        className="btn bg-rose-600 hover:bg-rose-700 text-white border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5"
+                        className="btn bg-rose-600 hover:bg-rose-700 text-white border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5"
                       >
                         <AlertOctagon className="h-4 w-4" />
                         {mfgQuarantineLoading ? 'Executing Quarantine...' : 'Initiate Immediate Batch Quarantine Across Network'}
@@ -3492,7 +3492,7 @@ export default function DashboardPage() {
                               setSimLocation(preset.location);
                               handleTransmitSimulation(preset.temp, preset.humidity, preset.location);
                             }}
-                            className="p-3.5 bg-[#0b0d14] hover:bg-[#131F31] border border-white/[0.08] hover:border-[#00D6B4]/60 rounded-xl text-left transition-all group space-y-2"
+                            className="p-3.5 bg-[#0b0d14] hover:bg-[#131F31] border border-white/[0.08] hover:border-[#00D6B4]/60 rounded-xl text-left transition-colors group space-y-2"
                           >
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-medium text-[#eef0f5] group-hover:text-[#00D6B4] transition-colors">
@@ -4538,7 +4538,7 @@ export default function DashboardPage() {
                   <button
                     type="submit"
                     disabled={invitationLoading}
-                    className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs tracking-wider transition shadow-sm flex items-center justify-center gap-1.5 mt-2"
+                    className="btn bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] border-none w-full py-2.5 rounded-xl font-bold text-xs transition-colors shadow-sm flex items-center justify-center gap-1.5 mt-2"
                   >
                     <Key className="h-4 w-4" /> Generate Invitation Token
                   </button>
