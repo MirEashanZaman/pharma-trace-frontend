@@ -264,13 +264,13 @@ export default function LoginPage() {
           <div className="inline-flex items-center justify-center">
             <PharmaTraceLogo size="xl" />
           </div>
-          <h2 className="text-3xl font-medium tracking-tight text-[#eef0f5]">
+          <h1 className="text-3xl font-medium tracking-tight text-[#eef0f5]">
             {isForgotPassword
               ? 'Recover Enterprise Credentials'
               : isRegister
               ? 'Register Enterprise Facility'
               : 'Enterprise Supply Chain Sign In'}
-          </h2>
+          </h1>
           <p className="text-sm text-[#a3a9b8] max-w-lg mx-auto">
             {isForgotPassword
               ? 'SHA-256 authenticated one-time verification codes sent via mailer for secure credential recovery.'
