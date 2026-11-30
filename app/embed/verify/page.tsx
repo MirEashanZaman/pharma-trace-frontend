@@ -70,7 +70,6 @@ function EmbedVerifyContent() {
           verifiedAt: new Date().toISOString(),
         });
       } else {
-        // Fallback for demo serials
         if (serial.toUpperCase().includes('AMOX') || serial.toUpperCase() === 'SN-2026-AMOX500') {
           setResult({
             serialNumber: 'SN-2026-AMOX500',
@@ -105,7 +104,6 @@ function EmbedVerifyContent() {
         }
       }
     } catch {
-      // Offline / fallback verification
       if (serial.toUpperCase().includes('AMOX') || serial === 'SN-2026-AMOX500') {
         setResult({
           serialNumber: 'SN-2026-AMOX500',
@@ -137,7 +135,6 @@ function EmbedVerifyContent() {
   return (
     <div className="bg-[#0b0d14] text-[#eef0f5] min-h-screen p-4 flex flex-col justify-between font-sans selection:bg-[#00D6B4]/30 selection:text-white">
       <div className="max-w-md mx-auto w-full space-y-3.5">
-        {/* Header Widget Branding */}
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <div className="flex items-center gap-2">
             <PharmaTraceLogo size="xs" />
@@ -156,7 +153,6 @@ function EmbedVerifyContent() {
           </span>
         </div>
 
-        {/* Search input bar */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -184,10 +180,8 @@ function EmbedVerifyContent() {
           </button>
         </form>
 
-        {/* Verification Result Card */}
         {result && (
           <div className="bg-[#11141c] border border-white/[0.08] rounded-xl p-3.5 space-y-3">
-            {/* Status Banner */}
             {result.isRecalled ? (
               <div className="bg-[#e5484d]/10 border border-[#e5484d]/30 rounded-lg p-2.5 flex items-start gap-2.5 text-xs text-[#e5484d]">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -206,7 +200,6 @@ function EmbedVerifyContent() {
               </div>
             )}
 
-            {/* Medicine Details */}
             <div className="space-y-2 text-xs">
               <div>
                 <span className="text-[10px] text-[#7a8296] block uppercase tracking-wider">Product Name</span>
@@ -248,7 +241,6 @@ function EmbedVerifyContent() {
           </div>
         )}
 
-        {/* Error message */}
         {error && (
           <div className="bg-[#11141c] border border-[#e5484d]/30 rounded-xl p-3 text-xs text-[#e5484d] flex items-start gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -257,7 +249,6 @@ function EmbedVerifyContent() {
         )}
       </div>
 
-      {/* Footer Powered By with cross-site link */}
       <div className="max-w-md mx-auto w-full pt-3 border-t border-white/[0.08] flex items-center justify-between text-[10px] text-[#7a8296]">
         <span>Powered by PharmaTrace Protocol</span>
         <a
