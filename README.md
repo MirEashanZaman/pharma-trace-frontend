@@ -4,11 +4,11 @@
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC.svg)](https://tailwindcss.com/)
-[![DaisyUI](https://img.shields.io/badge/DaisyUI-4.12-570DF8.svg)](https://daisyui.com/)
+[![Flowbite](https://img.shields.io/badge/Flowbite-2.5-1C64F2.svg)](https://flowbite.com/)
 
 PharmaTrace Frontend is a responsive Next.js 14 (App Router) web application designed for pharmaceutical supply chain traceability, decentralized custody attestation, carrier collateral staking, and regulatory compliance inspection.
 
-The interface is built with Tailwind CSS, DaisyUI, and accessible component primitives following the Midnight Navy / Neon Teal design system (`#0B1220`, `#00D6B4`, `#243247`, `#172638`).
+The interface is built with Tailwind CSS, Flowbite, and accessible component primitives following the Midnight Navy / Neon Teal design system (`#0B1220`, `#00D6B4`, `#243247`, `#172638`).
 
 **Live Deployed Portal:** [https://pharmatrace-system.vercel.app](https://pharmatrace-system.vercel.app)
 
