@@ -1,8 +1,3 @@
-/**
- * PharmaTrace Cross-Site Embeddable Verification SDK
- * Allows hospitals, pharmacies, e-prescribing portals, and supply chain partners
- * to embed real-time GS1 digital twin & cold-chain verifications into any web application.
- */
 (function () {
   function initVerifier() {
     const containers = document.querySelectorAll('[data-pharmatrace-verify]');
