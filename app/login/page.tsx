@@ -346,7 +346,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => handlePersonaLogin(p)}
                     disabled={loading}
-                    className={`text-left p-4 rounded-2xl border transition-all hover:border-[#00D6B4]/60 flex flex-col justify-between ${p.color} hover:bg-slate-800/40`}
+                    className={`text-left p-4 rounded-2xl border transition-colors hover:border-[#00D6B4]/60 flex flex-col justify-between ${p.color} hover:bg-slate-800/40`}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
