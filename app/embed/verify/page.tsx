@@ -202,7 +202,7 @@ function EmbedVerifyContent() {
 
             <div className="space-y-2 text-xs">
               <div>
-                <span className="text-[10px] text-[#7a8296] block uppercase tracking-wider">Product Name</span>
+                <span className="text-[11px] text-[#7a8296] block font-mono">Product Name</span>
                 <span className="font-medium text-[#eef0f5]">{result.drugName}</span>
               </div>
 
