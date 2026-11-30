@@ -36,7 +36,7 @@ export function PharmaTraceLogo({
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 transition-transform duration-300 group-hover:scale-105"
+        className="shrink-0 transition-opacity duration-200 group-hover:opacity-90"
         aria-label="PharmaTrace Logo"
       >
         <defs>
