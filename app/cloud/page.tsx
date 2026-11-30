@@ -588,13 +588,14 @@ export default function CloudStoragePage() {
                           <button
                             type="button"
                             onClick={() => handleCopyCid(dossier.cid)}
-                            className="text-[#7a8296] hover:text-[#eef0f5]"
+                            className="text-[#7a8296] hover:text-[#eef0f5] p-1"
                             title="Copy CID"
+                            aria-label={`Copy IPFS CID ${dossier.cid}`}
                           >
                             {copiedCid === dossier.cid ? (
-                              <Check className="h-3 w-3 text-[#4cc38a]" />
+                              <Check className="h-3 w-3 text-[#4cc38a]" aria-hidden="true" />
                             ) : (
-                              <Copy className="h-3 w-3" />
+                              <Copy className="h-3 w-3" aria-hidden="true" />
                             )}
                           </button>
                         </div>
@@ -617,8 +618,9 @@ export default function CloudStoragePage() {
                             rel="noopener noreferrer"
                             className="p-1 rounded text-[#7a8296] hover:text-[#00D6B4] transition"
                             title="View on IPFS Public Gateway"
+                            aria-label={`Open dossier ${dossier.name} on IPFS gateway in new tab`}
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </div>
                       </td>
