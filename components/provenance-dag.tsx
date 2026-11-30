@@ -749,8 +749,10 @@ export function ProvenanceDagVisualizer({
         <div className="lg:col-span-3 flex flex-col space-y-3 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2 bg-[#11141c] p-2.5 rounded-xl border border-white/[0.08] text-xs">
             <div className="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm">
-              <Search className="h-3.5 w-3.5 text-[#a3a9b8] shrink-0" />
+              <Search className="h-3.5 w-3.5 text-[#a3a9b8] shrink-0" aria-hidden="true" />
               <input
+                id="dag-search-query"
+                aria-label="Search DAG nodes, hashes, actors, or batch identifiers"
                 type="text"
                 placeholder="Search node, hash, actor, or identifier..."
                 value={searchQuery}
@@ -761,11 +763,12 @@ export function ProvenanceDagVisualizer({
 
             <div className="flex items-center gap-1.5 overflow-x-auto max-w-full">
               <span className="text-[11px] font-semibold text-[#a3a9b8] mr-1 flex items-center gap-1 shrink-0">
-                <Filter className="h-3 w-3" /> Filter:
+                <Filter className="h-3 w-3" aria-hidden="true" /> Filter:
               </span>
               {['ALL', 'MANUFACTURER', 'LOGISTICS', 'PHARMACY', 'PACKAGING'].map((role) => (
                 <button
                   key={role}
+                  type="button"
                   onClick={() => setFilterRole(role)}
                   className={`btn btn-xs rounded-lg text-[10px] font-bold shrink-0 ${
                     filterRole === role
@@ -780,25 +783,31 @@ export function ProvenanceDagVisualizer({
 
             <div className="flex items-center gap-1 shrink-0">
               <button
+                type="button"
                 onClick={() => handleZoom(0.15)}
                 className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Zoom In"
+                aria-label="Zoom in DAG visualization"
               >
-                <ZoomIn className="h-3.5 w-3.5" />
+                <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={() => handleZoom(-0.15)}
                 className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Zoom Out"
+                aria-label="Zoom out DAG visualization"
               >
-                <ZoomOut className="h-3.5 w-3.5" />
+                <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <button
+                type="button"
                 onClick={handleReset}
                 className="btn btn-xs btn-square bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8] hover:text-[#00D6B4]"
                 title="Reset View"
+                aria-label="Reset DAG zoom and pan position"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
               <span className="text-[11px] font-mono text-[#a3a9b8] px-1">
                 {Math.round(zoom * 100)}%
