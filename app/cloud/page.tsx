@@ -100,7 +100,6 @@ export default function CloudStoragePage() {
   const [selectedDossier, setSelectedDossier] = useState<PinnedDossier | null>(null);
   const [copiedCid, setCopiedCid] = useState<string | null>(null);
 
-  // New Dossier Form state
   const [docName, setDocName] = useState('');
   const [docType, setDocType] = useState('Certificate of Analysis (CoA)');
   const [serialNumber, setSerialNumber] = useState('');
@@ -108,7 +107,6 @@ export default function CloudStoragePage() {
   const [isPinning, setIsPinning] = useState(false);
   const [pinSuccess, setPinSuccess] = useState<string | null>(null);
 
-  // Fetch live pinned dossiers from backend if available
   useEffect(() => {
     const fetchCloudDossiers = async () => {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3500';
@@ -120,9 +118,7 @@ export default function CloudStoragePage() {
             setDossiers(cloudData);
           }
         }
-      } catch {
-        // Fall back gracefully to pre-loaded clinical cloud dossiers
-      }
+      } catch {}
     };
     fetchCloudDossiers();
   }, []);
@@ -186,7 +182,6 @@ export default function CloudStoragePage() {
         throw new Error('API pin fallback');
       }
     } catch {
-      // Local optimistic cloud pin
       const mockCid = `bafybei${Math.random().toString(36).substring(2, 12)}${Math.random().toString(36).substring(2, 12)}`;
       const newDossier: PinnedDossier = {
         cid: mockCid,
@@ -222,7 +217,6 @@ export default function CloudStoragePage() {
       <Navigation />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-8 space-y-8">
-        {/* Hero Header */}
         <div className="border-b border-white/[0.08] pb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -252,7 +246,6 @@ export default function CloudStoragePage() {
           </div>
         </div>
 
-        {/* 4 Multi-Cloud Telemetry Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card>
             <CardHeader className="p-4 pb-2">
@@ -315,9 +308,7 @@ export default function CloudStoragePage() {
           </Card>
         </div>
 
-        {/* Cloud Upload Form & Infrastructure Architecture */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Form */}
           <div className="lg:col-span-2">
             <Card>
               <CardHeader className="p-5 border-b border-white/[0.08]">
@@ -417,7 +408,6 @@ export default function CloudStoragePage() {
             </Card>
           </div>
 
-          {/* Cloud Infrastructure Topology */}
           <div>
             <Card>
               <CardHeader className="p-5 border-b border-white/[0.08]">
@@ -474,7 +464,6 @@ export default function CloudStoragePage() {
           </div>
         </div>
 
-        {/* Cloud Dossier Directory & Table */}
         <Card>
           <CardHeader className="p-5 border-b border-white/[0.08]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -488,7 +477,6 @@ export default function CloudStoragePage() {
                 </CardDescription>
               </div>
 
-              {/* Filter */}
               <div className="relative w-full sm:w-64">
                 <input
                   id="cloud-filter-query"
@@ -505,7 +493,6 @@ export default function CloudStoragePage() {
           </CardHeader>
 
           <CardContent className="p-0">
-            {/* Mobile Card List (< sm) */}
             <div className="block sm:hidden divide-y divide-white/[0.06]">
               {filteredDossiers.map((dossier) => (
                 <div key={dossier.cid} className="p-4 space-y-2.5">
@@ -568,7 +555,6 @@ export default function CloudStoragePage() {
               ))}
             </div>
 
-            {/* Desktop Table (>= sm) */}
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
@@ -644,7 +630,6 @@ export default function CloudStoragePage() {
           </CardContent>
         </Card>
 
-        {/* Modal JSON Inspector */}
         {selectedDossier && (
           <div className="fixed inset-0 z-50 bg-[#07080d]/80 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in">
             <div className="bg-[#11141c] border border-white/[0.08] rounded-xl p-5 max-w-lg w-full space-y-4 text-xs text-[#eef0f5]">
