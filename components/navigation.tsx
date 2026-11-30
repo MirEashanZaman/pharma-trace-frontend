@@ -324,7 +324,11 @@ export function Navigation({
         createPortal(
           <AnimatePresence>
             {isMobileMenuOpen && (
-              <div key="mobile-nav-portal-root" className="fixed inset-0 z-[9999] lg:hidden">
+              <div
+                key="mobile-nav-portal-root"
+                className="fixed inset-0 z-[9999] lg:hidden w-screen h-screen pointer-events-auto"
+                style={{ height: '100dvh', width: '100vw' }}
+              >
                 {/* Backdrop */}
                 <motion.div
                   key="mobile-nav-backdrop"
@@ -333,36 +337,41 @@ export function Navigation({
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="fixed inset-0 bg-[#07080d]/80 backdrop-blur-md touch-none"
+                  className="fixed inset-0 w-full h-full bg-[#07080d]/80 backdrop-blur-md"
+                  style={{ height: '100dvh', width: '100vw' }}
                 />
 
-                {/* Slide-over Drawer */}
-                <motion.div
+                {/* Slide-over Drawer Panel */}
+                <motion.aside
                   key="mobile-nav-drawer"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Mobile Navigation Menu"
                   initial={{ x: '100%' }}
                   animate={{ x: 0 }}
                   exit={{ x: '100%' }}
-                  transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-                  className="fixed inset-y-0 right-0 z-[10000] w-[85vw] max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl p-5 h-full h-[100dvh] max-h-[100dvh]"
+                  transition={{ type: 'spring', damping: 30, stiffness: 350 }}
+                  className="fixed top-0 bottom-0 right-0 z-[10000] w-[85vw] max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl overflow-hidden"
+                  style={{ height: '100dvh', maxHeight: '100dvh' }}
                 >
                   {/* Drawer Header */}
-                  <div className="flex items-center justify-between pb-4 border-b border-white/[0.08] shrink-0">
+                  <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0 bg-[#11141c]">
                     <div className="flex items-center gap-2.5">
                       <PharmaTraceLogo size="sm" />
-                      <span className="font-medium text-sm text-[#eef0f5]">PharmaTrace</span>
+                      <span className="font-semibold text-sm text-[#eef0f5] tracking-tight">PharmaTrace</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="h-10 w-10 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 transition-all touch-manipulation cursor-pointer"
+                      className="h-9 w-9 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg bg-[#1a1e28] text-[#a3a9b8] hover:text-[#eef0f5] active:scale-95 transition-all touch-manipulation cursor-pointer border border-white/[0.06]"
                       aria-label="Close navigation menu"
                     >
-                      <X className="h-5 w-5" />
+                      <X className="h-4 w-4" />
                     </button>
                   </div>
 
                   {/* Navigation Items (Scrollable) */}
-                  <div className="flex-1 overflow-y-auto overscroll-contain py-4 space-y-5 pr-1">
+                  <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-6">
                     {/* Primary Navigation */}
                     <div className="space-y-1.5">
                       <span className="text-[11px] font-mono text-[#7a8296] px-2 block mb-1">
@@ -418,40 +427,43 @@ export function Navigation({
                         );
                       })}
                     </div>
-                  </div>
 
-                  {/* Install App Quick Action (Mobile Drawer) */}
-                  <div className="pt-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsMobileMenuOpen(false);
-                        triggerPwaInstall();
-                      }}
-                      className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#1a1e28] hover:bg-[#232836] active:scale-[0.98] border border-white/[0.08] text-[#00D6B4] hover:text-white transition-all min-h-[44px] cursor-pointer"
-                    >
-                      <Download className="h-4 w-4" />
-                      <span>Install PharmaTrace App</span>
-                    </button>
+                    {/* Install App Quick Action (Mobile Drawer) */}
+                    <div className="pt-2 border-t border-white/[0.06]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          triggerPwaInstall();
+                        }}
+                        className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#1a1e28] hover:bg-[#232836] active:scale-[0.98] border border-white/[0.08] text-[#00D6B4] hover:text-white transition-all min-h-[44px] cursor-pointer"
+                      >
+                        <Download className="h-4 w-4" />
+                        <span>Install PharmaTrace App</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* Drawer Footer User / Session */}
-                  <div className="pt-4 border-t border-white/[0.08] space-y-3 shrink-0 mt-auto">
+                  <div
+                    className="p-5 border-t border-white/[0.08] bg-[#0d0f17] shrink-0 mt-auto"
+                    style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))' }}
+                  >
                     {user ? (
-                      <div className="space-y-2">
-                        <div className="p-3 bg-[#0b0d14] rounded-xl border border-white/[0.06] flex items-center justify-between">
+                      <div className="space-y-2.5">
+                        <div className="p-3 bg-[#11141c] rounded-xl border border-white/[0.08] flex items-center justify-between">
                           <div className="min-w-0 pr-2">
-                            <span className="text-xs font-medium text-[#eef0f5] block truncate">
+                            <span className="text-xs font-semibold text-[#eef0f5] block truncate">
                               {user.fullName || user.email}
                             </span>
-                            <span className="text-[10px] text-[#7a8296] font-mono block">
+                            <span className="text-[10px] text-[#00D6B4] font-mono block mt-0.5">
                               {user.role}
                             </span>
                           </div>
                           <Link
                             href="/profile"
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="p-1.5 rounded-lg bg-[#1a1e28] hover:bg-white/[0.1] text-[#a3a9b8] hover:text-[#eef0f5] transition"
+                            className="p-2 rounded-lg bg-[#1a1e28] hover:bg-white/[0.1] text-[#a3a9b8] hover:text-[#eef0f5] transition border border-white/[0.06]"
                             title="Edit Profile"
                           >
                             <UserCog className="h-4 w-4" />
@@ -464,9 +476,9 @@ export function Navigation({
                             setIsMobileMenuOpen(false);
                             handleLogout();
                           }}
-                          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-medium transition min-h-[44px]"
+                          className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-semibold transition min-h-[44px] border border-rose-500/20 active:scale-[0.98]"
                         >
-                          <LogOut className="h-3.5 w-3.5" />
+                          <LogOut className="h-4 w-4" />
                           <span>Sign out</span>
                         </button>
                       </div>
@@ -474,14 +486,14 @@ export function Navigation({
                       <Link
                         href="/login"
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className="w-full h-11 bg-[#00D6B4] hover:bg-[#00b89a] text-[#07080d] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition"
+                        className="w-full h-11 bg-[#00D6B4] hover:bg-[#00c2a2] active:scale-[0.98] text-[#07080d] font-bold text-xs rounded-xl flex items-center justify-center gap-2 transition shadow-lg shadow-[#00D6B4]/20"
                       >
                         <LogIn className="h-4 w-4" />
                         <span>Enterprise Sign In</span>
                       </Link>
                     )}
                   </div>
-                </motion.div>
+                </motion.aside>
               </div>
             )}
           </AnimatePresence>,
