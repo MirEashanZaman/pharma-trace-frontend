@@ -85,6 +85,29 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pharmatrace.enterprise/#organization",
+      "name": "PharmaTrace Protocol",
+      "url": "https://pharmatrace.enterprise",
+      "logo": "https://pharmatrace.enterprise/icon-512.png",
+      "description": "Enterprise decentralized pharmaceutical supply chain provenance and GxP compliance platform.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pharmatrace.enterprise/#website",
+      "url": "https://pharmatrace.enterprise",
+      "name": "PharmaTrace",
+      "publisher": {
+        "@id": "https://pharmatrace.enterprise/#organization",
+      },
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -92,6 +115,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0b0d14] text-[#eef0f5] min-h-screen overflow-x-hidden`}
       >
