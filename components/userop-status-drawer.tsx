@@ -97,11 +97,12 @@ export function UserOpStatusDrawer() {
 
   if (isDismissed) {
     return (
-      <div className="fixed bottom-3 right-3 z-40">
+      <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40">
         <button
           onClick={() => handleDismiss(false)}
           className="h-8 w-8 rounded-full bg-[#1a1e28] border border-[#00D6B4]/40 text-[#00D6B4] shadow-2xl flex items-center justify-center hover:bg-[#11141c] hover:border-[#00D6B4] transition"
           title="Restore ERC-4337 Status Drawer"
+          aria-label="Restore ERC-4337 Status Drawer"
         >
           <Fuel className="h-3.5 w-3.5" />
         </button>
@@ -110,26 +111,34 @@ export function UserOpStatusDrawer() {
   }
 
   return (
-    <div className={`fixed bottom-3 right-3 z-40 transition-all duration-300 ${isOpen ? 'max-w-md w-full' : 'max-w-xs sm:max-w-sm w-auto'}`}>
+    <div
+      className={`fixed bottom-3 sm:bottom-4 left-3 right-3 sm:left-auto sm:right-4 z-40 transition-all duration-300 ${
+        isOpen ? 'sm:w-full sm:max-w-md' : 'sm:w-auto sm:max-w-sm'
+      }`}
+    >
       <div className="bg-[#1a1e28] border border-white/[0.08] rounded-xl shadow-2xl overflow-hidden transition-all duration-300">
         <div
           onClick={() => setIsOpen(!isOpen)}
-          className="p-2.5 px-3 bg-[#0b0d14] flex items-center justify-between cursor-pointer hover:bg-[#0b0d14]/80 transition select-none"
+          className="p-2.5 px-3 bg-[#0b0d14] flex items-center justify-between cursor-pointer hover:bg-[#0b0d14]/80 transition select-none gap-2"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 min-w-0 flex-1">
             <div className="h-6 w-6 rounded-lg bg-[#00D6B4]/15 text-[#00D6B4] flex items-center justify-center shrink-0">
               <Fuel className="h-3.5 w-3.5" />
             </div>
-            <div>
-              <span className="text-xs font-bold text-[#eef0f5] whitespace-nowrap">ERC-4337 Account Abstraction</span>
-              <span className="text-[10px] text-[#00D6B4] block font-mono whitespace-nowrap">
+            <div className="min-w-0 flex-1">
+              <span className="text-xs font-bold text-[#eef0f5] truncate block">
+                ERC-4337 Account Abstraction
+              </span>
+              <span className="text-[10px] text-[#00D6B4] font-mono truncate block">
                 Gasless &bull; Sponsored by PharmaPaymaster
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 ml-2 shrink-0">
-            <span className="text-[10px] font-mono text-[#a3a9b8] whitespace-nowrap">{activeOps.length} Active</span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="text-[10px] font-mono text-[#a3a9b8] whitespace-nowrap bg-white/[0.04] px-1.5 py-0.5 rounded border border-white/[0.06]">
+              {activeOps.length} Active
+            </span>
             {isOpen ? (
               <ChevronDown className="h-3.5 w-3.5 text-[#a3a9b8]" />
             ) : (
@@ -143,6 +152,7 @@ export function UserOpStatusDrawer() {
               }}
               className="p-1 hover:bg-[#11141c] rounded-md text-[#a3a9b8] hover:text-[#eef0f5] transition"
               title="Minimize widget"
+              aria-label="Minimize ERC-4337 status drawer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -156,26 +166,26 @@ export function UserOpStatusDrawer() {
                 key={op.userOpHash || idx}
                 className="bg-[#11141c] border border-white/[0.08] rounded-xl p-3 space-y-2 text-xs"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#eef0f5]">{op.action}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-[#eef0f5] truncate">{op.action}</span>
                   {getStatusBadge(op.status)}
                 </div>
 
                 <div className="text-[11px] font-mono text-[#a3a9b8] space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span>UserOp Hash</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="shrink-0">UserOp Hash</span>
                     <button
                       onClick={() => handleCopy(op.userOpHash)}
-                      className="text-[#00D6B4] hover:underline flex items-center gap-1"
+                      className="text-[#00D6B4] hover:underline flex items-center gap-1 truncate"
                     >
-                      <Copy className="h-3 w-3" />
-                      <span>{op.userOpHash.slice(0, 10)}...</span>
+                      <Copy className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{op.userOpHash.slice(0, 10)}...</span>
                     </button>
                   </div>
 
                   {op.txHash && (
-                    <div className="flex items-center justify-between">
-                      <span>EVM Tx Hash</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="shrink-0">EVM Tx Hash</span>
                       <span className="text-[#38BDF8] truncate max-w-[130px]" title={op.txHash}>
                         {op.txHash.slice(0, 12)}...
                       </span>
@@ -183,8 +193,8 @@ export function UserOpStatusDrawer() {
                   )}
 
                   {op.blockNumber && (
-                    <div className="flex items-center justify-between">
-                      <span>Confirmed Block</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="shrink-0">Confirmed Block</span>
                       <span className="text-[#eef0f5]">#{op.blockNumber}</span>
                     </div>
                   )}
