@@ -101,19 +101,22 @@ export function CameraQrScanner({ onScanSuccess, onClose }: QrScannerProps) {
               type="button"
               onClick={() => setHapticEnabled(!hapticEnabled)}
               title={hapticEnabled ? 'Disable Haptic Pulse' : 'Enable Haptic Pulse'}
+              aria-label={hapticEnabled ? 'Disable Haptic Pulse' : 'Enable Haptic Pulse'}
               className={`btn btn-xs btn-circle border ${
                 hapticEnabled
                   ? 'bg-[#00D6B4]/15 border-[#00D6B4] text-[#00D6B4]'
                   : 'bg-[#1a1e28] border-white/[0.08] text-[#a3a9b8]'
               }`}
             >
-              <Smartphone className="h-3.5 w-3.5" />
+              <Smartphone className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
             <button
+              type="button"
               onClick={onClose}
+              aria-label="Close QR camera scanner"
               className="btn btn-sm btn-circle btn-ghost text-[#a3a9b8] hover:text-white ml-1"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
