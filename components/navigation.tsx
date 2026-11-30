@@ -92,7 +92,6 @@ export function Navigation({
     };
   }, []);
 
-  // Close mobile menu and modules dropdown whenever the route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsModulesOpen(false);
@@ -319,7 +318,6 @@ export function Navigation({
         </div>
       </div>
 
-      {/* Render Mobile Menu in Portal to break out of header stacking/blur context */}
       {mounted && typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -329,7 +327,6 @@ export function Navigation({
                 className="fixed inset-0 z-[9999] lg:hidden w-screen h-screen pointer-events-auto"
                 style={{ height: '100dvh', width: '100vw' }}
               >
-                {/* Backdrop */}
                 <motion.div
                   key="mobile-nav-backdrop"
                   initial={{ opacity: 0 }}
@@ -341,7 +338,6 @@ export function Navigation({
                   style={{ height: '100dvh', width: '100vw' }}
                 />
 
-                {/* Slide-over Drawer Panel */}
                 <motion.aside
                   key="mobile-nav-drawer"
                   role="dialog"
@@ -354,7 +350,6 @@ export function Navigation({
                   className="fixed top-0 bottom-0 right-0 z-[10000] w-[85vw] max-w-xs bg-[#11141c] border-l border-white/[0.08] flex flex-col shadow-2xl overflow-hidden"
                   style={{ height: '100dvh', maxHeight: '100dvh' }}
                 >
-                  {/* Drawer Header */}
                   <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.08] shrink-0 bg-[#11141c]">
                     <div className="flex items-center gap-2.5">
                       <PharmaTraceLogo size="sm" />
@@ -370,9 +365,7 @@ export function Navigation({
                     </button>
                   </div>
 
-                  {/* Navigation Items (Scrollable) */}
                   <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 space-y-6">
-                    {/* Primary Navigation */}
                     <div className="space-y-1.5">
                       <span className="text-[11px] font-mono text-[#7a8296] px-2 block mb-1">
                         Core operations
@@ -400,7 +393,6 @@ export function Navigation({
                       })}
                     </div>
 
-                    {/* Enterprise Modules */}
                     <div className="space-y-1.5 pt-2 border-t border-white/[0.06]">
                       <span className="text-[11px] font-mono text-[#7a8296] px-2 block mb-1">
                         Enterprise modules
@@ -428,7 +420,6 @@ export function Navigation({
                       })}
                     </div>
 
-                    {/* Install App Quick Action (Mobile Drawer) */}
                     <div className="pt-2 border-t border-white/[0.06]">
                       <button
                         type="button"
@@ -444,7 +435,6 @@ export function Navigation({
                     </div>
                   </div>
 
-                  {/* Drawer Footer User / Session */}
                   <div
                     className="p-5 border-t border-white/[0.08] bg-[#0d0f17] shrink-0 mt-auto"
                     style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))' }}
