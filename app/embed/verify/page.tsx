@@ -139,9 +139,9 @@ function EmbedVerifyContent() {
           <div className="flex items-center gap-2">
             <PharmaTraceLogo size="xs" />
             <div>
-              <span className="text-xs font-medium tracking-tight text-[#eef0f5] block leading-none">
-                PharmaTrace
-              </span>
+              <h1 className="text-xs font-medium tracking-tight text-[#eef0f5] block leading-none">
+                PharmaTrace Verification
+              </h1>
               <span className="text-[10px] text-[#7a8296] leading-none">
                 GxP Cross-Site Verifier
               </span>
