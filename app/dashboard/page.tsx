@@ -1732,9 +1732,7 @@ export default function DashboardPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 w-full flex-1 flex flex-col md:flex-row gap-6 md:gap-8">
-        {/* Mobile-Only Dashboard Navigation Bar (< md) */}
         <div className="block md:hidden space-y-3 w-full">
-          {/* Mobile Stakeholder Card */}
           <div className="p-3 bg-[#11141c] rounded-xl border border-white/[0.08] flex items-center justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -1770,7 +1768,6 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Mobile Horizontal Tabs Pill Carousel */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 -mx-4 px-4">
             <button
               onClick={() => setActiveTab('overview')}
@@ -1914,7 +1911,6 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Desktop Sidebar (>= md) */}
         <aside className="hidden md:block w-64 space-y-3 bg-[#11141c] p-4 rounded-2xl border border-white/[0.08] text-[#eef0f5] shadow-sm self-start shrink-0">
           <div className="p-3.5 bg-[#1a1e28] rounded-xl border border-white/[0.08] space-y-2">
             <div className="text-xs font-medium text-[#a3a9b8] flex items-center justify-between">
