@@ -129,9 +129,7 @@ async function getDrugDetails(serialNumber: string): Promise<DrugRecord> {
         latestTemperature: 4.8,
       };
     }
-  } catch (err) {
-    // API unavailable during build or network partition
-  }
+  } catch (err) {}
 
   return {
     serialNumber: normalized,
@@ -189,7 +187,6 @@ export default async function VerifySerialPage({
           <span className="text-[#eef0f5]">{drug.serialNumber}</span>
         </div>
 
-        {/* Verification Status Card */}
         <div className="rounded-xl border border-white/[0.08] bg-[#11141c] p-6 sm:p-8 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
             <div className="flex items-start gap-3.5">
@@ -213,7 +210,6 @@ export default async function VerifySerialPage({
             </div>
           </div>
 
-          {/* GS1 Digital Twin Spec Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             <div className="p-3.5 rounded-lg bg-[#0b0d14] border border-white/[0.06] space-y-1">
               <div className="text-[11px] text-[#7a8296] flex items-center gap-1.5">
@@ -260,7 +256,6 @@ export default async function VerifySerialPage({
             </div>
           </div>
 
-          {/* Cryptographic Trust Anchor Box */}
           <div className="p-4 rounded-lg bg-[#0b0d14] border border-white/[0.08] text-xs font-mono space-y-2">
             <div className="text-xs font-medium text-[#a3a9b8] flex items-center justify-between">
               <span className="flex items-center gap-1.5">
@@ -281,7 +276,6 @@ export default async function VerifySerialPage({
             </div>
           </div>
 
-          {/* Client Action Island */}
           <VerifyActions serialNumber={drug.serialNumber} />
         </div>
       </main>
