@@ -68,7 +68,6 @@ export function PharmaTraceLogo({
           </filter>
         </defs>
 
-        {/* Squircle Badge Frame */}
         <rect
           x="1"
           y="1"
@@ -80,16 +79,13 @@ export function PharmaTraceLogo({
           strokeWidth="1.2"
         />
 
-        {/* Ambient Back Glow */}
         <circle cx="18" cy="18" r="8" fill="#00D6B4" opacity="0.12" filter={`url(#pt-glow-${id})`} />
 
-        {/* Upper Capsule Half (Active Compound / Synthesis) */}
         <path
           d="M13 16.5 V12.5 C13 9.738 15.238 7.5 18 7.5 C20.762 7.5 23 9.738 23 12.5 V16.5 Z"
           fill={`url(#pt-teal-${id})`}
         />
 
-        {/* Specular Glint on Upper Capsule */}
         <path
           d="M15 11 C15 9.8 16 9 17.2 8.8"
           stroke="#FFFFFF"
@@ -98,7 +94,6 @@ export function PharmaTraceLogo({
           opacity="0.6"
         />
 
-        {/* Lower Capsule Half (Glass Delivery with Digital Attestation) */}
         <path
           d="M13 19.5 V23.5 C13 26.262 15.238 28.5 18 28.5 C20.762 28.5 23 26.262 23 23.5 V19.5 Z"
           fill={`url(#pt-glass-${id})`}
@@ -106,24 +101,19 @@ export function PharmaTraceLogo({
           strokeWidth="1.2"
         />
 
-        {/* Internal Hash Chain Nodes in Lower Capsule */}
         <circle cx="18" cy="22" r="1.2" fill="#00D6B4" />
         <circle cx="18" cy="25" r="1" fill="#4cc38a" opacity="0.9" />
         <line x1="18" y1="22" x2="18" y2="25" stroke="#00D6B4" strokeWidth="0.8" strokeDasharray="1 1" />
 
-        {/* Cryptographic Trace Chain Nodes and Bridge */}
         <line x1="7.5" y1="18" x2="13" y2="18" stroke={`url(#pt-teal-${id})`} strokeWidth="1.5" strokeLinecap="round" />
         <line x1="23" y1="18" x2="28.5" y2="18" stroke={`url(#pt-teal-${id})`} strokeWidth="1.5" strokeLinecap="round" />
 
-        {/* Left Telemetry Sensor Node (Manufacturer) */}
         <circle cx="6.5" cy="18" r="2.2" fill="#141824" stroke="#4cc38a" strokeWidth="1.2" />
         <circle cx="6.5" cy="18" r="1" fill="#4cc38a" />
 
-        {/* Right Telemetry Sensor Node (Dispenser) */}
         <circle cx="29.5" cy="18" r="2.2" fill="#141824" stroke="#00D6B4" strokeWidth="1.2" />
         <circle cx="29.5" cy="18" r="1" fill="#00D6B4" />
 
-        {/* Center Custody Lock Seal */}
         <rect x="11.5" y="16.5" width="13" height="3" rx="1.5" fill="#0b0d14" stroke="#00D6B4" strokeWidth="1" />
         <circle cx="18" cy="18" r="1" fill="#FFFFFF" />
       </svg>
