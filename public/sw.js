@@ -37,7 +37,6 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Skip dynamic blockchain & backend calls
   if (
     url.pathname.startsWith('/api') ||
     url.hostname.includes('onrender.com') ||
