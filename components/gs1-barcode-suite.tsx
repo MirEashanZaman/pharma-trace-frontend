@@ -139,11 +139,13 @@ export function Gs1BarcodeSuite() {
 
               <div className="absolute top-3 right-3 flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setTorchActive(!torchActive)}
                   className={`p-2 rounded-xl border transition ${torchActive ? 'bg-[#00D6B4] text-[#0b0d14] border-[#00D6B4]' : 'bg-[#11141c] text-[#a3a9b8] border-white/[0.08]'}`}
                   title="Toggle Torch"
+                  aria-label="Toggle camera flashlight"
                 >
-                  <Flashlight className="h-4 w-4" />
+                  <Flashlight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
 
@@ -153,6 +155,7 @@ export function Gs1BarcodeSuite() {
                   size="sm"
                   onClick={handleSimulateScan}
                   disabled={isScanning}
+                  aria-label="Simulate GS1 DataMatrix Camera Scan"
                   className="bg-[#00D6B4] hover:bg-[#00b89a] text-[#0b0d14] font-bold text-xs h-7 rounded-lg"
                 >
                   {isScanning ? 'Decoding...' : 'Simulate Camera Scan'}
@@ -161,10 +164,12 @@ export function Gs1BarcodeSuite() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-medium text-[#a3a9b8]">
+              <label htmlFor="gs1-raw-input" className="text-xs font-medium text-[#a3a9b8]">
                 Raw GS1-128 / DataMatrix Application Identifier String
               </label>
               <input
+                id="gs1-raw-input"
+                aria-label="Raw GS1 Application Identifier barcode string"
                 type="text"
                 value={rawInput}
                 onChange={(e) => handleParse(e.target.value)}
